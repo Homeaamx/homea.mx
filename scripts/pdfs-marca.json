@@ -858,6 +858,17 @@
       "src": "AXCENT/JUN 26/Lista_Precios_Axcent_2025_Cocina.pdf",
       "archivo": "lista-precios-axcent-cocina-2025.pdf",
       "op": {"tarjeta_en": {"1": [70, 560, 230, 708]}}
+    },
+    {
+      "slug": "laminam",
+      "marca": "laminam",
+      "nombre": "Laminam",
+      "titulo": "Lista de precios",
+      "vigencia": "jul 2026",
+      "src": "LAMINAM/LISTA_PRECIOS_LAMINAM_2026_07.pdf",
+      "archivo": "lista-precios-laminam-jul-2026.pdf",
+      "nota": "Las portadas ya traen la tarjeta HOMEA; se tapan los datos de Italian Stone & Quartz (impresos en la imagen de fondo de las 4 portadas) y en los términos \"de IS&Q\" → HOMEA y su correo → ventas@homea.mx, en Calibri (la letra del párrafo; necesita Word instalado).",
+      "op": {"blanquear": {"1": [180, 720, 450, 825], "3": [180, 720, 450, 825], "7": [180, 720, 450, 825], "10": [180, 720, 450, 825]}, "fuente": "/Applications/Microsoft Word.app/Contents/Resources/DFonts/Calibri.ttf", "reemplazar": {"de IS&Q": "HOMEA", "IS&Q en cualquiera de sus ubicaciones a nivel nacional, misma": "HOMEA en cualquiera de sus ubicaciones a nivel nacional, misma", "franduaga@isqmexico.com": "ventas@homea.mx"}}
     }
   ]
 }

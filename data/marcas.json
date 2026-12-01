@@ -951,6 +951,24 @@
       ]
     },
     {
+      "slug": "laminam",
+      "nombre": "Laminam",
+      "gama": [
+        "premium"
+      ],
+      "categorias": [
+        "recubrimientos"
+      ],
+      "canal": "pdf",
+      "logo": "/assets/logos/laminam.webp",
+      "foto": "/assets/photos/brands/laminam-superficies-porcelanicas.webp",
+      "fotoHero": "/assets/photos/brands/hero/laminam-superficies-porcelanicas.webp",
+      "logoHero": "/assets/logos/laminam.webp",
+      "listas": [
+        "laminam"
+      ]
+    },
+    {
       "slug": "lynx",
       "nombre": "Lynx",
       "gama": [

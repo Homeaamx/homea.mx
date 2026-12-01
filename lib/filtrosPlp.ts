@@ -32,7 +32,7 @@ export const FILTROS_PLP: Record<string, FiltroPlp[]> = {
     {
       nombre: "Tipo de instalación",
       control: "multi",
-      valores: ["Piso", "Empotrado", "Counter Depth"],
+      valores: ["Piso", "Empotrable", "Counter Depth"],
     },
     {
       nombre: "Diseño",

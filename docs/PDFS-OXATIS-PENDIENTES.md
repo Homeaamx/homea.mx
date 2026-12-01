@@ -11,7 +11,7 @@
 > `wayback/` y `manifest.csv` (clics GSC, tamaños, checksums).
 >
 > **Actualización 2026-09-22:** se cargaron los catálogos vigentes de la carpeta `CATALOGOS VIGENTES`
-> (ver §0). Hoy hay **81 listas publicadas** y **75 de las 84 marcas** enseñan su PDF (2026-10-08: salieron La Cornue y U-Line; 2026-10-22: entraron Gessi, Dexa, Mr. Steam, Nobili, Hergom, Vass, WPPO y Masterbuilt; salieron ASKO, Firplak, Foster, Fontana, Poletti Sinks y Sapphire).
+> (ver §0). Hoy (2026-12-01) hay **84 listas publicadas** y **78 de las 85 marcas** enseñan su PDF (2026-12-01: entró Laminam; 2026-10-08: salieron La Cornue y U-Line; 2026-10-22: entraron Gessi, Dexa, Mr. Steam, Nobili, Hergom, Vass, WPPO y Masterbuilt; salieron ASKO, Firplak, Foster, Fontana, Poletti Sinks y Sapphire).
 
 ## 0. Catálogos vigentes 2026 (carga del 2026-09-22)
 
@@ -68,6 +68,8 @@ I-Drain, Kaldewei y Treesse (catálogos del fabricante con tarjeta HOMEA en port
 tiempos de entrega): se publicó tal cual.
 
 **Subida el 2026-11-24:** Sauna Estilo, catálogo 2025 (`catalogo-saunas-sauna-estilo-2025.pdf`, 10 págs., 7.4 MB). Es marca de Grupo 90 (como Mr. Steam y Nobili): se quitó su logo "una marca de la familia" de la portada (va la tarjeta HOMEA) y su página de contacto (contraportada HOMEA). Fuente en `CATALOGOS VIGENTES/GRUPO90 SOLO PDFS/`.
+
+**Subida el 2026-12-01:** Laminam (marca nueva SOLO PDF, Recubrimientos y Superficies), lista de precios público jul 2026 (`lista-precios-laminam-jul-2026.pdf`, 14 págs., 3.1 MB; `/listas-de-precios/laminam.pdf`). Las 4 portadas ya traían la tarjeta HOMEA; se taparon los datos de Italian Stone & Quartz (IS&Q, el distribuidor) impresos en el fondo de las portadas y en los términos (págs. 13-14) "de IS&Q" pasó a "HOMEA" y su correo a ventas@homea.mx (con Calibri, la letra del párrafo: opción `fuente` de `scripts/preparar-pdfs-marca.py`, que necesita Word instalado). ⚠️ Los términos siguen hablando de entregas en CEDIS CDMX, apartados, almacenaje y fletes por destino en euros: se publicaron tal cual. Fuente en `CATALOGOS VIGENTES/LAMINAM/`.
 
 **Falta (1 marca sin ningún PDF):** Peerless (SHOPIFY).
 

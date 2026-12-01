@@ -1,6 +1,6 @@
 # Páginas de marca — `/marcas/<slug>`
 
-> Una página por marca: **84** hoy (66 SHOPIFY · 18 PDF; Napoleon se agregó el 2026-10-29; el 2026-09-22 se quitaron AXOR, TRES, Pizarro, Artexa Bath y Hergom Diseño, el 2026-10-06 Elkay y el 2026-10-08 La Cornue y U-Line, el 2026-10-22 ASKO, Firplak, Foster, Fontana, Poletti Sinks y Sapphire). Una marca SHOPIFY sin piezas publicadas no enseña tienda: solo hero (con su PDF si lo tiene) y el cierre a WhatsApp, como las PDF (2026-10-22). Todas salen de
+> Una página por marca: **85** hoy (55 SHOPIFY · 30 PDF; Laminam —PDF, Recubrimientos y Superficies— se agregó el 2026-12-01; Napoleon el 2026-10-29; el 2026-09-22 se quitaron AXOR, TRES, Pizarro, Artexa Bath y Hergom Diseño, el 2026-10-06 Elkay y el 2026-10-08 La Cornue y U-Line, el 2026-10-22 ASKO, Firplak, Foster, Fontana, Poletti Sinks y Sapphire). Una marca SHOPIFY sin piezas publicadas no enseña tienda: solo hero (con su PDF si lo tiene) y el cierre a WhatsApp, como las PDF (2026-10-22). Todas salen de
 > la **misma ruta** (`app/(es)/marcas/[marca]/page.tsx`) y del **mismo registro** (`data/marcas.json`).
 > Cambia el logo, la foto, las categorías, las listas de precios y el **canal**; el armazón es idéntico.
 >
@@ -80,7 +80,7 @@ Es idempotente y **sale con 1** si una marca se queda sin nombre en `NOMBRES`, s
 ## Texto del hero — `data/marcas-hero.json` (2026-09-22)
 
 Contenido del hero **por marca**, escrito a mano o desde el Excel de contenido. El generador no lo toca.
-Tiene las **83 marcas**, cargadas desde `HOMEA_HERO_97_MARCAS_CODE.xlsx` (2026-09-22; Elkay salió el 2026-10-06, La Cornue y U-Line el 2026-10-08). Para actualizarlas, edita el JSON o vuelve a convertir el Excel (columnas SLUG · MARCA · EYEBROW · H1 · DESCRIPCIÓN · BOTÓN). Marca sin entrada → hero de siempre (gama · Distribución oficial + nombre + frase automática).
+Tiene las **85 marcas**, cargadas desde `HOMEA_HERO_97_MARCAS_CODE.xlsx` (2026-09-22; Elkay salió el 2026-10-06, La Cornue y U-Line el 2026-10-08). Para actualizarlas, edita el JSON o vuelve a convertir el Excel (columnas SLUG · MARCA · EYEBROW · H1 · DESCRIPCIÓN · BOTÓN). Marca sin entrada → hero de siempre (gama · Distribución oficial + nombre + frase automática).
 
 ```json
 "acros": {
@@ -96,6 +96,9 @@ Tiene las **83 marcas**, cargadas desde `HOMEA_HERO_97_MARCAS_CODE.xlsx` (2026-0
 - Ajustes opcionales por marca: `imagen.espejo: false` (la foto del hero va en espejo por defecto; se desactiva cuando
   trae texto o logos, p. ej. Bosch, Kamado Joe, WPPO, Lynx, Alfa Forni), `imagen.posicion` (encuadre; por defecto
   `center 75%`, un % menor enseña más la parte de arriba: Acros, Café, Josper…) y `logoEscala` (Axcent 0.6).
+- `cta2` (opcional) = segundo botón, de contorno, junto al principal; abre en pestaña nueva. Catalano y Valsir lo usan para
+  "Paquetes sanitarios"; **Laminam** (2026-12-01) para "Sitio oficial" → `https://www.laminam.com/es/`. Es la forma de
+  enlazar el sitio de la marca sin tocar la plantilla.
 - **Suavizado automático:** si la foto del hero mide menos de **1100 px** de ancho (según `data/variantes-imagenes.json`),
   la página añade `.marcas-hero--suave`: blur leve + velo y viñeta más densos para que no se noten los pixeles.
   Se quita solo al subir una foto más grande. Las fotos del hero se sustituyen en `brands/hero/` (la del tile no cambia).
