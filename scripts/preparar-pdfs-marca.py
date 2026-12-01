@@ -188,6 +188,12 @@ def preparar(doc, op, salida, tarjeta, banner):
         # Texto del distribuidor dentro de un párrafo (p. ej. "Ni MrSteam ni Grupo 90 son
         # responsables…"): se cambia por otro, con su mismo tamaño y color.
         escribir = []
+        # "fuente" (opcional): TTF con el que se escribe el reemplazo, la misma letra del
+        # párrafo (p. ej. Calibri de Office en la lista de Laminam). Con ella, el texto nuevo se
+        # encoge si no cabe en el hueco del viejo, y se ignoran los pedazos de una coincidencia
+        # partida en dos renglones (search_for los devuelve sueltos): ese caso va con su propia
+        # clave de un solo renglón.
+        fuente_rep = fitz.Font(fontfile=op["fuente"]) if op.get("fuente") else None
         for viejo, nuevo in op.get("reemplazar", {}).items():
             for r in p.search_for(viejo):
                 tam, color = r.height * 0.82, (0, 0, 0)
@@ -201,6 +207,12 @@ def preparar(doc, op, salida, tarjeta, banner):
                                 # tono para que la palabra no resalte en el párrafo.
                                 if "light" in s["font"].lower() or "thin" in s["font"].lower():
                                     color = tuple(c + (1 - c) * 0.5 for c in color)
+                if fuente_rep:
+                    if r.width < fuente_rep.text_length(viejo, tam) * 0.9:
+                        continue  # pedazo de una coincidencia partida en dos renglones
+                    ancho = fuente_rep.text_length(nuevo, tam)
+                    if ancho > r.width:
+                        tam *= r.width / ancho
                 p.add_redact_annot(r, fill=False)
                 # El texto nuevo se escribe después de borrar el viejo: como texto de
                 # reemplazo del redact, PyMuPDF lo omite si la caja es más baja que la letra.
@@ -214,7 +226,10 @@ def preparar(doc, op, salida, tarjeta, banner):
                 text=fitz.PDF_REDACT_TEXT_REMOVE,
             )
         for punto, nuevo, tam, color in escribir:
-            p.insert_text(punto, nuevo, fontname="helv", fontsize=tam, color=color)
+            if op.get("fuente"):
+                p.insert_text(punto, nuevo, fontname="rep", fontfile=op["fuente"], fontsize=tam, color=color)
+            else:
+                p.insert_text(punto, nuevo, fontname="helv", fontsize=tam, color=color)
         # Trazos que la redacción no alcanza (p. ej. los iconos Gremio/Volumen de la leyenda de
         # Kele, dentro de un XObject): se cubren con un rectángulo blanco sobre fondo blanco.
         blanco = op.get("blanquear", {}).get(str(i + 1))

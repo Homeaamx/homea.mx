@@ -613,6 +613,19 @@
       "url": "/listas-de-precios/onix-mosaico-veneciano.pdf"
     }
   },
+  "laminam": {
+    "eyebrow": "Italiano · Gran formato · Resistente",
+    "titulo": "Superficies porcelánicas Laminam",
+    "descripcion": "Láminas porcelánicas italianas de gran formato y espesor mínimo con efecto mármol, piedra, metal y madera, para cubiertas de cocina, muros, pisos y mobiliario.",
+    "cta": {
+      "texto": "Ver catálogo oficial",
+      "url": "/listas-de-precios/laminam.pdf"
+    },
+    "cta2": {
+      "texto": "Sitio oficial",
+      "url": "https://www.laminam.com/es/"
+    }
+  },
   "peerless": {
     "eyebrow": "Práctico · Confiable · Accesible",
     "titulo": "Grifería Peerless",

@@ -13,7 +13,7 @@
 | Canal | En Shopify | En el sitio |
 |---|---|---|
 | **SHOPIFY** (55) | Catálogo completo, precio, inventario, carrito y checkout | `/marcas/<slug>` **con** listado y filtros de productos (Storefront API); aparece en PLP, filtros y buscador |
-| **SOLO PDF** (29) | No se sube | El botón de la marca en `/marcas` abre `/marcas/<slug>`, que muestra **el PDF** (catálogo o lista) y la cotización por WhatsApp, **sin** listado ni filtros de Shopify. Existe **por SEO** |
+| **SOLO PDF** (30) | No se sube | El botón de la marca en `/marcas` abre `/marcas/<slug>`, que muestra **el PDF** (catálogo o lista) y la cotización por WhatsApp, **sin** listado ni filtros de Shopify. Existe **por SEO** |
 
 En el código, el canal vive en el tile de `preview/marcas.html` (`data-canal="shopify|pdf"`), pasa a
 `data/marcas.json` con `npm run marcas` y la plantilla `app/(es)/marcas/[marca]/page.tsx` lo respeta.
@@ -135,7 +135,7 @@ revisarlo antes de cargar precios (tarea en el plan, Fase 4.5).
 | WHIRLPOOL | WHIRLPOOL | WHIRL | 282 | 30% | `/marcas/whirlpool` | completo | Validar margen con lista PPS (nota 4 de la política) |
 | WOLF | IESA/LAVISH | WOLF | 665 | 10% | `/marcas/wolf` | completo | Condición distinta para fuera de línea vs. de línea |
 
-## SOLO PDF — 29 marcas
+## SOLO PDF — 30 marcas
 
 | Marca | Proveedor | Línea SAE | Productos tras carga | Descuento Shopify (PLATA) | Página | Arte | Nota |
 |---|---|---|---:|---:|---|---|---|
@@ -163,6 +163,7 @@ revisarlo antes de cargar precios (tarea en el plan, Fase 4.5).
 | MR STEAM | GRUPO 90 | MRSTE | 28 | 10% | `/marcas/mr-steam` | completo |  |
 | NOBILI | GRUPO 90 | NOBIL | 191 | 10% | `/marcas/nobili` | completo |  |
 | ONIX | — | — | — | **PENDIENTE** | `/marcas/onix` | completo | Mosaico veneciano, residencial; no venía en el Excel, se queda (Carla, 2026-09-21) |
+| LAMINAM | IS&Q | — | — | — (solo PDF) | `/marcas/laminam` | completo | Recubrimientos y Superficies (piedras sinterizadas, muros, pisos), premium. **Alta como SOLO PDF (Carla, 2026-12-01)**: lista de precios público jul 2026 (`/listas-de-precios/laminam.pdf`, sin los datos de IS&Q) y botón "Sitio oficial" a laminam.com. Sin descuento Shopify: no se sube a tienda |
 | SAUNA ESTILO | GRUPO 90 | — | — | 10% | `/marcas/sauna-estilo` | completo | Vapor y Sauna. Alta como SOLO PDF (Carla, 2026-09-22) · PDF pendiente (Carla, 2026-10-22) |
 | TREESSE | GRUPO 90 | — | — | 10% | `/marcas/treesse` | completo | Baños y saunas. Alta como SOLO PDF (Carla, 2026-09-22) · PDF pendiente (Carla, 2026-10-22) |
 | VALSIR | GRUPO 90 | — | 0 | 10% | `/marcas/valsir` | completo | PDF pendiente (Carla, 2026-10-22) |

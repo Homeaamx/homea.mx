@@ -2091,6 +2091,7 @@ a.pcard { border-bottom: 1px solid var(--border); color: inherit; }
 .brandtile[data-brand="kaldewei"]{--lazy-bg: url('/assets/photos/brands/kaldewei-banos.webp');}
 .brandtile[data-brand="kraus"]{--lazy-bg: url('/assets/photos/brands/kraus-tarjas-y-griferia.webp');}
 .brandtile[data-brand="onix"]{--lazy-bg: url('/assets/photos/brands/onix-superficies.webp');}
+.brandtile[data-brand="laminam"]{--lazy-bg: url('/assets/photos/brands/laminam-superficies-porcelanicas.webp');}
 .brandtile[data-brand="sauna-estilo"]{--lazy-bg: url('/assets/photos/brands/sauna-estilo-saunas.webp');}
 .brandtile[data-brand="treesse"]{--lazy-bg: url('/assets/photos/brands/treesse-wellness.webp');}
 .brandtile[data-brand="valsir"]{--lazy-bg: url('/assets/photos/brands/valsir-banos.webp');}

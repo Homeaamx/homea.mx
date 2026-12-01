@@ -20,6 +20,7 @@
       "jacuzzi": ["tinas-de-inmersion", "carril-de-nado", "jacuzzi"]
     },
     "recubrimientos-y-superficies": {
+      "laminam": ["piedras-sinterizadas", "muros", "pisos"],
       "onix": ["muros", "pisos"]
     },
     "chimeneas-y-calentadores": {

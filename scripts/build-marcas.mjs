@@ -59,6 +59,8 @@ const NOMBRES = {
   jacuzzi: "Jacuzzi", clearlight: "Clearlight",
   // Solo PDF por decisión de Carla (2026-09-21): Onix se queda (Firplak se eliminó el 2026-10-22).
   onix: "Onix",
+  // Solo PDF, Recubrimientos y Superficies (Carla, 2026-12-01).
+  laminam: "Laminam",
   // Grupo 90, solo PDF (Carla, 2026-09-22).
   catalano: "Catalano", kaldewei: "Kaldewei", treesse: "Treesse", "sauna-estilo": "Sauna Estilo",
 };
