@@ -90,6 +90,7 @@ Migramos de OXATIS → Next.js conservando el dominio `homea.mx`. El riesgo #1 e
 - `docs/GUIAS-BLOG-SHOPIFY.md` — **los artículos de Guías se escriben y publican en el blog "Guías" de Shopify** (2026-10-14): etiquetas que los ubican, URL que resulta, cómo se refrescan. 16 guías publicadas (una por subcategoría/macro).
 - `docs/COLORES-POR-MARCA.md` — círculos de color en tarjeta (hover cambia la foto, clic cambia la tarjeta), ficha y filtro Color. **Al cargar una marca con modelos en varios colores:** `scripts/grupos-color.py <marca> --aplicar` + muestras en `lib/coloresModelo.ts`.
 - `docs/CATALOGACION-CAMPANAS.md` — **filtro Diseño de campanas**: se decide por la forma en la foto, no por el nombre del proveedor (tabla con ejemplos). Usarla al cargar campanas de cualquier marca.
+- `docs/PATRON-PROXIMAMENTE.md` — **patrón "Próximamente"** para secciones en construcción (contenido borroso + tarjeta dorada que sigue el scroll). Estilos y JS ya son globales: solo se copia la plantilla.
 - `docs/PATRON-FICHAS-TIPO.md` — patrón "Planos de cocina": fichas de tipo de producto en Guías (diagrama de línea + hover puertas abiertas). Referencia: Refrigeradores. **Usar este patrón al definir los tipos de cada categoría nueva.**
 - `docs/FASE1-CONCEPTO-Y-SECCIONES.md` — concepto + arquitectura de secciones de la landing.
 - `docs/FASE1-ANALISIS-Y-SECCIONES.md` — análisis (auditoría+benchmark) + secciones por plantilla (7 plantillas).

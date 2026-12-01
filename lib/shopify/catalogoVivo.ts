@@ -67,7 +67,7 @@ const IDENTIFICADORES = [
  * `fichas` e `instalacion` vacíos: para pintar una ficha hay que pedirlo con
  * productoVivoPorSku (consulta completa).
  */
-const camposProducto = (completo: boolean) => /* GraphQL */ `
+const camposProducto = (completo: boolean, pdfs = completo) => /* GraphQL */ `
   fragment ProductoVivo on Product {
     id
     handle
@@ -90,7 +90,7 @@ const camposProducto = (completo: boolean) => /* GraphQL */ `
       }
     }
     metafields(identifiers: [${IDENTIFICADORES}]) { namespace key value }
-    ${completo ? `fichas: metafield(namespace: "homea", key: "fichas_tecnicas") {
+    ${pdfs ? `fichas: metafield(namespace: "homea", key: "fichas_tecnicas") {
       references(first: 10) { nodes { __typename ... on GenericFile { url mimeType } } }
     }
     instalacion: metafield(namespace: "homea", key: "instrucciones_instalacion") {
@@ -100,6 +100,8 @@ const camposProducto = (completo: boolean) => /* GraphQL */ `
 `;
 const CAMPOS_PRODUCTO = camposProducto(true);
 const CAMPOS_LISTA = camposProducto(false);
+/** Ligero + PDFs: buscador de fichas técnicas de /herramientas (sin descripción). */
+const CAMPOS_LISTA_PDFS = camposProducto(false, true);
 
 const CONSULTA_COLECCION = /* GraphQL */ `
   ${CAMPOS_LISTA}
@@ -141,6 +143,17 @@ const CONSULTA_POR_MARCA = /* GraphQL */ `
 const CONSULTA_BUSQUEDA = /* GraphQL */ `
   ${CAMPOS_LISTA}
   query Buscar($consulta: String!, $primeros: Int!) @inContext(country: MX, language: ES) {
+    search(query: $consulta, first: $primeros, types: PRODUCT, prefix: LAST, unavailableProducts: SHOW) {
+      totalCount
+      nodes { ... on Product { ...ProductoVivo } }
+    }
+  }
+`;
+
+/** La misma búsqueda, con la ficha técnica y la guía de instalación (PDFs). */
+const CONSULTA_BUSQUEDA_PDFS = /* GraphQL */ `
+  ${CAMPOS_LISTA_PDFS}
+  query BuscarFichas($consulta: String!, $primeros: Int!) @inContext(country: MX, language: ES) {
     search(query: $consulta, first: $primeros, types: PRODUCT, prefix: LAST, unavailableProducts: SHOW) {
       totalCount
       nodes { ... on Product { ...ProductoVivo } }
@@ -710,9 +723,10 @@ export async function productosEnStock(maximo = 500): Promise<ProductoVivo[]> {
 export async function buscarVivo(
   consulta: string,
   primeros: number,
+  conPdfs = false,
 ): Promise<{ total: number; productos: ProductoVivo[] }> {
   const data: { search: { totalCount: number; nodes: ProductoRaw[] } } = await shopifyFetch(
-    CONSULTA_BUSQUEDA,
+    conPdfs ? CONSULTA_BUSQUEDA_PDFS : CONSULTA_BUSQUEDA,
     {
       variables: { consulta, primeros },
       tags: [TAG_CATALOGO],

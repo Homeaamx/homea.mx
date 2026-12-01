@@ -10,7 +10,8 @@
 <style>
 /* ===== Ofertas — composición 2026-08-25 =====
    Una sola URL todo el año. El contenido rota por datos:
-   - Hero "próxima temporada" con cuenta regresiva (data-cdown) — default.
+   - Hero permanente (2026-11-30: "Los mejores descuentos…", botones a #stock
+     y #promos; sin cuenta regresiva desde que pasó el Buen Fin) — default.
    - Hero de temporada activa (data-inicio/fin) que lo sustituye en vigencia.
    - Paquetes de proveedor con data-vence: al vencer, la tarjeta se remueve.
    Secciones (2026-10-19): 1 hero countdown (cabe en la primera vista) · 2 stock
@@ -30,6 +31,34 @@
 .of-nexthero h1 { color: var(--homea-bone); font-size: clamp(38px, min(4.4vw, 7svh), 64px); max-width: 700px; margin: 0; }
 .of-nexthero .sub { color: rgba(247,243,236,.86); font-weight: 400; max-width: 520px; margin: 14px 0 0; }
 .of-nexthero .ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+/* Texto en la columna del contenedor (Carla, 2026-11-30: donde estaba) y el
+   sello a la derecha, dentro del mismo contenedor. */
+.of-nexthero .container { display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+.of-hero-txt { min-width: 0; }
+/* Sello "Hasta −80 %": círculo relleno de oro; los textos se miden con el
+   círculo (cqi) para que todo crezca en proporción. */
+.of-sello { position: relative; flex: none; width: clamp(200px, 21vw, 320px); aspect-ratio: 1; border-radius: 50%;
+  container-type: inline-size; display: grid; place-items: center; text-decoration: none;
+  background: var(--homea-gold); color: var(--homea-black); box-shadow: 0 18px 50px rgba(10,10,10,.45);
+  animation: of-sello-entra 900ms var(--ease-reveal, cubic-bezier(.2,.7,.2,1)) 250ms both;
+  transition: transform var(--dur-med) var(--ease-standard); }
+.of-sello:hover { transform: translateY(-4px) scale(1.02); }
+.of-sello:focus-visible { outline: 2px solid var(--homea-bone); outline-offset: 6px; }
+/* Filete interior y halo que late. */
+.of-sello::before { content: ""; position: absolute; inset: 4.5%; border-radius: 50%; border: 1px solid rgba(10,10,10,.35); }
+.of-sello::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--homea-gold);
+  animation: of-sello-halo 2.8s ease-out 1.2s infinite; pointer-events: none; }
+.of-sello-in { display: flex; flex-direction: column; align-items: center; text-align: center; line-height: 1; }
+.of-sello .hasta, .of-sello .de { font-family: var(--font-sans); font-weight: 600; text-transform: uppercase;
+  font-size: 6.2cqi; letter-spacing: .22em; margin-right: -.22em; }
+/* Cifra con la fuente de precios y % de toda la página (HK Grotesk, como el
+   "−25%" y los precios de las tarjetas: lining + tabular, sin apretar). */
+.of-sello .pct { font-family: var(--font-cifras); font-weight: 700; font-size: 30cqi; letter-spacing: 0;
+  font-variant-numeric: lining-nums tabular-nums; line-height: 1; margin: 3cqi 0 2.5cqi; white-space: nowrap; }
+@keyframes of-sello-entra { from { opacity: 0; transform: scale(.6) rotate(-14deg); } to { opacity: 1; transform: none; } }
+@keyframes of-sello-halo { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.22); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .of-sello, .of-sello::after { animation: none; } .of-sello:hover { transform: none; } }
+@media (max-width: 900px) { .of-sello { width: clamp(150px, 26vw, 200px); } }
 .of-cdown { display: flex; gap: clamp(18px, 3vw, 42px); margin: clamp(16px, 3svh, 30px) 0 4px; }
 .of-cdown .cell { text-align: left; }
 .of-cdown .num { font-family: var(--font-display); font-weight: 400; font-size: clamp(40px, min(4.8vw, 7.5svh), 70px); line-height: 1;
@@ -63,16 +92,6 @@
 /* 2 · Stock con precio final — tarjetas del catálogo (theme.css .pcard). */
 .of-stock { padding-bottom: 72px; }
 .of-tools { display: flex; align-items: center; gap: 14px 28px; flex-wrap: wrap; }
-.of-stock-ver { display: inline-flex; align-items: center; gap: 12px; font-size: 12px; font-weight: 600; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--homea-black); }
-.of-stock-ver select { font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 500; color: var(--homea-black);
-  border: 1px solid var(--border-strong); padding: 8px 38px 8px 12px; border-radius: 0; cursor: pointer;
-  /* Flecha ↓ como la de "Ordenar" (trazo fino, negro), a la derecha del cuadro. */
-  -webkit-appearance: none; appearance: none;
-  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 16' fill='none' stroke='%230A0A0A' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2v11M2.5 9.5 6 13l3.5-3.5'/%3E%3C/svg%3E") no-repeat right 14px center / 10px 14px; }
-.of-stock-ver select:focus { outline: 2px solid var(--homea-gold); outline-offset: 2px; }
-/* Límite de piezas a la vista: aparte del `hidden` con que filtra catalogo.js. */
-.of-stock-grid .pcard.of-fuera { display: none; }
 
 /* 3 · Paquetes de ahorro — mismo diseño que promociones.homea.mx (.bcard), con
    los tamaños de texto de esta página (Carla, 2026-10-19). */
@@ -142,7 +161,8 @@ html.of-plb-abierto { overflow: hidden; }
   .of-bcard .btn { grid-column: 1; justify-self: stretch; justify-content: center; }
   /* En móvil el contenido se apila: el hero crece lo necesario en vez de recortarse. */
   .of-nexthero { height: auto; min-height: calc(100svh - var(--nav-h) - 38px); max-height: none; }
-  .of-nexthero .container { padding-top: 28px; padding-bottom: 84px; }
+  .of-nexthero .container { padding-top: 28px; padding-bottom: 84px; flex-direction: column; align-items: flex-start; gap: 28px; }
+  .of-sello { width: 150px; }
 }
 
 /* Avísame (newsletter): banda clara con filete dorado arriba y abajo. */
@@ -298,31 +318,32 @@ html.of-plb-abierto { overflow: hidden; }
      activa se enciende solo dentro de su vigencia (data-inicio / data-fin). -->
 
 <!-- 1 · Próxima temporada — cuenta regresiva (default) -->
-<header class="of-nexthero" id="of-hero-next" data-cdown="2026-11-13T00:00:00">
+<header class="of-nexthero" id="of-hero-next">
   <img width="2000" height="1306" srcset="assets/photos/hero-thermador-cocina-400.webp 400w, assets/photos/hero-thermador-cocina-640.webp 640w, assets/photos/hero-thermador-cocina-960.webp 960w, assets/photos/hero-thermador-cocina-1280.webp 1280w, assets/photos/hero-thermador-cocina-1600.webp 1600w, assets/photos/hero-thermador-cocina.webp 2000w" sizes="100vw" fetchpriority="high" decoding="async" class="bg" src="assets/photos/hero-thermador-cocina.webp" alt="">
   <div class="veil"></div>
   <div class="container">
-    <div class="crumbs"><a href="home.html">Inicio</a><span class="sep">·</span><span>Ofertas</span></div>
-    <div class="eyebrow eyebrow-bright" style="margin:10px 0 16px">Próxima temporada · Buen Fin 2026</div>
-    <h1>Lo mejor del año <em>está por empezar</em>.</h1>
-    <div class="of-cdown figures" aria-label="Cuenta regresiva al Buen Fin">
-      <div class="cell"><div class="num" data-cd="d">—</div><div class="lbl">Días</div></div>
-      <div class="sep" aria-hidden="true">·</div>
-      <div class="cell"><div class="num" data-cd="h">—</div><div class="lbl">Horas</div></div>
-      <div class="sep" aria-hidden="true">·</div>
-      <div class="cell"><div class="num" data-cd="m">—</div><div class="lbl">Min</div></div>
-      <div class="sep" aria-hidden="true">·</div>
-      <div class="cell"><div class="num" data-cd="s">—</div><div class="lbl">Seg</div></div>
+    <div class="of-hero-txt">
+      <div class="crumbs" style="margin-bottom:18px"><a href="home.html">Inicio</a><span class="sep">·</span><span>Ofertas</span></div>
+      <h1>Los mejores descuentos <em>en productos seleccionados</em>.</h1>
+      <p class="sub">Equipo nuevo · Entrega inmediata · Oferta única</p>
+      <div class="ctas">
+        <a class="btn btn-bone" href="#stock">Conocer ofertas</a>
+        <a class="btn btn-ghost-light" href="#promos">Paquetes de marca</a>
+      </div>
     </div>
-    <p class="sub">Mientras llega, aprovecha las piezas en stock con precio final.</p>
-    <div class="ctas">
-      <a class="btn btn-bone" href="https://api.whatsapp.com/send/?phone=524461446318&amp;text=%C2%A1Hola%21%20Me%20interesan%20las%20ofertas%20y%20las%20piezas%20en%20stock." target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_ofertas_ejecutivo">Contactar a un ejecutivo</a>
-      <a class="btn btn-ghost-light" href="#promos">Paquetes</a>
-    </div>
+    <!-- Sello "Hasta −80 %" (Carla, 2026-11-30): círculo dorado; entra con giro,
+         el número cuenta de 0 a 80 y un halo late despacio. -->
+    <a class="of-sello" href="#stock" aria-label="Hasta 80 % de descuento: conocer ofertas">
+      <span class="of-sello-in" aria-hidden="true">
+        <span class="hasta">Hasta</span>
+        <span class="pct"><span class="menos">−</span><span data-of-cuenta="80">80</span><span class="signo">%</span></span>
+        <span class="de">de descuento</span>
+      </span>
+    </a>
   </div>
   <div class="of-mq" aria-hidden="true"><div class="track">
-    <span>Sub-Zero</span><span>Wolf</span><span>Gaggenau</span><span>Miele</span><span>Thermador</span><span>Monogram</span><span>Viking</span><span>Café</span><span>Smeg</span><span><b>Buen Fin · 13—17 Nov</b></span>
-    <span>Sub-Zero</span><span>Wolf</span><span>Gaggenau</span><span>Miele</span><span>Thermador</span><span>Monogram</span><span>Viking</span><span>Café</span><span>Smeg</span><span><b>Buen Fin · 13—17 Nov</b></span>
+    <span>Sub-Zero</span><span>Wolf</span><span>Gaggenau</span><span>Miele</span><span>Thermador</span><span>Monogram</span><span>Viking</span><span>Café</span><span>Smeg</span>
+    <span>Sub-Zero</span><span>Wolf</span><span>Gaggenau</span><span>Miele</span><span>Thermador</span><span>Monogram</span><span>Viking</span><span>Café</span><span>Smeg</span>
   </div></div>
 </header>
 
@@ -345,8 +366,9 @@ html.of-plb-abierto { overflow: hidden; }
 
 <!-- ============ 2 · STOCK CON PRECIO FINAL (Carla, 2026-10-16) ============
      Lo primero tras el hero: piezas de Shopify con filtros.disponibilidad =
-     "En stock" (ya con su precio final), con los filtros de Cocina y Bar. 50 a la
-     vista y el selector "Mostrar" deja ver 100, 200 o 500. Sustituye al Outlet y
+     "En stock" (ya con su precio final), con los filtros de Cocina y Bar. 50 por
+     página con flechas abajo y selector "Mostrar" 50/100/200 (catalogo.js,
+     data-cat-paginar; Carla 2026-11-30). Sustituye al Outlet y
      a las marquesinas de Stock Premium / Esencial. -->
 <section class="sec of-stock" id="stock"><div class="container">
   <div class="sec-head reveal">
@@ -365,11 +387,10 @@ html.of-plb-abierto { overflow: hidden; }
       <div class="toolbar">
         <span class="results figures" id="plpResults" data-unidad="en oferta"><!-- slot:stock-conteo -->0 piezas en oferta<!-- /slot:stock-conteo --></span>
         <div class="of-tools">
-          <label class="of-stock-ver">Mostrar <select data-of-limite aria-label="Cuántas piezas mostrar"><option value="50" selected>50 piezas</option><option value="100">100 piezas</option><option value="200">200 piezas</option><option value="500">500 piezas</option></select></label>
           <select aria-label="Ordenar"><option value="precio-desc">Precio: mayor a menor ↓</option><option value="precio-asc">Precio: menor a mayor ↓</option></select>
         </div>
       </div>
-      <div class="plp-grid of-stock-grid" data-of-grid>
+      <div class="plp-grid of-stock-grid" data-of-grid data-cat-paginar>
         <!-- slot:stock-grid --><!-- /slot:stock-grid -->
       </div>
     </div>
@@ -477,7 +498,8 @@ html.of-plb-abierto { overflow: hidden; }
 /* Ofertas — interacciones de página.
    1) Vigencias: enciende el hero de temporada solo dentro de su rango y
       remueve tarjetas con data-vence vencido. Sin JS: hero próxima temporada.
-   2) Selector "Mostrar" del stock.
+   2) Stock: el paginado y el selector "Mostrar" los pone public/catalogo.js
+      (data-cat-paginar, igual que los demás listados; Carla 2026-11-30).
    3) Cuenta regresiva del hero (data-cdown). */
 (function () {
   "use strict";
@@ -499,27 +521,21 @@ html.of-plb-abierto { overflow: hidden; }
     if (new Date(c.getAttribute("data-vence") + "T23:59:59") < hoy) c.remove();
   });
 
-  /* Stock: el selector "Mostrar" enseña las primeras 50, 100, 200 o 500 piezas
-     de las que dejan pasar los filtros (catalogo.js filtra con `hidden` y ordena
-     moviendo las tarjetas: un observador recalcula el límite tras cada cambio). */
-  var grid = document.querySelector("[data-of-grid]");
-  var sel = document.querySelector("[data-of-limite]");
-  if (grid && sel) {
-    var limitar = function () {
-      var lim = parseInt(sel.value, 10) || 50, i = 0;
-      grid.querySelectorAll("[data-cat-card]").forEach(function (c) {
-        if (c.hidden) { c.classList.remove("of-fuera"); return; }
-        c.classList.toggle("of-fuera", i >= lim);
-        i++;
-      });
+  /* Sello del hero: el número cuenta de 0 a su valor al entrar (sin
+     movimiento si el sistema lo pide). */
+  document.querySelectorAll("[data-of-cuenta]").forEach(function (el) {
+    var fin = parseInt(el.getAttribute("data-of-cuenta"), 10) || 0;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || !fin) { el.textContent = fin; return; }
+    var t0 = null, dur = 1300, espera = 450;
+    el.textContent = "0";
+    var paso = function (t) {
+      if (t0 === null) t0 = t + espera;
+      var k = Math.min(1, Math.max(0, (t - t0) / dur));
+      el.textContent = Math.round(fin * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(paso);
     };
-    var cola = 0;
-    new MutationObserver(function () {
-      if (!cola) cola = setTimeout(function () { cola = 0; limitar(); }, 0);
-    }).observe(grid, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden"] });
-    sel.addEventListener("change", limitar);
-    limitar();
-  }
+    requestAnimationFrame(paso);
+  });
 
   /* Paquetes: "Conocer más" abre el banner del fabricante. Delegado en document
      (una sola vez) para que siga vivo al navegar sin recargar. */

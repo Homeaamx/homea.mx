@@ -84,14 +84,18 @@
 .pqc-chip:hover { border-color: var(--homea-gold); color: var(--homea-gold-bright); }
 .pqc-chip.is-on { background: var(--homea-gold); border-color: var(--homea-gold); color: var(--homea-black); }
 
-.pqc-console { display: grid; grid-template-columns: 300px 1fr; align-items: stretch;
+.pqc-console { display: grid; grid-template-columns: 360px 1fr; align-items: stretch;
   background: var(--homea-espresso); border: 1px solid var(--dark-border); }
-.pqc-list { max-height: 540px; overflow-y: auto; border-right: 1px solid var(--dark-border);
+/* La lista mide lo mismo que el panel: las marcas se reparten hasta el final de la
+   sección (Carla, 2026-11-30) y, si no caben, se desplaza. */
+.pqc-list { height: 0; min-height: 100%; overflow-y: auto; border-right: 1px solid var(--dark-border);
+  display: flex; flex-direction: column;
   scrollbar-width: thin; scrollbar-color: var(--homea-gold) transparent; }
 .pqc-tab.is-hidden { display: none; }
 .pqc-tab { position: relative; display: flex; justify-content: space-between; align-items: baseline;
   gap: 14px; width: 100%; text-align: left; appearance: none; cursor: pointer; background: transparent;
-  border: 0; border-bottom: 1px solid var(--dark-border); padding: 15px 22px; font-family: inherit;
+  border: 0; border-bottom: 1px solid var(--dark-border); padding: 18px 26px; font-family: inherit;
+  flex: 1 0 auto; align-items: center;
   transition: background .25s ease; }
 .pqc-tab::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
   background: var(--homea-gold); transform: scaleY(0); transform-origin: center;
@@ -99,10 +103,13 @@
 .pqc-tab:hover { background: var(--homea-espresso-raised); }
 .pqc-tab.is-on { background: var(--homea-espresso-raised); }
 .pqc-tab.is-on::before { transform: scaleY(1); }
-.pqc-tab .b { font-family: var(--font-display); font-weight: 500; font-size: 19px;
+.pqc-tab .b { font-family: var(--font-display); font-weight: 500; font-size: 23px; white-space: nowrap;
   color: var(--dark-fg); line-height: 1.1; }
-.pqc-tab .p { font-size: 13px; color: var(--dark-fg-muted); white-space: nowrap; }
-.pqc-tab .p small { font-size: 10px; letter-spacing: .08em; }
+.pqc-tab .b .pqc-tab-n { display: block; margin-top: 5px; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--dark-fg-muted); }
+.pqc-tab .p { font-family: var(--font-cifras); font-size: 18px; font-weight: 500; color: var(--dark-fg-muted); white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums; }
+.pqc-tab .p small { font-family: var(--font-sans); font-size: 11px; letter-spacing: .08em; }
 .cur { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
 .pqc-tab .cur { margin-left: 5px; }
 .cur.mxn { color: var(--dark-fg-muted); }
@@ -118,163 +125,333 @@
 .pqc-tab:hover .bar, .pqc-tab.is-on .bar { opacity: .9; }
 
 .pqc-panels { min-width: 0; }
-.pqc-item { display: grid; grid-template-columns: 240px 1fr; align-items: stretch; }
+/* Ficha del paquete (Carla, 2026-11-30): panel claro dentro de la banda espresso;
+   cada equipo es una tarjeta con su foto y precio de Shopify que lleva a su ficha.
+   Generado por lib/paquetesCocina.ts. */
+.pqc-item { background: var(--homea-bone); color: var(--homea-black); height: 100%; }
 .pqc-item[hidden] { display: none; }
-.pqc-media { position: relative; margin: 0; overflow: hidden; min-height: 100%; }
-.pqc-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pqc-media::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(90deg, rgba(30,25,20,0) 60%, rgba(30,25,20,.5)); }
-.pqc-body { padding: 30px 34px 30px; min-width: 0; }
-.pqc-logos { display: flex; align-items: center; gap: 16px; margin: 8px 0 16px; }
-.pqc-logo { width: auto; max-width: 210px; object-fit: contain; object-position: left center; }
-.pqc-logo.plate { background: var(--homea-bone); padding: 7px 12px; box-sizing: content-box; }
-.pqc-logos .lsep { width: 1px; height: 26px; background: var(--dark-border); }
+.pqc-body { padding: 24px 30px 24px; min-width: 0; }
+/* Franja de arriba: etiqueta, logo y conteo a la izquierda; total a la derecha. */
+.pqc-top { display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid var(--border); }
+.pqc-id { min-width: 0; }
+.pqc-logos { display: flex; align-items: center; gap: 16px; margin: 0; }
+.pqc-logo { display: block; width: auto; height: 38px; max-width: 240px; object-fit: contain; object-position: left center; }
+.pqc-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin: 10px 0 0;
+  font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
+.pqc-meta > span + span::before { content: "·"; margin: 0 10px; color: var(--fg-muted); }
+.pqc-meta .tag { color: var(--accent-text); }
+.pqc-meta .figures { font-family: var(--font-cifras); letter-spacing: .06em; }
+.pqc-logos .lsep { width: 1px; height: 26px; background: var(--border-strong); }
 .pqc-sr { position: absolute; width: 1px; height: 1px; overflow: hidden;
-  clip-path: inset(50%); white-space: nowrap; margin: 0; }
-.pqc-ph { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin-bottom: 14px; }
-.pqc-ph .tag { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--homea-gold-bright); }
-.pqc-ph .ct { font-size: 12px; letter-spacing: .14em; color: var(--dark-fg-muted); }
-.pqc-item .price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 14px; }
-.pqc-item .price strong { font-size: 32px; font-weight: 500; color: var(--dark-fg); letter-spacing: .01em; }
-.pqc-item .price span.iva { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--dark-fg-muted); }
-
-.pqc-spec { width: 100%; border-collapse: collapse; }
-.pqc-spec td { padding: 12px 0; border-bottom: 1px solid var(--dark-border); vertical-align: baseline; }
-.pqc-spec .d { font-size: 14px; font-weight: 400; color: var(--dark-fg); padding-right: 14px; }
-.pqc-spec .m { font-size: 12px; color: var(--dark-fg-muted); text-align: right; max-width: 190px; }
-.pqc-note { margin: 16px 0 0; font-size: 13px; font-weight: 400; color: var(--dark-fg-muted); }
-.pqc-pdf { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600;
-  color: var(--dark-fg-muted); text-decoration: none; border-bottom: 1px solid var(--dark-border);
-  padding-bottom: 2px; transition: color .25s ease, border-color .25s ease; }
-.pqc-pdf:hover { color: var(--homea-gold-bright); border-color: var(--homea-gold); }
+  clip: rect(0 0 0 0); white-space: nowrap; margin: -1px; }
+.pqc-ph .tag { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+.pqc-sub { margin: 10px 0 0; font-size: 12px; font-weight: 400; color: var(--fg-muted); }
+.pqc-sub .figures { font-family: var(--font-cifras); font-weight: 600; color: var(--homea-black); }
+.pqc-item .price { display: flex; flex-direction: column; align-items: flex-end; text-align: right; flex: 0 1 auto; min-width: 0; }
+.pqc-item .price .monto { display: flex; align-items: baseline; gap: 8px; }
+.pqc-item .price strong { font-family: var(--font-cifras); font-size: clamp(28px, 2.4vw, 36px); font-weight: 600; line-height: 1;
+  color: var(--homea-black); font-variant-numeric: lining-nums tabular-nums; }
+.pqc-item .price .cur { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--homea-black); }
+.pqc-item .price .iva { grid-column: 1 / -1; margin-top: 6px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+/* Marcas en dólares: "Aproximadamente" + pesos arriba, el monto en dólares abajo. */
+.pqc-item .price .pre { margin-bottom: 4px; font-size: 10px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--fg-muted); }
+.pqc-item .pqc-usd { margin: 4px 0 0; font-size: 12px; font-weight: 500; }
+.pqc-item .pqc-usd .figures { font-family: var(--font-cifras); font-weight: 600; color: var(--homea-black); font-variant-numeric: lining-nums tabular-nums; }
+/* Equipos: tarjetas compactas (foto + precio, Carla 2026-11-30); el detalle va en el quick view. */
+.pqk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.pqk-card { display: flex; flex-direction: column; background: var(--homea-white); border: 1px solid var(--border);
+  padding: 10px 12px 12px; text-decoration: none; color: inherit; min-width: 0; min-height: 0;
+  transition: transform var(--dur-med) var(--ease-standard), border-color var(--dur-med) var(--ease-standard), box-shadow var(--dur-med) var(--ease-standard); }
+a.pqk-card:hover { transform: translateY(-4px); border-color: var(--homea-gold); box-shadow: var(--shadow-md); }
+.pqk-foto { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--homea-white); display: grid; place-items: center; }
+.pqk-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transition: transform 1200ms var(--ease-reveal); }
+a.pqk-card:hover .pqk-foto img { transform: scale(1.04); }
+.pqk-foto-vacia { background: var(--homea-greige); padding: 10px; text-align: center; }
+.pqk-foto-vacia span { font-size: 11px; font-weight: 500; line-height: 1.4; color: var(--fg-muted); }
+.pqk-precio { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.pqk-precio strong { font-family: var(--font-cifras); font-size: 16px; font-weight: 700; color: var(--homea-black); font-variant-numeric: lining-nums tabular-nums; }
+.pqk-precio small { font-size: 10px; font-weight: 600; letter-spacing: .1em; color: var(--homea-black); }
+.pqk-precio-falta { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+.pqk-card.is-falta { background: transparent; border-style: dashed; }
+.pqk-personaliza { background: var(--homea-greige); border-color: transparent; gap: 8px; padding: 14px; }
+.pqk-personaliza .eyebrow { margin: 0; font-size: 10px; color: var(--accent-text); }
+.pqk-pers-t { font-family: var(--font-display); font-size: 19px; line-height: 1.15; color: var(--homea-black); }
+.pqk-pers-ar { margin-top: auto; font-size: 20px; color: var(--accent-text); }
+/* Pie: botones y notas en una franja. */
+.pqc-pie { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; margin-top: 14px; }
+.pqc-notas { flex: 0 1 340px; margin-left: auto; text-align: right; }
+.pqc-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+.pqc-ctas .btn { padding: 14px 18px; letter-spacing: .14em; }
+.pqc-faltan, .pqc-item .pqc-note { margin: 0; font-size: 12px; font-weight: 400; line-height: 1.45; color: var(--fg-muted); }
+.pqc-faltan { color: #8c2f24; }
+/* Escritorio: toda la consola (marcas + paquete) cabe en una vista, sin desplazar la
+   página; las tarjetas se reparten en dos filas de 5 y se ajustan al alto disponible. */
+@media (min-width: 961px) {
+  .pqc-console { height: clamp(540px, calc(100svh - var(--nav-h) - 96px), 860px); }
+  .pqc-panels { min-height: 0; overflow: hidden; }
+  .pqc-body { height: 100%; display: flex; flex-direction: column; overflow: hidden; }
+  .pqk-grid { flex: 1; min-height: 0; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .pqk-card { overflow: hidden; }
+  .pqk-foto { aspect-ratio: auto; flex: 1; min-height: 0; }
+}
+/* Pantallas bajas (laptops de 720–780 px): encabezado y pie más apretados para que
+   las fotos conserven tamaño. */
+@media (min-width: 961px) and (max-height: 800px) {
+  .pqc-body { padding: 16px 24px 16px; }
+  .pqc-top { padding-bottom: 10px; margin-bottom: 10px; }
+  .pqc-logo { height: 30px; }
+  .pqc-meta { margin-top: 6px; }
+  .pqc-item .price strong { font-size: 26px; }
+  .pqc-item .price .pre { margin-bottom: 2px; }
+  .pqc-item .price .iva, .pqc-item .pqc-usd { margin-top: 2px; }
+  .pqk-grid { gap: 8px; }
+  .pqk-card { padding: 8px 10px 8px; }
+  .pqk-precio { margin-top: 6px; }
+  .pqk-precio strong { font-size: 14px; }
+  .pqc-pie { margin-top: 10px; gap: 6px; }
+  .pqc-ctas .btn { padding: 11px 16px; }
+}
+/* El panel es claro dentro de una banda .on-dark: sus textos y enlaces no heredan
+   los colores de la banda (`.on-dark p` / `.on-dark a` de tokens-v2.css). */
+.pqc-band .pqc-item p, .pqc-band .pqc-item a { color: var(--homea-black); }
+.pqc-band .pqc-item .pqc-sub, .pqc-band .pqc-item .pqk-precio-falta,
+.pqc-band .pqc-item .pqc-note, .pqc-band .pqc-item .pqc-usd { color: var(--fg-muted); }
+.pqc-band .pqc-item .pqc-faltan { color: #8c2f24; }
+.pqc-band .pqc-item .btn-ghost { border-color: var(--homea-black); }
+.pqc-band .pqc-item .btn-ghost:hover { background: var(--homea-black); color: var(--homea-white); }
+@media (max-width: 560px) {
+  .pqc-top { flex-direction: column; align-items: flex-start; }
+  .pqc-item .price { align-items: flex-start; text-align: left; }
+  .pqc-ctas { width: 100%; }
+  .pqc-notas { text-align: left; max-width: none; }
+  .pqc-meta .figures { display: none; }
+  .pqc-ctas .btn { flex: 1 1 100%; justify-content: center; }
+}
+/* Quick view de los equipos del paquete (Carla, 2026-11-30): fotos completas y
+   descripción breve; "Ver producto completo" lleva a la ficha. */
+.pqv { position: fixed; inset: 0; z-index: 300; display: grid; place-items: center; padding: 16px;
+  background: rgba(10,10,10,.62); opacity: 0; transition: opacity .26s var(--ease-standard); }
+.pqv.on { opacity: 1; }
+.pqv[hidden] { display: none; }
+html.pqv-abierto { overflow: hidden; }
+.pqv-in { position: relative; width: min(920px, 100%); max-height: calc(100svh - 32px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--homea-bone); color: var(--homea-black); display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px;
+  padding: 32px; box-shadow: var(--shadow-lg); transform: translateY(12px); transition: transform .3s var(--ease-standard); }
+.pqv.on .pqv-in { transform: none; }
+.pqv-x { position: absolute; top: 10px; right: 12px; width: 40px; height: 40px; border: 0; background: none; cursor: pointer;
+  font-size: 30px; line-height: 1; color: var(--homea-black); }
+.pqv-x:focus-visible, .pqv-th:focus-visible { outline: 1px solid var(--homea-gold); outline-offset: 2px; }
+.pqv-main { position: relative; aspect-ratio: 1 / 1; background: var(--homea-white); border: 1px solid var(--border); overflow: hidden; }
+.pqv-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+/* Flechas para recorrer las fotos (también con ← →). */
+.pqv-fl { position: absolute; top: 50%; z-index: 1; width: 44px; height: 44px; margin-top: -22px; display: grid; place-items: center;
+  border: 1px solid var(--border); border-radius: 50%; background: rgba(255,255,255,.92); color: var(--homea-black); cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+.pqv-fl:hover { background: var(--homea-white); border-color: var(--homea-gold); }
+.pqv-fl:focus-visible { outline: 1px solid var(--homea-gold); outline-offset: 2px; }
+.pqv-fl svg { width: 20px; height: 20px; }
+.pqv-fl[data-pqv-paso="-1"] { left: 12px; }
+.pqv-fl[data-pqv-paso="1"] { right: 12px; }
+.pqv-cuenta { position: absolute; right: 12px; bottom: 10px; z-index: 1; font-family: var(--font-cifras); font-size: 12px;
+  font-variant-numeric: tabular-nums; color: var(--fg-muted); background: rgba(255,255,255,.85); padding: 2px 8px; }
+.pqv-ths { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.pqv-th { width: 58px; height: 58px; padding: 0; border: 1px solid var(--border); background: var(--homea-white); cursor: pointer; }
+.pqv-th img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.pqv-th.is-on { border-color: var(--homea-gold); box-shadow: inset 0 0 0 1px var(--homea-gold); }
+.pqv-info { display: flex; flex-direction: column; min-width: 0; padding-top: 8px; }
+.pqv-info .eyebrow { margin: 0 0 10px; color: var(--accent-text); }
+.pqv-t { margin: 0; font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; color: var(--homea-black); }
+.pqv-mod { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 0; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+.pqv-mod .figures { font-family: var(--font-cifras); letter-spacing: .04em; color: var(--homea-black); }
+.pqv-pr { margin: 18px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.pqv-pr strong { font-family: var(--font-cifras); font-size: 30px; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+.pqv-pr small { font-size: 12px; font-weight: 600; letter-spacing: .1em; }
+.pqv-pr s { font-family: var(--font-cifras); font-size: 13px; color: var(--fg-muted); width: 100%; }
+.pqv-iva { margin: 6px 0 0; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--fg-muted); }
+.pqv-d { margin: 18px 0 0; font-size: 14px; font-weight: 400; line-height: 1.6; color: var(--homea-black); }
+.pqv-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 22px; }
+.pqv-wa { margin-top: 14px; align-self: flex-start; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--homea-black); text-decoration: none; border-bottom: 1px solid var(--homea-gold); padding-bottom: 3px; }
+.pqv-wa:hover { color: var(--accent-text); }
+@media (max-width: 720px) {
+  .pqv { padding: 0; place-items: end stretch; }
+  .pqv-in { grid-template-columns: 1fr; gap: 18px; padding: 20px 18px 24px; max-height: 92svh; width: 100%; }
+  .pqv-main { aspect-ratio: 4 / 3; }
+  .pqv-ctas .btn { flex: 1 1 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .pqv, .pqv-in { transition: none; } }
 .pqc-band .band-note { margin: 22px 0 0; font-size: 13px; font-weight: 400; color: var(--dark-fg-muted); }
 
 @media (max-width: 960px) {
   .pqc-console { grid-template-columns: 1fr; }
-  .pqc-list { display: flex; max-height: none; overflow-x: auto; overflow-y: hidden;
+  .pqc-list { height: auto; min-height: 0; display: flex; flex-direction: row; max-height: none; overflow-x: auto; overflow-y: hidden;
     border-right: 0; border-bottom: 1px solid var(--dark-border); }
-  .pqc-tab { flex: 0 0 auto; flex-direction: column; align-items: flex-start; gap: 4px;
+  .pqc-tab .b { font-size: 20px; }
+  .pqc-tab .p { font-size: 15px; }
+  .pqc-tab { flex: 0 0 auto; width: auto; flex-direction: column; align-items: flex-start; gap: 4px;
     border-bottom: 0; border-right: 1px solid var(--dark-border); padding: 14px 18px; }
   .pqc-tab::before { width: auto; height: 2px; left: 0; right: 0; top: auto; bottom: 0;
     transform: scaleX(0); }
   .pqc-tab.is-on::before { transform: scaleX(1); }
-  .pqc-item { grid-template-columns: 1fr; }
-  .pqc-media { min-height: 0; height: 172px; }
-  .pqc-media::after { background: linear-gradient(180deg, rgba(30,25,20,0) 55%, rgba(30,25,20,.6)); }
-  .pqc-body { padding: 24px 22px 28px; }
+  .pqc-body { padding: 24px 18px 26px; }
   .pqc-logo { max-width: 170px; }
-  /* Tabla → filas apiladas: descripción arriba, modelo abajo (los modelos
-     compuestos no caben a dos columnas en 375px). */
-  .pqc-spec, .pqc-spec tbody { display: block; }
-  .pqc-spec tr { display: block; padding: 11px 0; border-bottom: 1px solid var(--dark-border); }
-  .pqc-spec td { display: block; padding: 0; border-bottom: 0; }
-  .pqc-spec .m { text-align: left; white-space: normal; margin-top: 3px; }
+  .pqk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pqk-card { padding: 8px 8px 10px; }
+  .pqk-precio strong { font-size: 14px; }
+  .pqk-pers-t { font-size: 15px; }
 }
 
-/* ---- 2 · Comparativos: duelos tipográficos ---- */
-.hrm-vs { border-top: 1px solid var(--border); margin-top: 44px; }
-.hrm-vs a { display: grid; grid-template-columns: 190px 1fr auto; gap: 32px; align-items: center;
-  padding: 34px 10px; border-bottom: 1px solid var(--border); text-decoration: none; color: inherit;
-  transition: background .3s ease, padding-left .3s ease; }
-.hrm-vs a:hover { background: var(--surface-alt); padding-left: 24px; }
-.hrm-vs .cat { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--fg-muted); }
-.hrm-vs h3 { margin: 0; font-family: var(--font-display); font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; font-weight: 500; }
-.hrm-vs h3 i { color: var(--accent-text); font-size: .62em; padding: 0 .35em; }
-.hrm-vs .arrow-link { white-space: nowrap; }
-@media (max-width: 860px) {
-  .hrm-vs a { grid-template-columns: 1fr; gap: 10px; padding: 26px 6px; }
+/* ---- 2 · Comparativos: biblioteca de PDFs (Carla, 2026-11-30) ----
+   Los mismos comparativos de OXATIS, re-hospedados en Shopify Files; tarjetas
+   con la portada del PDF y filtro por categoría. Datos: data/comparativos.json,
+   tarjetas: scripts/comparativos.py. */
+.cmp-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 48px; flex-wrap: wrap; }
+.cmp-head .sec-head { margin-bottom: 0; }
+.cmp-filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.cmp-chip { appearance: none; cursor: pointer; border: 1px solid var(--border-strong); background: transparent; color: var(--homea-black);
+  padding: 10px 16px; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+  transition: background var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.cmp-chip .figures { margin-left: 6px; font-family: var(--font-cifras); letter-spacing: 0; color: var(--fg-muted); }
+.cmp-chip:hover { border-color: var(--homea-gold); }
+.cmp-chip.is-on { background: var(--homea-black); border-color: var(--homea-black); color: var(--homea-white); }
+.cmp-chip.is-on .figures { color: var(--homea-gold-bright); }
+.cmp-chip:focus-visible { outline: 1px solid var(--homea-gold); outline-offset: 2px; }
+.cmp-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
+.cmp-card { display: flex; flex-direction: column; background: var(--homea-white); border: 1px solid var(--border); border-top: 2px solid transparent;
+  text-decoration: none; color: inherit; min-width: 0;
+  transition: transform var(--dur-med) var(--ease-standard), border-color var(--dur-med) var(--ease-standard), box-shadow var(--dur-med) var(--ease-standard); }
+.cmp-card[hidden] { display: none; }
+.cmp-card:hover { transform: translateY(-4px); border-top-color: var(--homea-gold); box-shadow: var(--shadow-md); }
+.cmp-portada { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--homea-espresso); }
+.cmp-portada img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1200ms var(--ease-reveal); }
+.cmp-card:hover .cmp-portada img { transform: scale(1.04); }
+.cmp-info { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.cmp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.cmp-cat { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+.cmp-info h3 { margin: 8px 0 6px; font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.15; color: var(--homea-black); }
+.cmp-info p { margin: 0; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--fg-muted); }
+.cmp-pie { display: flex; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); margin-top: auto; }
+.cmp-info p { margin-bottom: 16px; }
+.cmp-meta { white-space: nowrap; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--fg-muted); }
+.cmp-meta .figures { font-family: var(--font-cifras); letter-spacing: 0; color: var(--homea-black); }
+.cmp-ir { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--homea-black); }
+.cmp-ir svg { width: 16px; height: 16px; color: var(--accent-text); transition: transform var(--dur-fast) var(--ease-standard); }
+.cmp-card:hover .cmp-ir svg { transform: translate(2px, -2px); }
+.cmp-nota { margin: 32px 0 0; font-size: 13px; font-weight: 400; color: var(--fg-muted); }
+.cmp-nota a { color: var(--homea-black); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--homea-gold); }
+@media (max-width: 1180px) { .cmp-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .cmp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+@media (max-width: 560px) {
+  .cmp-grid { grid-template-columns: minmax(0, 1fr); }
+  .cmp-filtros { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .cmp-chip { flex: none; }
 }
 
-/* ---- 3 · Tips: mosaico de video ---- */
-.hrm-tips { display: grid; grid-template-columns: 1.35fr 1fr; grid-template-rows: auto auto; gap: 20px; margin-top: 44px; }
+/* ---- 3 · Tips: 3 shorts del canal de YouTube (Carla, 2026-12-01) ----
+   Solo miniatura + título + enlace directo al short (no se incrusta el video, la
+   página no carga nada de YouTube). "Conocer más" lleva al canal. */
+.hrm-tips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 44px; }
 .hrm-tip { position: relative; display: flex; flex-direction: column; background: var(--surface);
-  border: 1px solid var(--border); text-decoration: none; color: inherit; overflow: hidden;
-  transition: transform .3s ease, border-color .3s ease; }
-.hrm-tip:hover { transform: translateY(-4px); border-color: var(--border-strong); }
-.hrm-tip.featured { grid-row: 1 / 3; }
-.hrm-tip .media { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
-.hrm-tip.featured .media { aspect-ratio: auto; flex: 1; min-height: 340px; }
-.hrm-tip .media img { width: 100%; height: 100%; object-fit: cover; display: block;
-  transition: transform .8s cubic-bezier(.2, .6, .2, 1); }
+  border: 1px solid var(--border); border-top: 2px solid transparent; text-decoration: none; color: inherit; overflow: hidden; min-width: 0;
+  transition: transform var(--dur-med) var(--ease-standard), border-color var(--dur-med) var(--ease-standard), box-shadow var(--dur-med) var(--ease-standard); }
+.hrm-tip:hover { transform: translateY(-4px); border-top-color: var(--homea-gold); box-shadow: var(--shadow-md); }
+.hrm-tip .media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; background: var(--homea-espresso); }
+.hrm-tip .media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 1200ms var(--ease-reveal); }
 .hrm-tip:hover .media img { transform: scale(1.04); }
 .hrm-tip .play { position: absolute; left: 20px; bottom: 20px; width: 52px; height: 52px;
-  background: var(--homea-gold); display: grid; place-items: center; transition: transform .3s ease; }
+  background: var(--homea-gold); display: grid; place-items: center; transition: transform var(--dur-fast) var(--ease-standard); }
 .hrm-tip:hover .play { transform: scale(1.12); }
 .hrm-tip .play svg { width: 17px; height: 17px; fill: var(--homea-black); margin-left: 2px; }
-.hrm-tip .cap { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 20px 22px 22px; }
-.hrm-tip .cap h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 22px; line-height: 1.2; }
-.hrm-tip .cap .dur { font-size: 13px; color: var(--fg-muted); white-space: nowrap; }
-.hrm-tip-ask { display: flex; flex-direction: column; justify-content: center; gap: 16px;
-  background: transparent; border: 1px solid var(--border-strong); padding: 34px 30px; }
-.hrm-tip-ask h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 25px; line-height: 1.2; }
-.hrm-tip-ask h3 i { color: var(--accent-text); }
-.hrm-tip-ask p { margin: 0; font-size: 15px; font-weight: 400; color: var(--fg-muted); }
-@media (max-width: 860px) {
-  .hrm-tips { grid-template-columns: 1fr; }
-  .hrm-tip.featured { grid-row: auto; }
+.hrm-tip .cap { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; }
+.hrm-tip .cap .src { font-size: 10px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--accent-text); }
+.hrm-tip .cap h3 { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: 24px; line-height: 1.15; color: var(--homea-black); }
+.hrm-tips-pie { display: flex; justify-content: center; margin-top: 36px; }
+@media (max-width: 900px) { .hrm-tips { gap: 14px; } .hrm-tip .cap h3 { font-size: 20px; } .hrm-tip .play { left: 14px; bottom: 14px; width: 44px; height: 44px; } }
+@media (max-width: 640px) {
+  /* En celular, riel horizontal: se ven los 3 sin una columna kilométrica. */
+  .hrm-tips { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 32px -16px 0; padding: 0 16px 6px; scrollbar-width: none; }
+  .hrm-tips::-webkit-scrollbar { display: none; }
+  .hrm-tip { flex: 0 0 72%; scroll-snap-align: start; }
 }
 
-/* ---- 4 · Fichas técnicas: consola ---- */
+/* ---- 4 · Fichas técnicas: buscador con desplegable (Carla, 2026-12-01) ----
+   Busca en vivo en Shopify (/api/fichas, solo lo publicado) y cada fila abre
+   directo el PDF de la ficha técnica o el de la guía de instalación. Ghost de
+   autollenado como en Guías (Tab o → lo aceptan). JS al final de la página. */
 .hrm-fichas { display: grid; grid-template-columns: 1fr 1.1fr; gap: 64px; align-items: center; }
 .hrm-finder { background: var(--surface); border: 1px solid var(--border-strong); padding: 40px 38px; }
 .hrm-finder .f-label { font-size: 12px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
   color: var(--fg-muted); margin-bottom: 14px; }
-.hrm-finder form { display: flex; gap: 0; margin-bottom: 22px; }
-.hrm-finder input { flex: 1; min-width: 0; appearance: none; border: 1px solid var(--border-strong);
-  border-right: none; background: var(--bg); padding: 15px 16px; font-family: inherit; font-size: 15px;
-  color: var(--fg); outline: none; transition: border-color .25s ease; }
-.hrm-finder input:focus { border-color: var(--homea-gold); }
-.hrm-finder input::placeholder { color: var(--fg-subtle); }
-.hrm-finder button { flex: 0 0 auto; }
-.hrm-brandlinks { display: flex; flex-wrap: wrap; gap: 8px 8px; }
-.hrm-brandlinks a { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
-  color: var(--fg-muted); text-decoration: none; border: 1px solid var(--border); padding: 8px 13px;
-  transition: all .25s ease; }
-.hrm-brandlinks a:hover { border-color: var(--homea-gold); color: var(--accent-text); }
-.hrm-finder .f-micro { margin: 22px 0 0; font-size: 13px; font-weight: 400; color: var(--fg-muted); }
+.ftk { position: relative; margin-bottom: 30px; }
+.ftk-bar { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border-strong);
+  padding: 0 14px 0 16px; transition: border-color var(--dur-fast) var(--ease-standard); }
+.ftk-bar:focus-within { border-color: var(--homea-gold); }
+.ftk-bar > svg { width: 19px; height: 19px; flex: none; color: var(--accent-text); }
+.ftk-campo { position: relative; flex: 1; min-width: 0; display: flex; }
+.ftk-input { width: 100%; position: relative; z-index: 1; appearance: none; border: none; background: transparent; outline: none;
+  padding: 16px 0; font-family: var(--font-sans); font-size: 15px; color: var(--fg); }
+.ftk-input::placeholder { color: var(--fg-subtle); }
+.ftk-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.ftk-ghost { position: absolute; inset: 0; display: flex; align-items: center; pointer-events: none; white-space: pre; overflow: hidden;
+  font-family: var(--font-sans); font-size: 15px; color: var(--homea-n400, #9A948C); }
+.ftk-ghost-esc { color: transparent; }
+.ftk-borrar { flex: none; appearance: none; border: none; background: none; cursor: pointer; padding: 6px; color: var(--fg-muted); line-height: 0; }
+.ftk-borrar svg { width: 16px; height: 16px; }
+.ftk-borrar:hover { color: var(--homea-black); }
+.ftk-panel { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 6; background: var(--surface);
+  border: 1px solid var(--border); box-shadow: var(--shadow-md); max-height: min(62vh, 520px); overflow-y: auto; }
+.ftk-panel[hidden] { display: none; }
+.ftk-lista { list-style: none; margin: 0; padding: 0; }
+.ftk-item { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; align-items: center; gap: 14px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.ftk-item:last-child { border-bottom: none; }
+.ftk-item.is-activo, .ftk-item:hover { background: var(--bg-soft); }
+.ftk-img { width: 56px; height: 56px; object-fit: contain; background: var(--homea-white); border: 1px solid var(--border); }
+.ftk-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.ftk-marca { font-size: 10.5px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent-text);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ftk-nombre { font-family: var(--font-display); font-size: 16px; line-height: 1.25; color: var(--homea-black);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ftk-sku { display: flex; gap: 10px; align-items: baseline; font-size: 12px; color: var(--fg-muted); }
+.ftk-sku .figures { font-family: var(--font-cifras); letter-spacing: .02em; }
+.ftk-sku a { color: var(--fg-muted); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+.ftk-sku a:hover { color: var(--homea-black); border-bottom-color: var(--homea-gold); }
+.ftk-pdfs { display: flex; flex-direction: column; gap: 6px; }
+.ftk-pdf { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; text-decoration: none;
+  font-size: 10.5px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--homea-black);
+  border: 1px solid var(--border-strong); background: var(--homea-white); padding: 8px 11px;
+  transition: border-color var(--dur-fast) var(--ease-standard), background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard); }
+.ftk-pdf svg { width: 14px; height: 14px; flex: none; color: var(--accent-text); }
+.ftk-pdf:hover, .ftk-pdf:focus-visible { border-color: var(--homea-black); background: var(--homea-black); color: var(--homea-white); outline: none; }
+.ftk-pdf:hover svg, .ftk-pdf:focus-visible svg { color: var(--homea-gold-bright); }
+.ftk-pdf.is-falta { border-style: dashed; color: var(--fg-muted); background: transparent; }
+.ftk-msg { margin: 0; padding: 16px 18px; font-size: 13px; color: var(--fg-muted); }
+.ftk-msg:empty { display: none; }
+.ftk-msg a { color: var(--homea-black); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--homea-gold); }
+.ftk-pasos { list-style: none; counter-reset: paso; margin: 8px 0 0; padding: 22px 0 0; border-top: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 12px; align-self: stretch; max-width: 520px; }
+.ftk-pasos li { counter-increment: paso; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px;
+  font-size: 15px; line-height: 1.5; color: var(--fg-muted); }
+.ftk-pasos li::before { content: counter(paso, decimal-leading-zero); font-family: var(--font-cifras); font-size: 13px;
+  color: var(--accent-text); padding-top: 2px; }
+.ftk-pasos b { font-weight: 600; color: var(--homea-black); }
+/* Emblema del recuadro: ficha con lupa en oro, translúcido (decorativo). */
+.ftk-emblema { display: grid; place-items: center; padding: 8px 0 4px; color: var(--homea-gold); opacity: .38; }
+.ftk-emblema svg { width: 150px; height: 150px; }
+.hrm-finder .f-micro { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid var(--border); text-align: center; font-size: 13px; font-weight: 400; color: var(--fg-muted); }
+.hrm-finder .f-micro a { color: var(--homea-black); font-weight: 600; text-decoration: none; border-bottom: 1px solid var(--homea-gold); }
 @media (max-width: 960px) { .hrm-fichas { grid-template-columns: 1fr; gap: 40px; } }
-/* En móvil la caja del buscador de fichas no cabe: el input (200px de ancho
-   mínimo) y el botón en la misma fila daban 404px de contenido mínimo dentro
-   de un contenedor de 342px. Se apilan y se recorta el acolchado. */
 @media (max-width: 640px) {
-  .hrm-finder { padding: 28px 22px; }
-  .hrm-finder form { flex-wrap: wrap; gap: 12px; }
-  .hrm-finder form > input { flex: 1 1 100%; }
-  .hrm-finder form > button { flex: 1 1 100%; justify-content: center; }
+  .hrm-finder { padding: 28px 20px; }
+  .ftk-emblema svg { width: 96px; height: 96px; }
+  .ftk-item { grid-template-columns: 48px minmax(0, 1fr); gap: 6px 12px; padding: 12px 14px; }
+  .ftk-img { width: 48px; height: 48px; }
+  .ftk-pdfs { grid-column: 2; flex-direction: row; flex-wrap: wrap; }
 }
 
-/* Secciones en construcción (02–04): el contenido queda desenfocado e inerte
-   y encima va una tarjeta de "Próximamente". Para publicar una sección basta con
-   quitarle la clase is-soon, el inert del container y su .soon-veil. */
-.sec.is-soon { position: relative; overflow: hidden; }
-.sec.is-soon > .container { filter: blur(7px); opacity: .55; pointer-events: none; user-select: none; }
-.soon-zone { position: relative; }
-.soon-veil { position: absolute; inset: 0; z-index: 2; padding: 0 16px; pointer-events: none; }
-/* Sin JS (o con movimiento reducido) la tarjeta queda sticky al centro de la pantalla. */
-.soon-card { position: sticky; top: calc(50vh - 150px); margin: 80px auto; pointer-events: auto; }
-/* Con JS la tarjeta se desliza con retraso (lerp) siguiendo el scroll. */
-.soon-zone.is-follow .soon-card { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; width: calc(100% - 32px); will-change: transform; }
-.soon-card { max-width: 520px; text-align: center; background: var(--surface); border-top: 2px solid var(--homea-gold);
-  box-shadow: var(--shadow-md); padding: 36px 40px 40px; }
-.soon-card .eyebrow { color: var(--accent-text); margin: 0 0 14px; }
-.soon-card { width: 100%; }
-.soon-card .btn { white-space: normal; line-height: 1.5; max-width: 100%; }
-.soon-ic { display: block; width: 64px; height: 64px; margin: 0 auto 20px; object-fit: contain; }
-.soon-card h2 { margin: 0 0 28px; font-family: var(--font-display); font-weight: 500; font-size: 32px; line-height: 1.15; }
-.soon-card h2 i { color: var(--accent-text); }
-.soon-card p { margin: 0 0 26px; font-size: 15px; font-weight: 400; color: var(--fg-muted); line-height: 1.6; }
-.hrm-ix .soon-tag { display: block; margin-top: 6px; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
-  letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); }
-@media (max-width: 640px) {
-  /* Las tres secciones borrosas de "próximamente" no se usan: se recortan a
-     una pantalla cada una y la tarjeta se queda pegada (sin el lerp del JS). */
-  .sec.is-soon { max-height: 520px; padding-top: 56px; }
-  .soon-zone.is-follow .soon-card { position: sticky; top: 24px; transform: none !important; width: auto; margin: 0 auto; }
-  .soon-card { padding: 28px 22px 30px; }
-  .soon-card h2 { font-size: 26px; }
-  .soon-card .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .14em; }
-}
 </style>
 </head>
 <body>
@@ -520,19 +697,19 @@
     </a>
     <a href="#comparativos">
       <span class="n figures">02</span>
-      <h3>Comparativos<span class="soon-tag">Próximamente</span></h3>
+      <h3>Comparativos</h3>
       <p>Compara electrodomésticos para ver cuál necesitas en tu espacio, ¿parrilla eléctrica o de gas?</p>
       <span class="ar" aria-hidden="true"></span>
     </a>
     <a href="#tips">
       <span class="n figures">03</span>
-      <h3>Tips y <i>videos</i><span class="soon-tag">Próximamente</span></h3>
+      <h3>Tips y <i>videos</i></h3>
       <p>Consejos de expertos para resolver tus dudas, ¿tu fábrica de hielo necesita bomba o no?</p>
       <span class="ar" aria-hidden="true"></span>
     </a>
     <a href="#fichas">
       <span class="n figures">04</span>
-      <h3>Fichas técnicas<span class="soon-tag">Próximamente</span></h3>
+      <h3>Fichas técnicas</h3>
       <p>Especificaciones, medidas y manuales por modelo, listos para tu proyecto.</p>
       <span class="ar" aria-hidden="true"></span>
     </a>
@@ -544,7 +721,7 @@
   <div class="sec-head reveal">
     <div class="eyebrow eyebrow-bright">Paquetes de cocina · 01</div>
     <h2>¿Qué marca se ajusta mejor a tu <i>presupuesto</i>?</h2>
-    <p class="sub" style="color:var(--dark-fg-muted)">Cocinas completas —estufa o parrilla con horno, campana, refrigerador y lavavajillas— armadas por nuestro equipo y ordenadas de menor a mayor inversión, de Mabe a Gaggenau. La barra dorada indica el nivel de inversión de cada marca; filtra por gama y compara pieza por pieza.</p>
+    <p class="sub" style="color:var(--dark-fg-muted)">Selecciona la marca que te interesa y conoce el precio de su paquete aproximado. Filtra por gama, selecciona cualquier producto para conocer detalles, agrégalo a tu proyecto o compártelo con un ejecutivo para resolver dudas.</p>
   </div>
   <div class="pqc-controls reveal">
     <div class="pqc-chips" role="group" aria-label="Filtrar paquetes por gama">
@@ -557,603 +734,292 @@
   </div>
   <div class="pqc-console reveal">
     <div class="pqc-list" role="tablist" aria-label="Paquetes de cocina por marca">
-    <button class="pqc-tab is-on" type="button" role="tab" id="tab-paquete-mabe" data-pq="mabe" data-gama="acceso" aria-selected="true" aria-controls="paquete-mabe"><span class="b">Mabe</span><span class="p figures">$63,745 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:3.9%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-teka" data-pq="teka" data-gama="acceso" aria-selected="false" aria-controls="paquete-teka"><span class="b">Teka</span><span class="p figures">$114,994 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:7.1%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-tecnolam" data-pq="tecnolam" data-gama="acceso" aria-selected="false" aria-controls="paquete-tecnolam"><span class="b">Tecnolam</span><span class="p figures">$120,888 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:7.4%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-io-mabe" data-pq="io-mabe" data-gama="acceso" aria-selected="false" aria-controls="paquete-io-mabe"><span class="b">IO Mabe</span><span class="p figures">$152,791 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:9.4%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-maytag" data-pq="maytag" data-gama="acceso" aria-selected="false" aria-controls="paquete-maytag"><span class="b">Maytag</span><span class="p figures">$167,293 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:10.3%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-ge-profile" data-pq="ge-profile" data-gama="media" aria-selected="false" aria-controls="paquete-ge-profile"><span class="b">GE Profile</span><span class="p figures">$194,493 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:12.0%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-whirlpool" data-pq="whirlpool" data-gama="media" aria-selected="false" aria-controls="paquete-whirlpool"><span class="b">Whirlpool</span><span class="p figures">$245,087 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:15.1%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-bosch" data-pq="bosch" data-gama="alta" aria-selected="false" aria-controls="paquete-bosch"><span class="b">Bosch</span><span class="p figures">$19,214 <small class="cur usd">USD</small></span><span class="bar" style="--w:21.3%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-frigidaire" data-pq="frigidaire" data-gama="media" aria-selected="false" aria-controls="paquete-frigidaire"><span class="b">Frigidaire</span><span class="p figures">$402,991 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:24.8%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-electrolux" data-pq="electrolux" data-gama="media" aria-selected="false" aria-controls="paquete-electrolux"><span class="b">Electrolux</span><span class="p figures">$472,791 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:29.1%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-smeg" data-pq="smeg" data-gama="alta" aria-selected="false" aria-controls="paquete-smeg"><span class="b">Smeg</span><span class="p figures">$550,800 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:33.9%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-bertazzoni" data-pq="bertazzoni" data-gama="alta" aria-selected="false" aria-controls="paquete-bertazzoni"><span class="b">Bertazzoni</span><span class="p figures">$32,551 <small class="cur usd">USD</small></span><span class="bar" style="--w:36.0%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-cafe" data-pq="cafe" data-gama="alta" aria-selected="false" aria-controls="paquete-cafe"><span class="b">Café</span><span class="p figures">$32,694 <small class="cur usd">USD</small></span><span class="bar" style="--w:36.2%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-kitchenaid" data-pq="kitchenaid" data-gama="alta" aria-selected="false" aria-controls="paquete-kitchenaid"><span class="b">KitchenAid</span><span class="p figures">$646,974 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:39.8%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-viking" data-pq="viking" data-gama="ultra" aria-selected="false" aria-controls="paquete-viking"><span class="b">Viking</span><span class="p figures">$54,303 <small class="cur usd">USD</small></span><span class="bar" style="--w:60.1%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-wolf-sub-zero" data-pq="wolf-sub-zero" data-gama="ultra" aria-selected="false" aria-controls="paquete-wolf-sub-zero"><span class="b">Wolf · Sub-Zero</span><span class="p figures">$62,546 <small class="cur usd">USD</small></span><span class="bar" style="--w:69.3%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-miele" data-pq="miele" data-gama="alta" aria-selected="false" aria-controls="paquete-miele"><span class="b">Miele</span><span class="p figures">$1,132,300 <small class="cur mxn">MXN</small></span><span class="bar" style="--w:69.7%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-monogram" data-pq="monogram" data-gama="ultra" aria-selected="false" aria-controls="paquete-monogram"><span class="b">Monogram</span><span class="p figures">$65,198 <small class="cur usd">USD</small></span><span class="bar" style="--w:72.2%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-thermador" data-pq="thermador" data-gama="ultra" aria-selected="false" aria-controls="paquete-thermador"><span class="b">Thermador</span><span class="p figures">$66,305 <small class="cur usd">USD</small></span><span class="bar" style="--w:73.4%" aria-hidden="true"></span></button>
-    <button class="pqc-tab" type="button" role="tab" id="tab-paquete-gaggenau" data-pq="gaggenau" data-gama="ultra" aria-selected="false" aria-controls="paquete-gaggenau"><span class="b">Gaggenau</span><span class="p figures">$90,306 <small class="cur usd">USD</small></span><span class="bar" style="--w:100.0%" aria-hidden="true"></span></button>
+    <!-- slot:pq-lista --><!-- /slot:pq-lista -->
     </div>
     <div class="pqc-panels">
-    <article class="pqc-item" id="paquete-mabe" role="tabpanel" aria-labelledby="tab-paquete-mabe">
-      <figure class="pqc-media"><img width="1100" height="732" srcset="assets/photos/paquetes/paquete-cocina-mabe-400.webp 400w, assets/photos/paquetes/paquete-cocina-mabe-640.webp 640w, assets/photos/paquetes/paquete-cocina-mabe-960.webp 960w, assets/photos/paquetes/paquete-cocina-mabe.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" fetchpriority="high" decoding="async" src="assets/photos/paquetes/paquete-cocina-mabe.webp" alt="Cocina equipada Mabe" ></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Económica</span>
-        <span class="ct figures">01 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="98" loading="lazy" decoding="async" class="pqc-logo" style="height:31px" src="assets/logos/paquetes/mabe.webp" alt="Mabe"></div>
-      <h3 class="pqc-sr">Paquete de cocina Mabe</h3>
-      <div class="price"><strong class="figures">$63,745</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 86 cm</td><td class="m figures">PM8615I1</td></tr>
-        <tr><td class="d">Horno de gas 80 cm</td><td class="m figures">HM8020NN1</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">CM9013P0I</td></tr>
-        <tr><td class="d">Microondas 1.4 ft³</td><td class="m figures">HMM114SEJ</td></tr>
-        <tr><td class="d">Refrigerador 83 cm · 482 L</td><td class="m figures">MTM482SENSS0</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-teka" role="tabpanel" aria-labelledby="tab-paquete-teka" hidden>
-      <figure class="pqc-media"><img width="1100" height="796" srcset="assets/photos/paquetes/paquete-cocina-teka-400.webp 400w, assets/photos/paquetes/paquete-cocina-teka-640.webp 640w, assets/photos/paquetes/paquete-cocina-teka-960.webp 960w, assets/photos/paquetes/paquete-cocina-teka.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-teka.webp" alt="Cocina equipada Teka" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Económica</span>
-        <span class="ct figures">02 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="229" decoding="async" class="pqc-logo plate" style="height:42px" src="assets/logos/paquetes/teka.webp" alt="Teka" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Teka</h3>
-      <div class="price"><strong class="figures">$114,994</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 86 cm</td><td class="m figures">GSC 96320 WBA IX</td></tr>
-        <tr><td class="d">Horno de gas 60 cm</td><td class="m figures">HSB 756 G SS</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">EASY DJE 90</td></tr>
-        <tr><td class="d">Microondas 60 cm · 20 L</td><td class="m figures">MS 620 BIS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 15 servicios</td><td class="m figures">TOTAL DFI 46950 WH D</td></tr>
-        <tr><td class="d">Refrigerador 91 cm · 23 ft³</td><td class="m figures">RFD 74900 SS MX</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-tecnolam" role="tabpanel" aria-labelledby="tab-paquete-tecnolam" hidden>
-      <figure class="pqc-media"><img width="1100" height="687" srcset="assets/photos/paquetes/paquete-cocina-tecnolam-400.webp 400w, assets/photos/paquetes/paquete-cocina-tecnolam-640.webp 640w, assets/photos/paquetes/paquete-cocina-tecnolam-960.webp 960w, assets/photos/paquetes/paquete-cocina-tecnolam.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-tecnolam.webp" alt="Cocina equipada Tecnolam" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Económica</span>
-        <span class="ct figures">03 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="100" decoding="async" class="pqc-logo plate" style="height:32px" src="assets/logos/paquetes/tecnolam.webp" alt="Tecnolam" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Tecnolam</h3>
-      <div class="price"><strong class="figures">$120,888</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">LG916.AC</td></tr>
-        <tr><td class="d">Horno eléctrico 60 cm</td><td class="m figures">TE60ELETTRICPLUS.NE</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">ANTARES.AC90</td></tr>
-        <tr><td class="d">Microondas 60 cm · 20 L</td><td class="m figures">H45MWCG.NE</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 12 servicios</td><td class="m figures">TECDW60.SS</td></tr>
-        <tr><td class="d">Refrigerador 91 cm · 520 L</td><td class="m figures">TSS905.NE</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-io-mabe" role="tabpanel" aria-labelledby="tab-paquete-io-mabe" hidden>
-      <figure class="pqc-media"><img width="1100" height="1100" srcset="assets/photos/paquetes/paquete-cocina-io-mabe-400.webp 400w, assets/photos/paquetes/paquete-cocina-io-mabe-640.webp 640w, assets/photos/paquetes/paquete-cocina-io-mabe-960.webp 960w, assets/photos/paquetes/paquete-cocina-io-mabe.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-io-mabe.webp" alt="Cocina equipada IO Mabe" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Económica</span>
-        <span class="ct figures">04 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="1159" height="246" decoding="async" class="pqc-logo" style="height:29px" src="assets/logos/paquetes/io-mabe.png" alt="IO Mabe" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina IO Mabe</h3>
-      <div class="price"><strong class="figures">$152,791</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">PIO96KMTI0</td></tr>
-        <tr><td class="d">Horno de gas 80 cm</td><td class="m figures">IO8042HGWD1</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">IO9018CP4I</td></tr>
-        <tr><td class="d">Microondas 1.6 ft³ + trim 80 cm</td><td class="m figures">IO160MDI + JX160</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">IO1702LI6</td></tr>
-        <tr><td class="d">Refrigerador 166 cm · 1,416 L</td><td class="m figures">GEMIDF25EYRCFS</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-maytag" role="tabpanel" aria-labelledby="tab-paquete-maytag" hidden>
-      <figure class="pqc-media"><img width="1100" height="728" srcset="assets/photos/paquetes/paquete-cocina-maytag-400.webp 400w, assets/photos/paquetes/paquete-cocina-maytag-640.webp 640w, assets/photos/paquetes/paquete-cocina-maytag-960.webp 960w, assets/photos/paquetes/paquete-cocina-maytag.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-maytag.webp" alt="Cocina equipada Maytag" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Económica</span>
-        <span class="ct figures">05 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="149" decoding="async" class="pqc-logo" style="height:39px" src="assets/logos/paquetes/maytag.webp" alt="Maytag" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Maytag</h3>
-      <div class="price"><strong class="figures">$167,293</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">MGC7536DS</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">MEW9530FZ</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">MH9036S</td></tr>
-        <tr><td class="d">Microondas 1.6 ft³ + trim 76 cm</td><td class="m figures">7UMC5165GZ</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 14 servicios</td><td class="m figures">MDB4949SKZ</td></tr>
-        <tr><td class="d">Refrigerador 90 cm · 25 ft³</td><td class="m figures">MFI2570FEZ</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-ge-profile" role="tabpanel" aria-labelledby="tab-paquete-ge-profile" hidden>
-      <figure class="pqc-media"><img width="1100" height="618" srcset="assets/photos/paquetes/paquete-cocina-ge-profile-400.webp 400w, assets/photos/paquetes/paquete-cocina-ge-profile-640.webp 640w, assets/photos/paquetes/paquete-cocina-ge-profile-960.webp 960w, assets/photos/paquetes/paquete-cocina-ge-profile.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-ge-profile.webp" alt="Cocina equipada GE Profile" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Media</span>
-        <span class="ct figures">06 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="112" decoding="async" class="pqc-logo" style="height:34px" src="assets/logos/paquetes/ge-profile.webp" alt="GE Profile" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina GE Profile</h3>
-      <div class="price"><strong class="figures">$194,493</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">PGP95KMNN0</td></tr>
-        <tr><td class="d">Horno eléctrico 80 cm</td><td class="m figures">HGP8050YE1</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">CGP9019P6I</td></tr>
-        <tr><td class="d">Microondas 1.6 ft³ + trim 80 cm</td><td class="m figures">PEB7227ANDD + JX7230SLSS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">Por confirmar</td></tr>
-        <tr><td class="d">Refrigerador 166 cm · 1,020 L</td><td class="m figures">GEMPDF19EBTCDS</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-whirlpool" role="tabpanel" aria-labelledby="tab-paquete-whirlpool" hidden>
-      <figure class="pqc-media"><img width="1100" height="335" srcset="assets/photos/paquetes/paquete-cocina-whirlpool-400.webp 400w, assets/photos/paquetes/paquete-cocina-whirlpool-640.webp 640w, assets/photos/paquetes/paquete-cocina-whirlpool-960.webp 960w, assets/photos/paquetes/paquete-cocina-whirlpool.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-whirlpool.webp" alt="Cocina equipada Whirlpool" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Media</span>
-        <span class="ct figures">07 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="134" decoding="async" class="pqc-logo plate" style="height:37px" src="assets/logos/paquetes/whirlpool.webp" alt="Whirlpool" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Whirlpool</h3>
-      <div class="price"><strong class="figures">$245,087</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">WP3650S</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">WOS72EC0HS</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">WHW9001S</td></tr>
-        <tr><td class="d">Microondas 1.6 ft³ + trim 76 cm</td><td class="m figures">WMCS7022RB + MTK1630PS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 12 servicios</td><td class="m figures">WDT540HAMZ</td></tr>
-        <tr><td class="d">Refrigerador + congelador 157 cm · 36 ft³</td><td class="m figures">WSR57R18DM + WSZ57L18DM + SKT60M</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-bosch" role="tabpanel" aria-labelledby="tab-paquete-bosch" hidden>
-      <figure class="pqc-media"><img width="1100" height="733" srcset="assets/photos/paquetes/paquete-cocina-bosch-400.webp 400w, assets/photos/paquetes/paquete-cocina-bosch-640.webp 640w, assets/photos/paquetes/paquete-cocina-bosch-960.webp 960w, assets/photos/paquetes/paquete-cocina-bosch.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-bosch.webp" alt="Cocina equipada Bosch" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">08 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="97" decoding="async" class="pqc-logo" style="height:31px" src="assets/logos/paquetes/bosch.webp" alt="Bosch" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Bosch</h3>
-      <div class="price"><strong class="figures">$19,214</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="19214">≈ <strong class="figures">$331,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">NGM8646UC</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">HBL5451UC</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">PRF0157421</td></tr>
-        <tr><td class="d">Horno 76 cm</td><td class="m figures">HMB50152UC</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">SHE3AEM5N</td></tr>
-        <tr><td class="d">Refrigerador 90 cm · 26 ft³</td><td class="m figures">B36FD50SNS</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note"> Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-frigidaire" role="tabpanel" aria-labelledby="tab-paquete-frigidaire" hidden>
-      <figure class="pqc-media"><img width="1100" height="732" srcset="assets/photos/paquetes/paquete-cocina-frigidaire-400.webp 400w, assets/photos/paquetes/paquete-cocina-frigidaire-640.webp 640w, assets/photos/paquetes/paquete-cocina-frigidaire-960.webp 960w, assets/photos/paquetes/paquete-cocina-frigidaire.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-frigidaire.webp" alt="Cocina equipada Frigidaire" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Media</span>
-        <span class="ct figures">09 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="638" height="75" decoding="async" class="pqc-logo plate" style="height:22px" src="assets/logos/paquetes/frigidaire.png" alt="Frigidaire" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Frigidaire</h3>
-      <div class="price"><strong class="figures">$402,991</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla vitrocerámica 90 cm</td><td class="m figures">FPEC3677RF</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">PCWS3080AF</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">FHWC3650RS</td></tr>
-        <tr><td class="d">Microondas 40 L + trim</td><td class="m figures">SFU4300MX + KIT330X</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">FPID2498SF</td></tr>
-        <tr><td class="d">Refrigerador 167 cm · 38 ft³</td><td class="m figures">FPRU19F8WF + FPFU19F8WF + TRMKTEZ2LV79</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-electrolux" role="tabpanel" aria-labelledby="tab-paquete-electrolux" hidden>
-      <figure class="pqc-media"><img width="1100" height="744" srcset="assets/photos/paquetes/paquete-cocina-electrolux-400.webp 400w, assets/photos/paquetes/paquete-cocina-electrolux-640.webp 640w, assets/photos/paquetes/paquete-cocina-electrolux-960.webp 960w, assets/photos/paquetes/paquete-cocina-electrolux.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-electrolux.webp" alt="Cocina equipada Electrolux" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Media</span>
-        <span class="ct figures">10 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="51" decoding="async" class="pqc-logo plate" style="height:23px" src="assets/logos/paquetes/electrolux.webp" alt="Electrolux" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Electrolux</h3>
-      <div class="price"><strong class="figures">$472,791</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla vitrocerámica 90 cm</td><td class="m figures">FPEC3677RF</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">ECWS3012AS</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">FHWC3650RS</td></tr>
-        <tr><td class="d">Microondas 40 L + trim</td><td class="m figures">EMBS2411AB + EMTK3011AS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">FPID2498SF</td></tr>
-        <tr><td class="d">Refrigerador 167 cm · 38 ft³</td><td class="m figures">EI33AF80WS + EI33AR80WS + TRMKTSS2FL79</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-smeg" role="tabpanel" aria-labelledby="tab-paquete-smeg" hidden>
-      <figure class="pqc-media"><img width="1100" height="777" srcset="assets/photos/paquetes/paquete-cocina-smeg-400.webp 400w, assets/photos/paquetes/paquete-cocina-smeg-640.webp 640w, assets/photos/paquetes/paquete-cocina-smeg-960.webp 960w, assets/photos/paquetes/paquete-cocina-smeg.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-smeg.webp" alt="Cocina equipada Smeg" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">11 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="78" decoding="async" class="pqc-logo" style="height:28px" src="assets/logos/paquetes/smeg.webp" alt="Smeg" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Smeg</h3>
-      <div class="price"><strong class="figures">$550,800</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">RTU366GX</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">SOPA3302TPX</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">KI90XT</td></tr>
-        <tr><td class="d">Microondas 40 L + trim</td><td class="m figures">SFU4300MX + KIT330X</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">STX315SMX</td></tr>
-        <tr><td class="d">2 refrigeradores bottom-mount 152 cm (30&quot;+30&quot;) · 928 L</td><td class="m figures">CB465UI + CB465UI panelable</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-bertazzoni" role="tabpanel" aria-labelledby="tab-paquete-bertazzoni" hidden>
-      <figure class="pqc-media"><img width="1100" height="440" srcset="assets/photos/paquetes/paquete-cocina-bertazzoni-400.webp 400w, assets/photos/paquetes/paquete-cocina-bertazzoni-640.webp 640w, assets/photos/paquetes/paquete-cocina-bertazzoni-960.webp 960w, assets/photos/paquetes/paquete-cocina-bertazzoni.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-bertazzoni.webp" alt="Cocina equipada Bertazzoni" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">12 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="80" decoding="async" class="pqc-logo" style="height:29px" src="assets/logos/paquetes/bertazzoni.webp" alt="Bertazzoni" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Bertazzoni</h3>
-      <div class="price"><strong class="figures">$32,551</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="32551">≈ <strong class="figures">$560,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">PROF366RTBXT</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">PROF30FSEXT</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">KC36HERTX + K36HERTX</td></tr>
-        <tr><td class="d">Horno multifunción 76 cm</td><td class="m figures">PROF30SOEX</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 15 servicios</td><td class="m figures">DW24T3IPV</td></tr>
-        <tr><td class="d">Refrigerador panelable 120 cm (30&quot;+18&quot;) · 25 ft³</td><td class="m figures">REF30RCBPNV + REF18FCBIPLV</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-cafe" role="tabpanel" aria-labelledby="tab-paquete-cafe" hidden>
-      <figure class="pqc-media"><img width="1100" height="1954" srcset="assets/photos/paquetes/paquete-cocina-cafe-400.webp 400w, assets/photos/paquetes/paquete-cocina-cafe-640.webp 640w, assets/photos/paquetes/paquete-cocina-cafe-960.webp 960w, assets/photos/paquetes/paquete-cocina-cafe.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-cafe.webp" alt="Cocina equipada Café" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">13 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="320" height="93" decoding="async" class="pqc-logo" style="height:35px" src="assets/logos/paquetes/cafe.png" alt="Café" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Café</h3>
-      <div class="price"><strong class="figures">$32,694</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="32694">≈ <strong class="figures">$563,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">CGU366P2TS1</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">CTS90DP2NS1</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">UVW93642PSS</td></tr>
-        <tr><td class="d">Horno multifunción 76 cm</td><td class="m figures">CSB913P2NS1</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">CDT845P2NS1</td></tr>
-        <tr><td class="d">Refrigerador 120 cm</td><td class="m figures">CSB48WP2NS1</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note"> Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-kitchenaid" role="tabpanel" aria-labelledby="tab-paquete-kitchenaid" hidden>
-      <figure class="pqc-media"><img width="1100" height="550" srcset="assets/photos/paquetes/paquete-cocina-kitchenaid-400.webp 400w, assets/photos/paquetes/paquete-cocina-kitchenaid-640.webp 640w, assets/photos/paquetes/paquete-cocina-kitchenaid-960.webp 960w, assets/photos/paquetes/paquete-cocina-kitchenaid.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-kitchenaid.webp" alt="Cocina equipada KitchenAid" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">14 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="40" decoding="async" class="pqc-logo" style="height:22px" src="assets/logos/paquetes/kitchenaid.webp" alt="KitchenAid" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina KitchenAid</h3>
-      <div class="price"><strong class="figures">$646,974</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">KCGC506JSS</td></tr>
-        <tr><td class="d">Horno doble eléctrico 76 cm</td><td class="m figures">KOCE500ESS</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">KVWC956KSS + UXB1170KYS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">KDTE204KPS</td></tr>
-        <tr><td class="d">Refrigerador 120 cm · 29 ft³</td><td class="m figures">KBSD708MSS</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-viking" role="tabpanel" aria-labelledby="tab-paquete-viking" hidden>
-      <figure class="pqc-media"><img width="1100" height="732" srcset="assets/photos/paquetes/paquete-cocina-viking-400.webp 400w, assets/photos/paquetes/paquete-cocina-viking-640.webp 640w, assets/photos/paquetes/paquete-cocina-viking-960.webp 960w, assets/photos/paquetes/paquete-cocina-viking.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-viking.webp" alt="Cocina equipada Viking" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Premium</span>
-        <span class="ct figures">15 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="94" decoding="async" class="pqc-logo" style="height:31px" src="assets/logos/paquetes/viking.webp" alt="Viking" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Viking</h3>
-      <div class="price"><strong class="figures">$54,303</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="54303">≈ <strong class="figures">$935,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">VRT5366B</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">VSOE130</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">VCWH53648 + VINV600</td></tr>
-        <tr><td class="d">Horno multifunción 76 cm</td><td class="m figures">VMDD5306</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">VDWU524</td></tr>
-        <tr><td class="d">Refrigerador 182 cm · 38 ft³</td><td class="m figures">VCRB5363 + VCFB5363</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-wolf-sub-zero" role="tabpanel" aria-labelledby="tab-paquete-wolf-sub-zero" hidden>
-      <figure class="pqc-media"><img width="1100" height="619" srcset="assets/photos/paquetes/paquete-cocina-wolf-sub-zero-400.webp 400w, assets/photos/paquetes/paquete-cocina-wolf-sub-zero-640.webp 640w, assets/photos/paquetes/paquete-cocina-wolf-sub-zero-960.webp 960w, assets/photos/paquetes/paquete-cocina-wolf-sub-zero.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-wolf-sub-zero.webp" alt="Cocina equipada Wolf · Sub-Zero" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Premium</span>
-        <span class="ct figures">16 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="106" decoding="async" class="pqc-logo" style="height:33px" src="assets/logos/paquetes/wolf.webp" alt="Wolf" loading="lazy"><span class="lsep" aria-hidden="true"></span><img width="400" height="85" decoding="async" class="pqc-logo" style="height:30px" src="assets/logos/paquetes/sub-zero.webp" alt="Sub-Zero" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Wolf · Sub-Zero</h3>
-      <div class="price"><strong class="figures">$62,546</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="62546">≈ <strong class="figures">$1,076,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">SRT366</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">SO3050PM/S/P</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">PWC362418 + 814421</td></tr>
-        <tr><td class="d">Horno multifunción 76 cm</td><td class="m figures">SPO30PM/S/PH</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">DW2450 + 9019419 + zócalo</td></tr>
-        <tr><td class="d">Refrigerador 182 cm</td><td class="m figures">DEC3650R/R + DEC3650FI</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-miele" role="tabpanel" aria-labelledby="tab-paquete-miele" hidden>
-      <figure class="pqc-media"><img width="1100" height="470" srcset="assets/photos/paquetes/paquete-cocina-miele-400.webp 400w, assets/photos/paquetes/paquete-cocina-miele-640.webp 640w, assets/photos/paquetes/paquete-cocina-miele-960.webp 960w, assets/photos/paquetes/paquete-cocina-miele.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-miele.webp" alt="Cocina equipada Miele" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Residencial</span>
-        <span class="ct figures">17 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="74" decoding="async" class="pqc-logo" style="height:27px" src="assets/logos/paquetes/miele.webp" alt="Miele" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Miele</h3>
-      <div class="price"><strong class="figures">$1,132,300</strong><span class="cur mxn big">MXN</span><span class="iva">IVA incluido</span></div>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">KMR 1134-3 LP</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">H 7660 BP CLST</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">DAR 1230-3 + DREB XXL</td></tr>
-        <tr><td class="d">Microondas con convección</td><td class="m figures">H 7870 BM CLST</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">G 7366 SCVi XXL</td></tr>
-        <tr><td class="d">Refrigerador MasterCool 120 cm · 29 ft³</td><td class="m figures">K 2902 Vi + F 2912</td></tr>
-        </tbody>
-      </table>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-monogram" role="tabpanel" aria-labelledby="tab-paquete-monogram" hidden>
-      <figure class="pqc-media"><img width="1100" height="705" srcset="assets/photos/paquetes/paquete-cocina-monogram-400.webp 400w, assets/photos/paquetes/paquete-cocina-monogram-640.webp 640w, assets/photos/paquetes/paquete-cocina-monogram-960.webp 960w, assets/photos/paquetes/paquete-cocina-monogram.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-monogram.webp" alt="Cocina equipada Monogram" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Premium</span>
-        <span class="ct figures">18 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="224" height="160" decoding="async" class="pqc-logo" style="height:42px" src="assets/logos/paquetes/monogram.png" alt="Monogram" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Monogram</h3>
-      <div class="price"><strong class="figures">$65,198</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="65198">≈ <strong class="figures">$1,122,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">ZGU364NDTSS</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">ZTS90DPSNSS</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">ZVW1360SPSS</td></tr>
-        <tr><td class="d">Horno multifunción eléctrico 76 cm</td><td class="m figures">ZSB9232NSS</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">ZDT925SPNSS</td></tr>
-        <tr><td class="d">Refrigerador 182 cm</td><td class="m figures">ZIF361NPRII + ZIR361NPRII</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-thermador" role="tabpanel" aria-labelledby="tab-paquete-thermador" hidden>
-      <figure class="pqc-media"><img width="1100" height="718" srcset="assets/photos/paquetes/paquete-cocina-thermador-400.webp 400w, assets/photos/paquetes/paquete-cocina-thermador-640.webp 640w, assets/photos/paquetes/paquete-cocina-thermador-960.webp 960w, assets/photos/paquetes/paquete-cocina-thermador.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-thermador.webp" alt="Cocina equipada Thermador" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Premium</span>
-        <span class="ct figures">19 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="112" decoding="async" class="pqc-logo" style="height:34px" src="assets/logos/paquetes/thermador.webp" alt="Thermador" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Thermador</h3>
-      <div class="price"><strong class="figures">$66,305</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="66305">≈ <strong class="figures">$1,141,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">PCG366W</td></tr>
-        <tr><td class="d">Horno de gas 76 cm</td><td class="m figures">PO301W</td></tr>
-        <tr><td class="d">Campana de pared 90 cm</td><td class="m figures">HPCN36WS + VTN2FZ</td></tr>
-        <tr><td class="d">Horno multifunción eléctrico 76 cm</td><td class="m figures">MC30WP</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">DWHD560CFP</td></tr>
-        <tr><td class="d">Refrigerador 182 cm</td><td class="m figures">T36IR100SP + T36IF100SP</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
-    <article class="pqc-item" id="paquete-gaggenau" role="tabpanel" aria-labelledby="tab-paquete-gaggenau" hidden>
-      <figure class="pqc-media"><img width="1100" height="733" srcset="assets/photos/paquetes/paquete-cocina-gaggenau-400.webp 400w, assets/photos/paquetes/paquete-cocina-gaggenau-640.webp 640w, assets/photos/paquetes/paquete-cocina-gaggenau-960.webp 960w, assets/photos/paquetes/paquete-cocina-gaggenau.webp 1100w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/paquetes/paquete-cocina-gaggenau.webp" alt="Cocina equipada Gaggenau" fetchpriority="low" loading="lazy"></figure>
-      <div class="pqc-body">
-      <div class="pqc-ph">
-        <span class="tag">Premium</span>
-        <span class="ct figures">20 / 20</span>
-      </div>
-      <div class="pqc-logos"><img width="400" height="59" decoding="async" class="pqc-logo" style="height:25px" src="assets/logos/paquetes/gaggenau.webp" alt="Gaggenau" loading="lazy"></div>
-      <h3 class="pqc-sr">Paquete de cocina Gaggenau</h3>
-      <div class="price"><strong class="figures">$90,306</strong><span class="cur usd big">USD</span><span class="iva">IVA incluido</span></div>
-      <p class="pqc-eq" data-usd="90306">≈ <strong class="figures">$1,554,000</strong> MXN al tipo de cambio del día</p>
-      <table class="pqc-spec">
-        <tbody>
-        <tr><td class="d">Parrilla de gas 90 cm</td><td class="m figures">PCG366W</td></tr>
-        <tr><td class="d">Horno eléctrico 76 cm</td><td class="m figures">BO 480 613</td></tr>
-        <tr><td class="d">Campana telescópica 90 cm</td><td class="m figures">AL 400 792 + AR 413 722</td></tr>
-        <tr><td class="d">Horno multifunción eléctrico 76 cm</td><td class="m figures">BM 484 710</td></tr>
-        <tr><td class="d">Lavavajillas 60 cm · 16 servicios</td><td class="m figures">DF 480 701</td></tr>
-        <tr><td class="d">Refrigerador 182 cm</td><td class="m figures">RC 492 705 + RF 491 705</td></tr>
-        </tbody>
-      </table>
-      <p class="pqc-note">Refrigerador con paneles y jaladeras incluidos. Precio de lista en USD — se cotiza al tipo de cambio del día.</p>
-    
-      </div>
-    </article>
+    <!-- Paneles generados en vivo con Shopify: lib/paquetesCocina.ts (data/paquetes-cocina.json). -->
+    <!-- slot:pq-paneles --><!-- /slot:pq-paneles -->
     </div>
   </div>
-  <p class="band-note">Todos los precios con IVA incluido · Precios de lista en MXN o USD según la marca (las marcas en USD se ordenan por su equivalente aproximado en MXN) · Cada paquete puede ajustarse a un armado más económico · <a class="pqc-pdf" href="assets/paquetes-de-cocina-homea.pdf" target="_blank" rel="noopener" data-track="paquetes_pdf_all">Descargar los 20 paquetes (PDF)</a></p>
+  <p class="band-note">Precios vigentes de la tienda con IVA incluido · Las marcas que cotizan en dólares se muestran en pesos aproximados al tipo de cambio del día; cada equipo conserva el precio en su moneda · Cada paquete puede ajustarse a otro acabado, modelo o presupuesto.</p>
 </div></section>
 
-<!-- 02–04 en construcción: un solo anuncio que acompaña el scroll -->
-<div class="soon-zone">
-<!-- 02 · Comparativos — duelos tipográficos -->
-<section class="sec is-soon" id="comparativos"><div class="container" inert>
-  <div class="sec-head reveal">
-    <div class="eyebrow">Comparativos · 02</div>
-    <h2>Frente a <i>frente</i>.</h2>
-    <p class="sub">Cuando dudas entre dos tipos o dos marcas, lo mejor es verlos lado a lado: capacidades, medidas, consumo y precio.</p>
+<!-- 02 · Comparativos — biblioteca de PDFs (tarjetas: scripts/comparativos.py) -->
+<section class="sec" id="comparativos"><div class="container">
+  <div class="cmp-head">
+    <div class="sec-head reveal">
+      <div class="eyebrow">Comparativos · 02</div>
+      <h2>Frente a <i>frente</i>.</h2>
+      <p class="sub">Marcas, medidas, capacidades y precios lado a lado. Elige la categoría y abre el comparativo completo; los precios ya incluyen IVA.</p>
+    </div>
+    <div class="cmp-filtros reveal" role="group" aria-label="Filtrar comparativos por categoría">
+    <!-- comparativos-filtros:inicio -->
+      <button class="cmp-chip is-on" type="button" data-cmp-filtro="todos" aria-pressed="true">Todos <span class="figures">19</span></button>
+      <button class="cmp-chip" type="button" data-cmp-filtro="coccion" aria-pressed="false">Cocción <span class="figures">9</span></button>
+      <button class="cmp-chip" type="button" data-cmp-filtro="refrigeracion" aria-pressed="false">Refrigeración <span class="figures">5</span></button>
+      <button class="cmp-chip" type="button" data-cmp-filtro="lavado" aria-pressed="false">Lavado y tarjas <span class="figures">3</span></button>
+      <button class="cmp-chip" type="button" data-cmp-filtro="exterior" aria-pressed="false">Asadores <span class="figures">1</span></button>
+      <button class="cmp-chip" type="button" data-cmp-filtro="cafe" aria-pressed="false">Café <span class="figures">1</span></button>
+    <!-- comparativos-filtros:fin -->
+    </div>
   </div>
-  <div class="hrm-vs reveal">
-    <a href="#">
-      <span class="cat">Cocción</span>
-      <h3>Gas <i>vs</i> Inducción</h3>
-      <span class="arrow-link"><span class="ln"></span><span class="ar">→</span>Ver comparativo</span>
+  <div class="cmp-grid reveal">
+    <!-- comparativos:inicio -->
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-estufas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="estufas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-estufas.webp?v=4" srcset="assets/comparativos/foto-comparativo-estufas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-estufas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Estufas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">16</span> págs.</span></div>
+        <h3>Estufas</h3>
+        <p>Profesionales y convencionales</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
     </a>
-    <a href="#">
-      <span class="cat">Refrigeración</span>
-      <h3>Empotrado <i>vs</i> Libre instalación</h3>
-      <span class="arrow-link"><span class="ln"></span><span class="ar">→</span>Ver comparativo</span>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-campanas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="campanas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-campanas.webp?v=4" srcset="assets/comparativos/foto-comparativo-campanas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-campanas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Campanas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">19</span> págs.</span></div>
+        <h3>Campanas</h3>
+        <p>De pared, isla e insertos</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
     </a>
-    <a href="#">
-      <span class="cat">Marcas</span>
-      <h3>Wolf <i>vs</i> Thermador</h3>
-      <span class="arrow-link"><span class="ln"></span><span class="ar">→</span>Ver comparativo</span>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-electricas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-electricas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-electricas.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-electricas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-electricas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Parrillas eléctricas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">8</span> págs.</span></div>
+        <h3>Parrillas eléctricas</h3>
+        <p>Radiantes y vitrocerámicas</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
     </a>
-    <a href="#">
-      <span class="cat">Aire acondicionado</span>
-      <h3>Frío <i>vs</i> Frío &amp; Calor</h3>
-      <span class="arrow-link"><span class="ln"></span><span class="ar">→</span>Ver comparativo</span>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-de-induccion">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-de-induccion.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-de-induccion-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-de-induccion.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Parrillas de inducción: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">19</span> págs.</span></div>
+        <h3>Parrillas de inducción</h3>
+        <p>Zonas, potencia y medidas</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
     </a>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-hibridas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-hibridas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-hibridas.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-hibridas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-hibridas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Parrillas híbridas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">2</span> págs.</span></div>
+        <h3>Parrillas híbridas</h3>
+        <p>Gas e inducción en una cubierta</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-con-sistema-extraccion-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-de-induccion-con-sistema-extraccion">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-de-induccion-con-sistema-extraccion.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-de-induccion-con-sistema-extraccion-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-de-induccion-con-sistema-extraccion.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Inducción con extracción: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">5</span> págs.</span></div>
+        <h3>Inducción con extracción</h3>
+        <p>Campana integrada en la cubierta</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-a-gas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-a-gas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-a-gas.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-a-gas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-a-gas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Parrillas a gas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">15</span> págs.</span></div>
+        <h3>Parrillas a gas</h3>
+        <p>Quemadores, BTU y medidas</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-gas-insertadas-en-cubierta-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="parrillas-de-gas-insertadas-en-cubierta">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-parrillas-de-gas-insertadas-en-cubierta.webp?v=4" srcset="assets/comparativos/foto-comparativo-parrillas-de-gas-insertadas-en-cubierta-480.webp?v=4 480w, assets/comparativos/foto-comparativo-parrillas-de-gas-insertadas-en-cubierta.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Parrillas insertadas en cubierta: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">5</span> págs.</span></div>
+        <h3>Parrillas insertadas en cubierta</h3>
+        <p>Gas al ras de la cubierta</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="coccion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-hornos-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="hornos">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-hornos.webp?v=4" srcset="assets/comparativos/foto-comparativo-hornos-480.webp?v=4 480w, assets/comparativos/foto-comparativo-hornos.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Hornos: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Cocción</span><span class="cmp-meta">PDF · <span class="figures">26</span> págs.</span></div>
+        <h3>Hornos</h3>
+        <p>Convección, vapor y velocidad</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="refrigeracion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="refrigeradores">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-refrigeradores.webp?v=4" srcset="assets/comparativos/foto-comparativo-refrigeradores-480.webp?v=4 480w, assets/comparativos/foto-comparativo-refrigeradores.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Refrigeradores: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Refrigeración</span><span class="cmp-meta">PDF · <span class="figures">38</span> págs.</span></div>
+        <h3>Refrigeradores</h3>
+        <p>Empotrables y de libre instalación</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="refrigeracion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cajones-frios-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="cajones-frios">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-cajones-frios.webp?v=4" srcset="assets/comparativos/foto-comparativo-cajones-frios-480.webp?v=4 480w, assets/comparativos/foto-comparativo-cajones-frios.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Cajones fríos: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Refrigeración</span><span class="cmp-meta">PDF · <span class="figures">5</span> págs.</span></div>
+        <h3>Cajones fríos</h3>
+        <p>Refrigeración bajo cubierta</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="refrigeracion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cavas-de-vino-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="cavas-de-vino">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-cavas-de-vino.webp?v=4" srcset="assets/comparativos/foto-comparativo-cavas-de-vino-480.webp?v=4 480w, assets/comparativos/foto-comparativo-cavas-de-vino.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Cavas de vino: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Refrigeración</span><span class="cmp-meta">PDF · <span class="figures">18</span> págs.</span></div>
+        <h3>Cavas de vino</h3>
+        <p>Bajo cubierta, de pared y piso a techo</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="refrigeracion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-de-bebidas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="refrigeradores-de-bebidas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-refrigeradores-de-bebidas.webp?v=4" srcset="assets/comparativos/foto-comparativo-refrigeradores-de-bebidas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-refrigeradores-de-bebidas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Refrigeradores de bebidas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Refrigeración</span><span class="cmp-meta">PDF · <span class="figures">8</span> págs.</span></div>
+        <h3>Refrigeradores de bebidas</h3>
+        <p>Centros de bebidas y bar</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="refrigeracion" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-fabrica-de-hielo-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="fabrica-de-hielo">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-fabrica-de-hielo.webp?v=4" srcset="assets/comparativos/foto-comparativo-fabrica-de-hielo-480.webp?v=4 480w, assets/comparativos/foto-comparativo-fabrica-de-hielo.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Fábricas de hielo: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Refrigeración</span><span class="cmp-meta">PDF · <span class="figures">6</span> págs.</span></div>
+        <h3>Fábricas de hielo</h3>
+        <p>Con y sin bomba de drenaje</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="lavado" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-lavavajillas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="lavavajillas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-lavavajillas.webp?v=4" srcset="assets/comparativos/foto-comparativo-lavavajillas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-lavavajillas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Lavavajillas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Lavado y tarjas</span><span class="cmp-meta">PDF · <span class="figures">13</span> págs.</span></div>
+        <h3>Lavavajillas</h3>
+        <p>Servicios, ruido y panelables</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="lavado" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-tarjas-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="tarjas">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-tarjas.webp?v=4" srcset="assets/comparativos/foto-comparativo-tarjas-480.webp?v=4 480w, assets/comparativos/foto-comparativo-tarjas.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Tarjas: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Lavado y tarjas</span><span class="cmp-meta">PDF · <span class="figures">21</span> págs.</span></div>
+        <h3>Tarjas</h3>
+        <p>Materiales, tinas y medidas</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="lavado" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-trituradores-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="trituradores">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-trituradores.webp?v=4" srcset="assets/comparativos/foto-comparativo-trituradores-480.webp?v=4 480w, assets/comparativos/foto-comparativo-trituradores.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Trituradores: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Lavado y tarjas</span><span class="cmp-meta">PDF · <span class="figures">5</span> págs.</span></div>
+        <h3>Trituradores</h3>
+        <p>Trituradores de desperdicios y filtros</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="exterior" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-asadores-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="asadores">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-asadores.webp?v=4" srcset="assets/comparativos/foto-comparativo-asadores-480.webp?v=4 480w, assets/comparativos/foto-comparativo-asadores.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Asadores: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Asadores</span><span class="cmp-meta">PDF · <span class="figures">32</span> págs.</span></div>
+        <h3>Asadores</h3>
+        <p>Asadores y accesorios BBQ</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <a class="cmp-card" data-cat="cafe" href="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cafeteras-homea.pdf?v=1796071054" target="_blank" rel="noopener" data-track="comparativo_pdf" data-label="cafeteras">
+      <div class="cmp-portada"><img src="assets/comparativos/foto-comparativo-cafeteras.webp?v=4" srcset="assets/comparativos/foto-comparativo-cafeteras-480.webp?v=4 480w, assets/comparativos/foto-comparativo-cafeteras.webp?v=4 900w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 25vw" width="900" height="675" loading="lazy" decoding="async" alt="Cafeteras: comparativo de marcas y modelos HOMEA"></div>
+      <div class="cmp-info">
+        <div class="cmp-top"><span class="cmp-cat">Café</span><span class="cmp-meta">PDF · <span class="figures">7</span> págs.</span></div>
+        <h3>Cafeteras</h3>
+        <p>Cafeteras empotrables</p>
+        <div class="cmp-pie"><span class="cmp-ir">Ver comparativo <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span></div>
+      </div>
+    </a>
+    <!-- comparativos:fin -->
   </div>
-</div>
-</section>
+  <p class="cmp-nota">¿Dudas entre dos modelos que no están aquí? <a href="https://api.whatsapp.com/send/?phone=524461446318&amp;text=%C2%A1Hola%20HOMEA!%20Me%20gustar%C3%ADa%20un%20comparativo%20de%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_comparativo_a_medida">Pide un comparativo a la medida</a></p>
+</div></section>
 
-<!-- 03 · Tips y videos — mosaico -->
-<section class="sec is-soon on-greige" id="tips"><div class="container" inert>
+<!-- 03 · Tips y videos — 3 shorts del canal (solo miniatura + enlace; para cambiarlos:
+     id del short en href, miniatura 4:5 en assets/tips/ y título) -->
+<section class="sec on-greige" id="tips"><div class="container">
   <div class="sec-head reveal">
     <div class="eyebrow">Tips y videos · 03</div>
     <h2>Consejos de <i>especialista</i>.</h2>
     <p class="sub">Lo que le contamos a cada cliente en el showroom, en video: qué revisar antes de comprar, cómo cuidar tu equipo y cómo sacarle más provecho.</p>
   </div>
   <div class="hrm-tips reveal">
-    <a class="hrm-tip featured" href="#">
+    <a class="hrm-tip" href="https://www.youtube.com/shorts/GtWN3Lfex7k" target="_blank" rel="noopener" data-track="video_tip" data-label="campanas-de-cocina">
       <div class="media">
-        <img width="800" height="1110" srcset="assets/photos/cat-refrigeracion-400.webp 400w, assets/photos/cat-refrigeracion-640.webp 640w, assets/photos/cat-refrigeracion.webp 800w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" decoding="async" src="assets/photos/cat-refrigeracion.webp" alt="Refrigerador premium empotrado" loading="lazy">
+        <img src="assets/tips/video-tip-campanas-de-cocina.webp" srcset="assets/tips/video-tip-campanas-de-cocina-360.webp 360w, assets/tips/video-tip-campanas-de-cocina.webp 576w" sizes="(max-width: 640px) 72vw, 33vw" width="576" height="720" loading="lazy" decoding="async" alt="Especialista HOMEA frente a campanas de isla y de pared en el showroom">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
       </div>
-      <div class="cap"><h3>Tips para refrigeradores</h3><span class="dur figures">4:12</span></div>
+      <div class="cap"><span class="src">Video · YouTube</span><h3>Campanas de cocina</h3></div>
     </a>
-    <a class="hrm-tip" href="#">
+    <a class="hrm-tip" href="https://www.youtube.com/shorts/adLafBfGXQc" target="_blank" rel="noopener" data-track="video_tip" data-label="como-escoger-estufa">
       <div class="media">
-        <img width="377" height="576" decoding="async" src="assets/photos/maquina-de-hielo.webp" alt="Fábrica de hielo bajo cubierta" loading="lazy">
+        <img src="assets/tips/video-tip-como-escoger-estufa.webp" srcset="assets/tips/video-tip-como-escoger-estufa-360.webp 360w, assets/tips/video-tip-como-escoger-estufa.webp 576w" sizes="(max-width: 640px) 72vw, 33vw" width="576" height="720" loading="lazy" decoding="async" alt="Especialista HOMEA frente a estufas profesionales y campanas de acero inoxidable">
         <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
       </div>
-      <div class="cap"><h3>Tips para fábricas de hielo</h3><span class="dur figures">3:05</span></div>
+      <div class="cap"><span class="src">Video · YouTube</span><h3>Cómo escoger tu estufa</h3></div>
     </a>
-    <div class="hrm-tip-ask">
-      <h3>¿Sobre qué tema quieres el <i>siguiente</i> video?</h3>
-      <p>Escríbenos y nuestros especialistas lo preparan.</p>
-      <a class="arrow-link" href="https://api.whatsapp.com/send/?phone=524461446318&text=%C2%A1Hola%21%20Me%20gustar%C3%ADa%20un%20video%20sobre%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_tips_sugerencia"><span class="ln"></span><span class="ar">→</span>Sugerir un tema</a>
-    </div>
+    <a class="hrm-tip" href="https://www.youtube.com/shorts/ohiDvpjM5TA" target="_blank" rel="noopener" data-track="video_tip" data-label="torre-de-hornos">
+      <div class="media">
+        <img src="assets/tips/video-tip-torre-de-hornos.webp" srcset="assets/tips/video-tip-torre-de-hornos-360.webp 360w, assets/tips/video-tip-torre-de-hornos.webp 576w" sizes="(max-width: 640px) 72vw, 33vw" width="576" height="720" loading="lazy" decoding="async" alt="Interior de un horno empotrado con parrillas y ventilador de convección">
+        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5v17l14-8.5z"/></svg></span>
+      </div>
+      <div class="cap"><span class="src">Video · YouTube</span><h3>Torre de hornos</h3></div>
+    </a>
   </div>
+  <div class="hrm-tips-pie"><a class="arrow-link" href="https://www.youtube.com/@homeamx_oficial" target="_blank" rel="noopener" data-track="youtube_canal" data-label="herramientas_tips"><span class="ln"></span><span class="ar">→</span>Conocer más</a></div>
 </div>
 </section>
 
 <!-- 04 · Fichas técnicas — consola de búsqueda -->
-<section class="sec is-soon" id="fichas"><div class="container" inert>
+<section class="sec" id="fichas"><div class="container">
   <div class="hrm-fichas">
     <div class="sec-head reveal">
       <div class="eyebrow">Fichas técnicas · 04</div>
       <h2>La letra pequeña, <i>a la mano</i>.</h2>
       <p class="sub">Medidas, capacidades, voltajes y manuales de instalación de cada modelo que distribuimos. Si estás especificando un proyecto, esta es tu biblioteca.</p>
+      <ol class="ftk-pasos" aria-label="Cómo funciona el buscador">
+        <li><span><b>Escribe</b> el modelo, la marca o el equipo, con o sin guiones.</span></li>
+        <li><span><b>Elige</b> tu modelo en la lista que aparece.</span></li>
+        <li><span><b>Abre</b> su ficha técnica o su guía de instalación en PDF.</span></li>
+      </ol>
     </div>
     <div class="hrm-finder reveal">
       <div class="f-label">Busca tu modelo</div>
-      <form class="hrm-finder-form" action="#">
-        <input type="text" name="q" placeholder="Modelo o SKU · p. ej. BI-36UFDID/S" aria-label="Buscar ficha técnica por modelo o SKU">
-        <button class="btn btn-gold" type="submit">Buscar</button>
-      </form>
-      <div class="f-label">O explora por marca</div>
-      <div class="hrm-brandlinks">
-        <a href="#">Sub-Zero</a><a href="#">Wolf</a><a href="#">Miele</a><a href="#">Thermador</a><a href="#">Monogram</a><a href="#">Viking</a><a href="#">Gaggenau</a><a href="#">Bosch</a><a href="#">KitchenAid</a>
+      <div class="ftk" data-ftk>
+        <div class="ftk-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+          <span class="ftk-campo">
+            <span class="ftk-ghost" aria-hidden="true"><span class="ftk-ghost-esc"></span><span class="ftk-ghost-txt"></span></span>
+            <input class="ftk-input" type="search" placeholder="Modelo, marca o equipo · p. ej. DF30450/S/P" aria-label="Buscar ficha técnica o guía de instalación por modelo, marca o equipo" role="combobox" aria-autocomplete="both" aria-expanded="false" aria-controls="ftk-lista" autocomplete="off" spellcheck="false">
+          </span>
+          <button class="ftk-borrar" type="button" aria-label="Borrar la búsqueda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="ftk-panel" hidden>
+          <ul class="ftk-lista" id="ftk-lista" role="listbox" aria-label="Modelos encontrados"></ul>
+          <p class="ftk-msg" role="status" aria-live="polite"></p>
+        </div>
       </div>
-      <p class="f-micro">¿No encuentras un modelo? Escríbenos por WhatsApp y te enviamos la ficha el mismo día.</p>
+      <div class="ftk-emblema" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M30 14h44l20 20v72H30z"/><path d="M74 14v20h20"/>
+          <rect x="42" y="46" width="26" height="34"/><path d="M42 58h26M55 46v34"/>
+          <path d="M42 90h40M42 97h28"/>
+          <path d="M76 48v32M73 48h6M73 80h6"/>
+          <circle cx="86" cy="92" r="13"/><path d="M95.5 101.5 106 112"/>
+        </svg>
+      </div>
+      <p class="f-micro">¿Tu modelo no aparece o le falta un PDF? <a href="https://api.whatsapp.com/send/?phone=524461446318&amp;text=%C2%A1Hola!%20Me%20interesa%20la%20ficha%20t%C3%A9cnica%20de%3A%20" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_fichas_pedir">Pídelo por WhatsApp</a> y te lo enviamos el mismo día.</p>
     </div>
   </div>
 </div>
 </section>
 
-<div class="soon-veil" role="note"><div class="soon-card">
-  <img srcset="assets/badge-herramientas-400.webp 400w, assets/badge-herramientas.webp 640w" sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 34vw" class="soon-ic" src="assets/badge-herramientas.webp" alt="" width="64" height="64" loading="lazy" decoding="async">
-  <div class="eyebrow">Próximamente</div>
-  <h2>Estamos preparando <i>lo mejor</i> para ti.</h2>
-  <a class="btn btn-primary" href="https://api.whatsapp.com/send/?phone=524461446318&text=%C2%A1Hola%2C%20visit%C3%A9%20su%20sitio%20web%20y%20me%20interesa%20una%20cotizaci%C3%B3n%21" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_herramientas_proximamente">Mientras tanto,<br>habla con un especialista</a>
-</div></div>
-</div>
 
 <!-- Cierre — asesoría personal -->
 <section class="sec on-dark cta-band">
@@ -1234,545 +1100,158 @@
   if (window.__hrmBound) { return; }
   window.__hrmBound = true;
 
-  /* Buscador de fichas: por ahora canaliza la consulta a WhatsApp */
-  document.addEventListener("submit", function (e) {
-    var form = e.target.closest(".hrm-finder-form");
-    if (!form) { return; }
-    e.preventDefault();
-    var input = form.querySelector("input[name=q]");
-    var q = input && input.value.trim();
-    var msg = "¡Hola! Me interesa la ficha técnica de: " + (q || "(modelo)");
-    window.open("https://api.whatsapp.com/send/?phone=524461446318&text=" + encodeURIComponent(msg), "_blank", "noopener");
+  /* Comparativos: filtro por categoría (oculta las tarjetas de otras categorías). */
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest && e.target.closest("[data-cmp-filtro]");
+    if (!chip) { return; }
+    var cat = chip.getAttribute("data-cmp-filtro");
+    document.querySelectorAll("[data-cmp-filtro]").forEach(function (c) {
+      var on = c === chip;
+      c.classList.toggle("is-on", on);
+      c.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    document.querySelectorAll(".cmp-card").forEach(function (c) {
+      c.hidden = cat !== "todos" && c.getAttribute("data-cat") !== cat;
+    });
   });
+
+  /* Buscador de fichas técnicas (Carla, 2026-12-01): desplegable en vivo contra
+     /api/fichas (Shopify, solo lo publicado). Cada fila abre directo el PDF de la
+     ficha técnica o de la guía de instalación; si falta, lo pide por WhatsApp.
+     Ghost de autollenado (Tab o → lo aceptan), ↑ ↓ recorren y Enter abre la
+     ficha. Delegado en document con guard: sobrevive a la navegación SPA. */
+  if (!window.__ftkBound) {
+    window.__ftkBound = true;
+    var FTK_WA = "https://api.whatsapp.com/send/?phone=524461446318&text=";
+    var ftkCache = {};
+    var ftkTimer = null;
+    var ftkUltima = "";
+    var ICONO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+    var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+    var partes = function (input) {
+      var raiz = input.closest("[data-ftk]");
+      return {
+        raiz: raiz, input: input, panel: raiz.querySelector(".ftk-panel"), lista: raiz.querySelector(".ftk-lista"),
+        msg: raiz.querySelector(".ftk-msg"), esc: raiz.querySelector(".ftk-ghost-esc"), txt: raiz.querySelector(".ftk-ghost-txt"),
+        borrar: raiz.querySelector(".ftk-borrar"),
+      };
+    };
+    var abrir = function (p, si) { p.panel.hidden = !si; p.input.setAttribute("aria-expanded", si ? "true" : "false"); };
+    var fantasma = function (p, sug) {
+      var q = p.input.value;
+      var ok = sug && q.trim().length >= 2 && !/\s$/.test(q) ? sug : "";
+      p.esc.textContent = ok ? q : "";
+      p.txt.textContent = ok;
+      p.raiz.setAttribute("data-sug", ok);
+    };
+    var boton = function (url, etiqueta, sku, que) {
+      if (url) {
+        return '<a class="ftk-pdf" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="' + que + '_pdf" data-label="' + esc(sku) + '">' + ICONO + etiqueta + "</a>";
+      }
+      var texto = "¡Hola! Me interesa la " + (que === "ficha" ? "ficha técnica" : "guía de instalación") + " del modelo " + sku;
+      return '<a class="ftk-pdf is-falta" href="' + FTK_WA + encodeURIComponent(texto) + '" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_' + que + '_falta" title="Este modelo aún no tiene el PDF en línea: te lo enviamos por WhatsApp">' + etiqueta + " · pedir</a>";
+    };
+    var pintar = function (p, q, datos) {
+      var res = datos.resultados || [];
+      p.lista.innerHTML = res.map(function (r, i) {
+        var marca = r.marca + (r.serie ? " · " + r.serie : "");
+        return '<li class="ftk-item" role="option" id="ftk-o-' + i + '" aria-selected="false">' +
+          '<img class="ftk-img" src="' + esc(r.imagen) + '" alt="" width="56" height="56" loading="lazy" decoding="async">' +
+          '<div class="ftk-info"><span class="ftk-marca">' + esc(marca) + '</span><span class="ftk-nombre">' + esc(r.nombre) + "</span>" +
+          '<span class="ftk-sku"><span class="figures">' + esc(r.sku) + '</span><a href="' + esc(r.producto) + '">Ver producto</a></span></div>' +
+          '<div class="ftk-pdfs">' + boton(r.ficha, "Ficha técnica", r.sku, "ficha") + boton(r.instalacion, "Instalación", r.sku, "instalacion") + "</div></li>";
+      }).join("");
+      p.msg.innerHTML = res.length ? "" :
+        "Sin resultados para «" + esc(q) + "». Revisa el modelo o <a href=\"" + FTK_WA + encodeURIComponent("¡Hola! Me interesa la ficha técnica de: " + q) +
+        "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_click\" data-label=\"wa_fichas_sin_resultado\">pídela por WhatsApp</a>.";
+      p.raiz.removeAttribute("data-activo");
+      p.input.removeAttribute("aria-activedescendant");
+      fantasma(p, datos.sugerencia);
+      abrir(p, true);
+    };
+    var buscar = function (p) {
+      var q = p.input.value.trim();
+      p.borrar.hidden = !p.input.value;
+      if (q.length < 2) { abrir(p, false); fantasma(p, ""); return; }
+      ftkUltima = q;
+      if (ftkCache[q]) { pintar(p, q, ftkCache[q]); return; }
+      if (!p.lista.children.length) { p.msg.textContent = "Buscando…"; abrir(p, true); }
+      fetch("/api/fichas?q=" + encodeURIComponent(q))
+        .then(function (r) { return r.ok ? r.json() : { resultados: [] }; })
+        .catch(function () { return { resultados: [] }; })
+        .then(function (d) {
+          ftkCache[q] = d;
+          if (q === ftkUltima && p.input.value.trim() === q) { pintar(p, q, d); }
+        });
+    };
+    var marcar = function (p, i) {
+      var items = p.lista.querySelectorAll(".ftk-item");
+      items.forEach(function (li, j) { li.classList.toggle("is-activo", j === i); li.setAttribute("aria-selected", j === i ? "true" : "false"); });
+      if (i >= 0 && items[i]) {
+        p.raiz.setAttribute("data-activo", String(i));
+        p.input.setAttribute("aria-activedescendant", items[i].id);
+        items[i].scrollIntoView({ block: "nearest" });
+      } else { p.raiz.removeAttribute("data-activo"); p.input.removeAttribute("aria-activedescendant"); }
+    };
+    document.addEventListener("input", function (e) {
+      if (!e.target.classList || !e.target.classList.contains("ftk-input")) { return; }
+      var p = partes(e.target);
+      fantasma(p, "");
+      clearTimeout(ftkTimer);
+      ftkTimer = setTimeout(function () { buscar(p); }, 180);
+    });
+    document.addEventListener("focusin", function (e) {
+      if (e.target.classList && e.target.classList.contains("ftk-input") && e.target.value.trim().length >= 2) { buscar(partes(e.target)); }
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!e.target.classList || !e.target.classList.contains("ftk-input")) { return; }
+      var p = partes(e.target);
+      var sug = p.raiz.getAttribute("data-sug");
+      if (sug && (e.key === "Tab" || (e.key === "ArrowRight" && p.input.selectionStart === p.input.value.length))) {
+        e.preventDefault();
+        p.input.value += sug;
+        fantasma(p, "");
+        buscar(p);
+        return;
+      }
+      if (e.key === "Escape") { abrir(p, false); fantasma(p, ""); return; }
+      var items = p.lista.querySelectorAll(".ftk-item");
+      if (p.panel.hidden || !items.length) { if (e.key === "Enter") { e.preventDefault(); } return; }
+      var act = Number(p.raiz.getAttribute("data-activo"));
+      if (isNaN(act) || !p.raiz.hasAttribute("data-activo")) { act = -1; }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        var n = items.length;
+        marcar(p, e.key === "ArrowDown" ? (act + 1 >= n ? -1 : act + 1) : (act - 1 < -1 ? n - 1 : act - 1));
+        return;
+      }
+      if (e.key === "Enter") {
+        e.preventDefault();
+        var li = items[Math.max(0, act)];
+        var a = li && li.querySelector(".ftk-pdf");
+        if (a) { a.click(); }
+      }
+    });
+    document.addEventListener("click", function (e) {
+      var borrar = e.target.closest && e.target.closest(".ftk-borrar");
+      if (borrar) {
+        var input = borrar.closest("[data-ftk]").querySelector(".ftk-input");
+        input.value = "";
+        var p = partes(input);
+        p.borrar.hidden = true;
+        abrir(p, false);
+        fantasma(p, "");
+        input.focus();
+        return;
+      }
+      document.querySelectorAll("[data-ftk]").forEach(function (raiz) {
+        if (!raiz.contains(e.target)) { abrir(partes(raiz.querySelector(".ftk-input")), false); }
+      });
+    });
+  }
 })();
 </script>
-<script>
-/* Anuncio "Próximamente": sigue al usuario con un deslizamiento lento (lerp)
-   dentro de la zona 02–04. Guard global + consulta del DOM vivo en cada frame
-   para sobrevivir a la navegación SPA (los scripts inline no se re-ejecutan). */
-(function () {
-  "use strict";
-  if (window.__soonBound) return;
-  window.__soonBound = true;
-  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  var y = null, zoneRef = null, raf = 0;
-  function target(zone, card) {
-    var nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 80;
-    var vh = window.innerHeight, zr = zone.getBoundingClientRect();
-    var t = nav + (vh - nav) / 2 - card.offsetHeight / 2 - zr.top;
-    return Math.max(24, Math.min(t, zone.offsetHeight - card.offsetHeight - 24));
-  }
-  function tick() {
-    raf = 0;
-    var zone = document.querySelector(".soon-zone");
-    if (!zone) { zoneRef = null; return; }
-    var card = zone.querySelector(".soon-card");
-    if (!card) return;
-    if (zone !== zoneRef) { zoneRef = zone; zone.classList.add("is-follow"); y = null; }
-    var t = target(zone, card);
-    y = (y === null) ? t : y + (t - y) * 0.08;
-    if (Math.abs(t - y) < 0.5) y = t;
-    card.style.transform = "translateY(" + y.toFixed(1) + "px)";
-    if (y !== t) raf = requestAnimationFrame(tick);
-  }
-  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
-  window.addEventListener("scroll", kick, { passive: true });
-  window.addEventListener("resize", kick);
-  new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
-  kick();
-})();
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "ItemList",
- "name": "Paquetes de equipos de cocina HOMEA",
- "description": "20 paquetes de cocina completos por marca y presupuesto: estufa o parrilla, horno, campana, refrigerador y lavavajillas.",
- "numberOfItems": 20,
- "itemListElement": [
-  {
-   "@type": "ListItem",
-   "position": 1,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Mabe",
-    "brand": {
-     "@type": "Brand",
-     "name": "Mabe"
-    },
-    "description": "Paquete de equipos de cocina Mabe (Económica): Parrilla de gas 86 cm, Horno de gas 80 cm, Campana de pared 90 cm, Microondas 1.4 ft³, Refrigerador 83 cm · 482 L. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-mabe",
-    "offers": {
-     "@type": "Offer",
-     "price": "63745",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 2,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Teka",
-    "brand": {
-     "@type": "Brand",
-     "name": "Teka"
-    },
-    "description": "Paquete de equipos de cocina Teka (Económica): Parrilla de gas 86 cm, Horno de gas 60 cm, Campana de pared 90 cm, Microondas 60 cm · 20 L, Lavavajillas 60 cm · 15 servicios, Refrigerador 91 cm · 23 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-teka",
-    "offers": {
-     "@type": "Offer",
-     "price": "114994",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 3,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Tecnolam",
-    "brand": {
-     "@type": "Brand",
-     "name": "Tecnolam"
-    },
-    "description": "Paquete de equipos de cocina Tecnolam (Económica): Parrilla de gas 90 cm, Horno eléctrico 60 cm, Campana de pared 90 cm, Microondas 60 cm · 20 L, Lavavajillas 60 cm · 12 servicios, Refrigerador 91 cm · 520 L. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-tecnolam",
-    "offers": {
-     "@type": "Offer",
-     "price": "120888",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 4,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina IO Mabe",
-    "brand": {
-     "@type": "Brand",
-     "name": "IO Mabe"
-    },
-    "description": "Paquete de equipos de cocina IO Mabe (Económica): Parrilla de gas 90 cm, Horno de gas 80 cm, Campana de pared 90 cm, Microondas 1.6 ft³ + trim 80 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 166 cm · 1,416 L. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-io-mabe",
-    "offers": {
-     "@type": "Offer",
-     "price": "152791",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 5,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Maytag",
-    "brand": {
-     "@type": "Brand",
-     "name": "Maytag"
-    },
-    "description": "Paquete de equipos de cocina Maytag (Económica): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas 1.6 ft³ + trim 76 cm, Lavavajillas 60 cm · 14 servicios, Refrigerador 90 cm · 25 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-maytag",
-    "offers": {
-     "@type": "Offer",
-     "price": "167293",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 6,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina GE Profile",
-    "brand": {
-     "@type": "Brand",
-     "name": "GE Profile"
-    },
-    "description": "Paquete de equipos de cocina GE Profile (Media): Parrilla de gas 90 cm, Horno eléctrico 80 cm, Campana de pared 90 cm, Microondas 1.6 ft³ + trim 80 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 166 cm · 1,020 L. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-ge-profile",
-    "offers": {
-     "@type": "Offer",
-     "price": "194493",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 7,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Whirlpool",
-    "brand": {
-     "@type": "Brand",
-     "name": "Whirlpool"
-    },
-    "description": "Paquete de equipos de cocina Whirlpool (Media): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas 1.6 ft³ + trim 76 cm, Lavavajillas 60 cm · 12 servicios, Refrigerador + congelador 157 cm · 36 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-whirlpool",
-    "offers": {
-     "@type": "Offer",
-     "price": "245087",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 8,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Bosch",
-    "brand": {
-     "@type": "Brand",
-     "name": "Bosch"
-    },
-    "description": "Paquete de equipos de cocina Bosch (Residencial): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 90 cm · 26 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-bosch",
-    "offers": {
-     "@type": "Offer",
-     "price": "19214",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 9,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Frigidaire",
-    "brand": {
-     "@type": "Brand",
-     "name": "Frigidaire"
-    },
-    "description": "Paquete de equipos de cocina Frigidaire (Media): Parrilla vitrocerámica 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas 40 L + trim, Lavavajillas 60 cm · 16 servicios, Refrigerador 167 cm · 38 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-frigidaire",
-    "offers": {
-     "@type": "Offer",
-     "price": "402991",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 10,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Electrolux",
-    "brand": {
-     "@type": "Brand",
-     "name": "Electrolux"
-    },
-    "description": "Paquete de equipos de cocina Electrolux (Media): Parrilla vitrocerámica 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas 40 L + trim, Lavavajillas 60 cm · 16 servicios, Refrigerador 167 cm · 38 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-electrolux",
-    "offers": {
-     "@type": "Offer",
-     "price": "472791",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 11,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Smeg",
-    "brand": {
-     "@type": "Brand",
-     "name": "Smeg"
-    },
-    "description": "Paquete de equipos de cocina Smeg (Residencial): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas 40 L + trim, Lavavajillas 60 cm · 16 servicios, 2 refrigeradores bottom-mount 152 cm (30\"+30\") · 928 L. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-smeg",
-    "offers": {
-     "@type": "Offer",
-     "price": "550800",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 12,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Bertazzoni",
-    "brand": {
-     "@type": "Brand",
-     "name": "Bertazzoni"
-    },
-    "description": "Paquete de equipos de cocina Bertazzoni (Residencial): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno multifunción 76 cm, Lavavajillas 60 cm · 15 servicios, Refrigerador panelable 120 cm (30\"+18\") · 25 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-bertazzoni",
-    "offers": {
-     "@type": "Offer",
-     "price": "32551",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 13,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Café",
-    "brand": {
-     "@type": "Brand",
-     "name": "Café"
-    },
-    "description": "Paquete de equipos de cocina Café (Residencial): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno multifunción 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 120 cm. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-cafe",
-    "offers": {
-     "@type": "Offer",
-     "price": "32694",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 14,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina KitchenAid",
-    "brand": {
-     "@type": "Brand",
-     "name": "KitchenAid"
-    },
-    "description": "Paquete de equipos de cocina KitchenAid (Residencial): Parrilla de gas 90 cm, Horno doble eléctrico 76 cm, Campana de pared 90 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 120 cm · 29 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-kitchenaid",
-    "offers": {
-     "@type": "Offer",
-     "price": "646974",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 15,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Viking",
-    "brand": {
-     "@type": "Brand",
-     "name": "Viking"
-    },
-    "description": "Paquete de equipos de cocina Viking (Premium): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno multifunción 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 182 cm · 38 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-viking",
-    "offers": {
-     "@type": "Offer",
-     "price": "54303",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 16,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Wolf · Sub-Zero",
-    "brand": {
-     "@type": "Brand",
-     "name": "Wolf · Sub-Zero"
-    },
-    "description": "Paquete de equipos de cocina Wolf · Sub-Zero (Premium): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno multifunción 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 182 cm. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-wolf-sub-zero",
-    "offers": {
-     "@type": "Offer",
-     "price": "62546",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 17,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Miele",
-    "brand": {
-     "@type": "Brand",
-     "name": "Miele"
-    },
-    "description": "Paquete de equipos de cocina Miele (Residencial): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Microondas con convección, Lavavajillas 60 cm · 16 servicios, Refrigerador MasterCool 120 cm · 29 ft³. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-miele",
-    "offers": {
-     "@type": "Offer",
-     "price": "1132300",
-     "priceCurrency": "MXN",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 18,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Monogram",
-    "brand": {
-     "@type": "Brand",
-     "name": "Monogram"
-    },
-    "description": "Paquete de equipos de cocina Monogram (Premium): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana de pared 90 cm, Horno multifunción eléctrico 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 182 cm. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-monogram",
-    "offers": {
-     "@type": "Offer",
-     "price": "65198",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 19,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Thermador",
-    "brand": {
-     "@type": "Brand",
-     "name": "Thermador"
-    },
-    "description": "Paquete de equipos de cocina Thermador (Premium): Parrilla de gas 90 cm, Horno de gas 76 cm, Campana de pared 90 cm, Horno multifunción eléctrico 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 182 cm. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-thermador",
-    "offers": {
-     "@type": "Offer",
-     "price": "66305",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 20,
-   "item": {
-    "@type": "Product",
-    "name": "Paquete de cocina Gaggenau",
-    "brand": {
-     "@type": "Brand",
-     "name": "Gaggenau"
-    },
-    "description": "Paquete de equipos de cocina Gaggenau (Premium): Parrilla de gas 90 cm, Horno eléctrico 76 cm, Campana telescópica 90 cm, Horno multifunción eléctrico 76 cm, Lavavajillas 60 cm · 16 servicios, Refrigerador 182 cm. Precio con IVA incluido.",
-    "url": "https://www.homea.mx/herramientas#paquete-gaggenau",
-    "offers": {
-     "@type": "Offer",
-     "price": "90306",
-     "priceCurrency": "USD",
-     "availability": "https://schema.org/InStock",
-     "seller": {
-      "@type": "Organization",
-      "name": "HOMEA"
-     }
-    }
-   }
-  }
- ]
-}
-</script>
+<!-- slot:pq-ld --><!-- /slot:pq-ld -->
 <script>
 /* Paquetes — explorador. Delegación en document con guard global:
    los listeners sobreviven a la navegación SPA y consultan el DOM vivo. */
@@ -1830,24 +1309,6 @@
     }
   });
 
-  function pqcFx() {
-    var el = document.getElementById("u-fx");
-    var rate = NaN;
-    if (el) {
-      var strong = el.querySelector("strong");
-      rate = parseFloat(strong && strong.textContent);
-      if (!rate) { rate = parseFloat(el.getAttribute("data-fx-fallback")); }
-    }
-    if (!rate) { return; }
-    document.querySelectorAll(".pqc-eq[data-usd]").forEach(function (n) {
-      var usd = parseFloat(n.getAttribute("data-usd"));
-      var aprox = Math.round((usd * rate) / 1000) * 1000;
-      var strong2 = n.querySelector("strong");
-      if (strong2) { strong2.textContent = "$" + aprox.toLocaleString("es-MX"); }
-    });
-  }
-  pqcFx();
-  setTimeout(pqcFx, 4000);
 
   function initFromHash() {
     var m = (location.hash || "").match(/^#paquete-([a-z0-9-]+)/);
@@ -1855,6 +1316,104 @@
   }
   window.addEventListener("hashchange", initFromHash);
   initFromHash();
+})();
+</script>
+<script>
+/* Quick view de los equipos del paquete. Fase de captura: se adelanta al router del
+   sitio, que respeta preventDefault; con Ctrl/Cmd/Shift el enlace abre la ficha. */
+(function () {
+  "use strict";
+  if (window.__pqvBound) { return; }
+  window.__pqvBound = true;
+  var abierta = null, origen = null;
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function cerrar() {
+    if (!abierta) { return; }
+    var v = abierta; abierta = null;
+    v.classList.remove("on");
+    document.documentElement.classList.remove("pqv-abierto");
+    setTimeout(function () { v.hidden = true; }, 260);
+    if (origen && origen.isConnected) { origen.focus(); }
+  }
+  /* Muestra la foto i (da la vuelta en los extremos) y marca su miniatura. */
+  function mostrar(i) {
+    if (!abierta) { return; }
+    var n = abierta.__fotos.length;
+    i = ((i % n) + n) % n;
+    abierta.__i = i;
+    var f = abierta.__fotos[i];
+    var img = abierta.querySelector(".pqv-main img");
+    img.src = f.src; img.alt = f.alt;
+    abierta.querySelectorAll(".pqv-th").forEach(function (b, k) { b.classList.toggle("is-on", k === i); });
+    var c = abierta.querySelector("[data-pqv-cuenta]");
+    if (c) { c.textContent = (i + 1) + " / " + n; }
+  }
+  function abrir(card) {
+    var d;
+    try { d = JSON.parse(card.getAttribute("data-qv")); } catch (e) { return false; }
+    var v = document.getElementById("pqv");
+    if (!v) {
+      v = document.createElement("div");
+      v.id = "pqv"; v.className = "pqv"; v.hidden = true;
+      v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); v.setAttribute("aria-labelledby", "pqv-t");
+      document.body.appendChild(v);
+    }
+    var ths = d.fotos.length > 1 ? '<div class="pqv-ths">' + d.fotos.map(function (f, i) {
+      return '<button type="button" class="pqv-th' + (i ? "" : " is-on") + '" data-pqv-foto="' + i + '" aria-label="Foto ' + (i + 1) + '"><img src="' + esc(f.src) + '" alt="" loading="lazy"></button>';
+    }).join("") + "</div>" : "";
+    v.innerHTML = '<div class="pqv-in">' +
+      '<button type="button" class="pqv-x" data-pqv-cerrar aria-label="Cerrar">×</button>' +
+      '<div class="pqv-gal"><div class="pqv-main"><img src="' + esc(d.fotos[0].src) + '" alt="' + esc(d.fotos[0].alt) + '">' +
+        (d.fotos.length > 1
+          ? '<button type="button" class="pqv-fl" data-pqv-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
+            '<button type="button" class="pqv-fl" data-pqv-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>' +
+            '<span class="pqv-cuenta" data-pqv-cuenta>1 / ' + d.fotos.length + "</span>"
+          : "") +
+      "</div>" + ths + "</div>" +
+      '<div class="pqv-info">' +
+        '<p class="eyebrow">' + esc(d.marca) + (d.serie ? " · " + esc(d.serie) : "") + "</p>" +
+        '<h3 class="pqv-t" id="pqv-t">' + esc(d.nombre) + "</h3>" +
+        '<p class="pqv-mod"><span>Modelo</span><span class="figures">' + esc(d.sku) + "</span></p>" +
+        '<p class="pqv-mod" style="border-top:0;margin-top:0"><span>Disponibilidad</span><span>' + esc(d.stock) + "</span></p>" +
+        '<p class="pqv-pr"><strong>' + esc(d.precio) + "</strong><small>" + esc(d.moneda) + "</small>" + (d.tachado ? "<s>" + esc(d.tachado) + " " + esc(d.moneda) + "</s>" : "") + "</p>" +
+        '<p class="pqv-iva">IVA incluido</p>' +
+        (d.desc ? '<p class="pqv-d">' + esc(d.desc) + "</p>" : "") +
+        '<div class="pqv-ctas">' +
+          '<button type="button" class="btn btn-primary cart-add" data-pqv-agregar data-cart-sku="' + esc(d.sku) + '" data-cart-vid="' + esc(d.vid) + '" data-cart-tono="" data-cart-name="' + esc(d.nombre) + '" data-cart-brand="' + esc(d.marca) + '"' + (d.extra || "") + ' data-track="paquete_pieza_a_proyecto" data-label="' + esc(d.sku) + '">Agregar a Mi proyecto</button>' +
+          '<a class="btn btn-ghost" href="' + esc(d.href) + '" data-pqv-ir data-track="paquete_ver_producto" data-label="' + esc(d.sku) + '">Ver producto completo</a>' +
+        "</div>" +
+        '<a class="pqv-wa" href="' + esc(d.wa) + '" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_paquete_pieza">Preguntar a un ejecutivo</a>' +
+      "</div></div>";
+    v.__fotos = d.fotos; v.__i = 0;
+    origen = card; abierta = v;
+    v.hidden = false;
+    document.documentElement.classList.add("pqv-abierto");
+    requestAnimationFrame(function () { v.classList.add("on"); });
+    v.querySelector("[data-pqv-cerrar]").focus();
+    return true;
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!(t instanceof Element)) { return; }
+    if (abierta) {
+      var th = t.closest("[data-pqv-foto]");
+      if (th) { mostrar(parseInt(th.getAttribute("data-pqv-foto"), 10) || 0); return; }
+      var fl = t.closest("[data-pqv-paso]");
+      if (fl) { mostrar(abierta.__i + (parseInt(fl.getAttribute("data-pqv-paso"), 10) || 1)); return; }
+      if (t.closest("[data-pqv-ir]") || t.closest("[data-pqv-agregar]")) { cerrar(); return; }
+      if (t.closest("[data-pqv-cerrar]") || t === abierta) { e.preventDefault(); cerrar(); return; }
+      return;
+    }
+    var card = t.closest("a.pqk-card[data-qv]");
+    if (!card || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+    if (abrir(card)) { e.preventDefault(); }
+  }, true);
+  document.addEventListener("keydown", function (e) {
+    if (!abierta) { return; }
+    if (e.key === "Escape") { cerrar(); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); mostrar(abierta.__i - 1); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); mostrar(abierta.__i + 1); }
+  });
 })();
 </script>
 <script src="v2.js?v=33"></script>

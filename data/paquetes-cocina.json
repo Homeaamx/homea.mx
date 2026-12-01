@@ -1,0 +1,1704 @@
+{
+ "_nota": "Paquetes de cocina de /herramientas#paquetes (Carla, 2026-11-30). Cada pieza lleva el modelo del paquete original (PDF OXATIS) y el SKU de Shopify con que se liga a su ficha. `sustituye: true` = el modelo original ya no existe y se usa su similar vigente (misma marca, tipo y medida; lista en .carga/limpia-fotos/sustitutos-paquetes.py). sku null = sin similar en la tienda (se ve 'por confirmar' y no suma). Precio y foto salen de Shopify en vivo (lib/paquetesCocina.ts). 2026-12-01 (Teka lista oct): RFD 74900 SS MX → RFD 64923 SS; el MS 6200 BIS salió por \"Disponibilidad limitada\" y no queda microondas empotrable de 60 cm de Teka (sku null).",
+ "paquetes": [
+  {
+   "slug": "mabe",
+   "nombre": "Mabe",
+   "gama": "acceso",
+   "gamaTexto": "Económica",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/mabe.webp",
+     "ancho": 400,
+     "alto": 98,
+     "altoCss": 31,
+     "placa": false,
+     "alt": "Mabe"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 86 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PM8615I1",
+       "sku": "PM96KRI0",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno de gas 80 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "HM8020NN1",
+       "sku": "HM8020NN1"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "CM9013P0I",
+       "sku": "CM9013P0I"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 1.4 ft³",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "HMM114SEJ",
+       "sku": "HMM114SEJ"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 83 cm · 482 L",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "MTM482SENSS0",
+       "sku": "MTM482SENSS1",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "teka",
+   "nombre": "Teka",
+   "gama": "acceso",
+   "gamaTexto": "Económica",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/teka.webp",
+     "ancho": 400,
+     "alto": 229,
+     "altoCss": 42,
+     "placa": true,
+     "alt": "Teka"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 86 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "GSC 96320 WBA IX",
+       "sku": "112610052"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno de gas 60 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "HSB 756 G SS",
+       "sku": "111040014",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "EASY DJE 90",
+       "sku": "091102"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 60 cm · 20 L",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "MS 620 BIS",
+       "sku": null
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 15 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "TOTAL DFI 46950 WH D",
+       "sku": "114270052",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 91 cm · 23 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "RFD 74900 SS MX",
+       "sku": "113430099",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tecnolam",
+   "nombre": "Tecnolam",
+   "gama": "acceso",
+   "gamaTexto": "Económica",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/tecnolam.webp",
+     "ancho": 400,
+     "alto": 100,
+     "altoCss": 32,
+     "placa": true,
+     "alt": "Tecnolam"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "LG916.AC",
+       "sku": "LG916.AC"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 60 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "TE60ELETTRICPLUS.NE",
+       "sku": "TE60ELETTRICPLUS.NE"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "ANTARES.AC90",
+       "sku": "PEGASO.AC90",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 60 cm · 20 L",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "H45MWCG.NE",
+       "sku": "H45MWCG.NE"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 12 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "TECDW60.SS",
+       "sku": "TECDW60.SS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 91 cm · 520 L",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "TSS905.NE",
+       "sku": "TSS906P",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "io-mabe",
+   "nombre": "IO Mabe",
+   "gama": "acceso",
+   "gamaTexto": "Económica",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/io-mabe.png",
+     "ancho": 1159,
+     "alto": 246,
+     "altoCss": 29,
+     "placa": false,
+     "alt": "IO Mabe"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PIO96KMTI0",
+       "sku": "PIO96KMTI0"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno de gas 80 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "IO8042HGWD1",
+       "sku": "IO8042HGWD1"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "IO9018CP4I",
+       "sku": "IO9018CP4I"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 1.6 ft³ + trim 80 cm",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "IO160MDI",
+       "sku": "IO160MDI"
+      },
+      {
+       "modelo": "JX160",
+       "sku": "JX160"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "IO1702LI6",
+       "sku": "DIO1501THFS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 166 cm · 1,416 L",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "GEMIDF25EYRCFS",
+       "sku": "IDF25EYRCFS",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "maytag",
+   "nombre": "Maytag",
+   "gama": "acceso",
+   "gamaTexto": "Económica",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/maytag.webp",
+     "ancho": 400,
+     "alto": 149,
+     "altoCss": 39,
+     "placa": false,
+     "alt": "Maytag"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "MGC7536DS",
+       "sku": "7MMGC7536DS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "MEW9530FZ",
+       "sku": "MOES6030LZ",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "MH9036S",
+       "sku": "MH9036S"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 1.6 ft³ + trim 76 cm",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "7UMC5165GZ",
+       "sku": "7UMC5165GZ-MK2220AZ",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 14 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "MDB4949SKZ",
+       "sku": "MDB4949SKZ"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 90 cm · 25 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "MFI2570FEZ",
+       "sku": "MFI2570FEZ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ge-profile",
+   "nombre": "GE Profile",
+   "gama": "media",
+   "gamaTexto": "Media",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/ge-profile.webp",
+     "ancho": 400,
+     "alto": 112,
+     "altoCss": 34,
+     "placa": false,
+     "alt": "GE Profile"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PGP95KMNN0",
+       "sku": "PGP95KMNN0"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 80 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "HGP8050YE1",
+       "sku": "HGP8050YE1"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "CGP9019P6I",
+       "sku": "CGP9019P6I"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 1.6 ft³ + trim 80 cm",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "PEB7227ANDD",
+       "sku": "PEB160SFSS",
+       "sustituye": true
+      },
+      {
+       "modelo": "JX7230SLSS",
+       "sku": "JX7230SLSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": null,
+       "sku": "PBP665SSPFS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 166 cm · 1,020 L",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "GEMPDF19EBTCDS",
+       "sku": "PDF19EBTCDS",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "whirlpool",
+   "nombre": "Whirlpool",
+   "gama": "media",
+   "gamaTexto": "Media",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/whirlpool.webp",
+     "ancho": 400,
+     "alto": 134,
+     "altoCss": 37,
+     "placa": true,
+     "alt": "Whirlpool"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "WP3650S",
+       "sku": "WP3650S"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "WOS72EC0HS",
+       "sku": "WOS72EC0HS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "WHW9001S",
+       "sku": "WHW9001S"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 1.6 ft³",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "WMCS7022RB",
+       "sku": "WMCS7022RZ",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 12 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "WDT540HAMZ",
+       "sku": "WDT540HAMZ"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador + congelador Sidekick con trim",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "WSR57R18DM",
+       "sku": "CCWSZ57L18DM",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bosch",
+   "nombre": "Bosch",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/bosch.webp",
+     "ancho": 400,
+     "alto": 97,
+     "altoCss": 31,
+     "placa": false,
+     "alt": "Bosch"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "NGM8646UC",
+       "sku": "SGS365TS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "HBL5451UC",
+       "sku": "ME301YP",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "PRF0157421",
+       "sku": "PRF0157421"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas de cajón 60 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "HMB50152UC",
+       "sku": "HMD8454UC",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "SHE3AEM5N",
+       "sku": "SHP78CM5N",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador French Door 90 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "B36FD50SNS",
+       "sku": "PRFS2883AF",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "frigidaire",
+   "nombre": "Frigidaire",
+   "gama": "media",
+   "gamaTexto": "Media",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/frigidaire.png",
+     "ancho": 638,
+     "alto": 75,
+     "altoCss": 22,
+     "placa": true,
+     "alt": "Frigidaire"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "FPEC3677RF",
+       "sku": "FPGC3677RS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PCWS3080AF",
+       "sku": "PCWS3080AF"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "FHWC3650RS",
+       "sku": "ECVW3662AS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas empotrable 76 cm",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "SFU4300MX",
+       "sku": "PMBD3080AF",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "FPID2498SF",
+       "sku": "PDSH4816AF",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 167 cm · 38 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "FPRU19F8WF",
+       "sku": "FPRU19F8WF"
+      },
+      {
+       "modelo": "FPFU19F8WF",
+       "sku": "FPFU19F8WF"
+      },
+      {
+       "modelo": "TRMKTEZ2LV79",
+       "sku": "TRMKTEZ2LV79"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "electrolux",
+   "nombre": "Electrolux",
+   "gama": "media",
+   "gamaTexto": "Media",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/electrolux.webp",
+     "ancho": 400,
+     "alto": 51,
+     "altoCss": 23,
+     "placa": true,
+     "alt": "Electrolux"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de inducción 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "FPEC3677RF",
+       "sku": "ECCI3668AS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "ECWS3012AS",
+       "sku": "ECWS3012AS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "FHWC3650RS",
+       "sku": "ECVW3662AS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas empotrable",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "EMBS2411AB",
+       "sku": "EMBS2411BB",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "FPID2498SF",
+       "sku": "EDSH4944BS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador + congelador con trim",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "EI33AF80WS",
+       "sku": "EI33AR80WS-EI33AF80WS",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "smeg",
+   "nombre": "Smeg",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/smeg.webp",
+     "ancho": 400,
+     "alto": 78,
+     "altoCss": 28,
+     "placa": false,
+     "alt": "Smeg"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "RTU366GX",
+       "sku": "RTU366GX"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "SOPA3302TPX",
+       "sku": "SOPA3302TPX"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "KI90XT",
+       "sku": "KI90XT"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas 40 L + trim",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "SFU4300MX",
+       "sku": "SFU4300MX"
+      },
+      {
+       "modelo": "KIT330X",
+       "sku": "KIT330X"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "STX315SMX",
+       "sku": "STX315SMX"
+      }
+     ]
+    },
+    {
+     "descripcion": "2 refrigeradores bottom-mount 152 cm (30\"+30\") · 928 L",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "CB465UI",
+       "sku": "CB465UI"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bertazzoni",
+   "nombre": "Bertazzoni",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/bertazzoni.webp",
+     "ancho": 400,
+     "alto": 80,
+     "altoCss": 29,
+     "placa": false,
+     "alt": "Bertazzoni"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PROF366RTBXT",
+       "sku": "PROF366RTBXT"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PROF30FSEXT",
+       "sku": "PROF30FSEXT"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "KC36HERTX",
+       "sku": "KC36HERTX"
+      },
+      {
+       "modelo": "K36HERTX",
+       "sku": "K36HERTX"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno combinado con microondas 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PROF30SOEX",
+       "sku": "FPRO30COSTX",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 15 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "DW24T3IPV",
+       "sku": "DW24T3IPV"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador panelable 120 cm (30\"+18\") · 25 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "REF30RCBPNV",
+       "sku": "REF30RCBPNV"
+      },
+      {
+       "modelo": "REF18FCBIPLV",
+       "sku": "REF18FCBIPLV"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cafe",
+   "nombre": "Café",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/cafe.png",
+     "ancho": 320,
+     "alto": 93,
+     "altoCss": 35,
+     "placa": false,
+     "alt": "Café"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "CGU366P2TS1",
+       "sku": "CGU366P2TS1"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "CTS90DP2NS1",
+       "sku": "CTS90DP2NS1"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "UVW93642PSS",
+       "sku": "UVW93642PSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "CSB913P2NS1",
+       "sku": "CSB913P2VS1",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "CDT845P2NS1",
+       "sku": "CDT858P2VS1",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 120 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "CSB48WP2NS1",
+       "sku": "CSB48WP2NS1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kitchenaid",
+   "nombre": "KitchenAid",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/kitchenaid.webp",
+     "ancho": 400,
+     "alto": 40,
+     "altoCss": 22,
+     "placa": false,
+     "alt": "KitchenAid"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "KCGC506JSS",
+       "sku": "KCGC506JSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno doble eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "KOCE500ESS",
+       "sku": "KOED530SPS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "KVWC956KSS",
+       "sku": "KVWC956KSS"
+      },
+      {
+       "modelo": "UXB1170KYS",
+       "sku": "UXB1170KYS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "KDTE204KPS",
+       "sku": "KDTE204KPS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 120 cm · 29 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "KBSD708MSS",
+       "sku": "KBSD708MPS",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "viking",
+   "nombre": "Viking",
+   "gama": "ultra",
+   "gamaTexto": "Premium",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/viking.webp",
+     "ancho": 400,
+     "alto": 94,
+     "altoCss": 31,
+     "placa": false,
+     "alt": "Viking"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "VRT5366B",
+       "sku": "VRT53646BSSLP",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "VSOE130",
+       "sku": "VSOE130SS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "VCWH53648",
+       "sku": "VCWH53648SS"
+      },
+      {
+       "modelo": "VINV600",
+       "sku": "VINV600"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "VMDD5306",
+       "sku": "VMDD5306SS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "VDWU524",
+       "sku": "VDWU524SS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador + congelador en columnas 90 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "VCRB5363",
+       "sku": "FDREIC7360R",
+       "sustituye": true
+      },
+      {
+       "modelo": "VCFB5363",
+       "sku": "FDFZIC7360L",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "wolf-sub-zero",
+   "nombre": "Wolf · Sub-Zero",
+   "gama": "ultra",
+   "gamaTexto": "Premium",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/wolf.webp",
+     "ancho": 400,
+     "alto": 106,
+     "altoCss": 33,
+     "placa": false,
+     "alt": "Wolf"
+    },
+    {
+     "src": "assets/logos/paquetes/sub-zero.webp",
+     "ancho": 400,
+     "alto": 85,
+     "altoCss": 30,
+     "placa": false,
+     "alt": "Sub-Zero"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "SRT366",
+       "sku": "SRT366"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "SO3050PM/S/P",
+       "sku": "SO3050PM/S/P"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "PWC362418",
+       "sku": "PWC362418"
+      },
+      {
+       "modelo": "814421",
+       "sku": "814421"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "SPO30PM/S/PH",
+       "sku": "SPO3050PM/S/P",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "DW2450",
+       "sku": "DW2451",
+       "sustituye": true
+      },
+      {
+       "modelo": "9019419",
+       "sku": "9019419"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 182 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "DEC3650R/R",
+       "sku": "DEC3650R/R"
+      },
+      {
+       "modelo": "DEC3650FI",
+       "sku": "DEC3650FI/L",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "miele",
+   "nombre": "Miele",
+   "gama": "alta",
+   "gamaTexto": "Residencial",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/miele.webp",
+     "ancho": 400,
+     "alto": 74,
+     "altoCss": 27,
+     "placa": false,
+     "alt": "Miele"
+    }
+   ],
+   "nota": null,
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "KMR 1134-3 LP",
+       "sku": "11852370",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "H 7660 BP CLST",
+       "sku": "11804810"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "DAR 1230-3",
+       "sku": "11898170"
+      },
+      {
+       "modelo": "DREB XXL",
+       "sku": "12564000"
+      }
+     ]
+    },
+    {
+     "descripcion": "Microondas con convección",
+     "grupo": "Complemento",
+     "modelos": [
+      {
+       "modelo": "H 7870 BM CLST",
+       "sku": "11804680"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "G 7366 SCVi XXL",
+       "sku": "12496900",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador MasterCool 120 cm · 29 ft³",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "K 2902 Vi",
+       "sku": "11502710"
+      },
+      {
+       "modelo": "F 2912",
+       "sku": "11503390"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "monogram",
+   "nombre": "Monogram",
+   "gama": "ultra",
+   "gamaTexto": "Premium",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/monogram.png",
+     "ancho": 224,
+     "alto": 160,
+     "altoCss": 42,
+     "placa": false,
+     "alt": "Monogram"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "ZGU364NDTSS",
+       "sku": "ZGU364NDTSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "ZTS90DPSNSS",
+       "sku": "ZTS90DPSNSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "ZVW1360SPSS",
+       "sku": "ZVW1360SPSS"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "ZSB9232NSS",
+       "sku": "ZSB9232VSS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "ZDT925SPNSS",
+       "sku": "CDT858P2VS1",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 182 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "ZIF361NPRII",
+       "sku": "ZIF361NPRII"
+      },
+      {
+       "modelo": "ZIR361NPRII",
+       "sku": "ZIR361NPRII"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "thermador",
+   "nombre": "Thermador",
+   "gama": "ultra",
+   "gamaTexto": "Premium",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/thermador.webp",
+     "ancho": 400,
+     "alto": 112,
+     "altoCss": 34,
+     "placa": false,
+     "alt": "Thermador"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PCG366W",
+       "sku": "PCG366W"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno de gas 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PO301W",
+       "sku": "PO301W"
+      }
+     ]
+    },
+    {
+     "descripcion": "Campana de pared 90 cm",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "HPCN36WS",
+       "sku": "HMCB36WS",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "MC30WP",
+       "sku": "MC30WP"
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "DWHD560CFP",
+       "sku": "DWHD660EFP",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 182 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "T36IR100SP",
+       "sku": "T36IR100SP"
+      },
+      {
+       "modelo": "T36IF100SP",
+       "sku": "T36IF100SP"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gaggenau",
+   "nombre": "Gaggenau",
+   "gama": "ultra",
+   "gamaTexto": "Premium",
+   "logos": [
+    {
+     "src": "assets/logos/paquetes/gaggenau.webp",
+     "ancho": 400,
+     "alto": 59,
+     "altoCss": 25,
+     "placa": false,
+     "alt": "Gaggenau"
+    }
+   ],
+   "nota": "Refrigeración panelable: los paneles y jaladeras se cotizan aparte, a la medida de tu cocina.",
+   "piezas": [
+    {
+     "descripcion": "Parrilla de gas 90 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "PCG366W",
+       "sku": "VG491211CA",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "BO 480 613",
+       "sku": "GO480721",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Extractor de encimera Vario 400",
+     "grupo": "Extracción",
+     "modelos": [
+      {
+       "modelo": "AL 400 792",
+       "sku": "VL414712",
+       "sustituye": true
+      },
+      {
+       "modelo": "AR 413 722",
+       "sku": "AR413722"
+      }
+     ]
+    },
+    {
+     "descripcion": "Horno multifunción eléctrico 76 cm",
+     "grupo": "Cocción",
+     "modelos": [
+      {
+       "modelo": "BM 484 710",
+       "sku": "GM480720",
+       "sustituye": true
+      }
+     ]
+    },
+    {
+     "descripcion": "Lavavajillas 60 cm · 16 servicios",
+     "grupo": "Lavado",
+     "modelos": [
+      {
+       "modelo": "DF 480 701",
+       "sku": "DF480701"
+      }
+     ]
+    },
+    {
+     "descripcion": "Refrigerador 182 cm",
+     "grupo": "Refrigeración",
+     "modelos": [
+      {
+       "modelo": "RC 492 705",
+       "sku": "RVC497790",
+       "sustituye": true
+      },
+      {
+       "modelo": "RF 491 705",
+       "sku": "RVF497790",
+       "sustituye": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

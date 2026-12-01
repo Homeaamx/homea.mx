@@ -1611,3 +1611,39 @@
       });
   });
 })();
+
+/* Patrón "Próximamente" (docs/PATRON-PROXIMAMENTE.md): la tarjeta sigue al
+   usuario con un deslizamiento lento (lerp) dentro de su .soon-zone. Si la página
+   no tiene zona, no hace nada. Guard global + consulta del DOM vivo en cada frame
+   para sobrevivir a la navegación SPA (los scripts inline no se re-ejecutan). */
+(function () {
+  "use strict";
+  if (window.__soonBound) return;
+  window.__soonBound = true;
+  if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var y = null, zoneRef = null, raf = 0;
+  function target(zone, card) {
+    var nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 80;
+    var vh = window.innerHeight, zr = zone.getBoundingClientRect();
+    var t = nav + (vh - nav) / 2 - card.offsetHeight / 2 - zr.top;
+    return Math.max(24, Math.min(t, zone.offsetHeight - card.offsetHeight - 24));
+  }
+  function tick() {
+    raf = 0;
+    var zone = document.querySelector(".soon-zone");
+    if (!zone) { zoneRef = null; return; }
+    var card = zone.querySelector(".soon-card");
+    if (!card) return;
+    if (zone !== zoneRef) { zoneRef = zone; zone.classList.add("is-follow"); y = null; }
+    var t = target(zone, card);
+    y = (y === null) ? t : y + (t - y) * 0.08;
+    if (Math.abs(t - y) < 0.5) y = t;
+    card.style.transform = "translateY(" + y.toFixed(1) + "px)";
+    if (y !== t) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+  window.addEventListener("scroll", kick, { passive: true });
+  window.addEventListener("resize", kick);
+  new MutationObserver(kick).observe(document.body, { childList: true, subtree: true });
+  kick();
+})();

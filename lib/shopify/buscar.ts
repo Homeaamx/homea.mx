@@ -336,3 +336,110 @@ export async function buscarCatalogo(consulta: string, pagina = 1): Promise<Resp
     return vacia(tarjetas(q, await conRespaldoGuias(q, destinos, false)));
   }
 }
+
+/* ---------- Buscador de fichas técnicas (/herramientas#fichas) ----------- */
+
+/** Fila del desplegable de fichas: la pieza y sus PDFs, si los tiene. */
+export interface ResultadoFicha {
+  sku: string;
+  nombre: string;
+  marca: string;
+  serie: string | null;
+  imagen: string;
+  /** Página del producto (por si no hay PDF o quiere ver más). */
+  producto: string;
+  /** PDF de la ficha técnica (`homea.fichas_tecnicas`), el primero. */
+  ficha: string | null;
+  /** PDF de la guía de instalación (`homea.instrucciones_instalacion`), el primero. */
+  instalacion: string | null;
+}
+
+export interface RespuestaFichas {
+  resultados: ResultadoFicha[];
+  /** SOLO el tramo que falta para completar lo tecleado (ghost). */
+  sugerencia: string | null;
+}
+
+const MAX_FICHAS = 8;
+
+const compacto = (t: string) => plano(t).replace(/[^a-z0-9]/g, "");
+
+/**
+ * Modelos escritos sin guiones ni diagonales ("DF30450SP" → "DF30450/S/P"):
+ * Shopify parte el SKU en sus separadores y no los encuentra. Si lo tecleado
+ * parece un modelo (lleva números), se busca por su arranque ("DF30450", luego
+ * "DF-30", "DF 30" y "DF") y se queda lo que, sin separadores, empieza igual.
+ */
+async function porModeloCompacto(q: string): Promise<ProductoVivo[]> {
+  const clave = compacto(q);
+  if (clave.length < 4 || clave.length > 24 || !/\d/.test(clave)) return [];
+  const letras = clave.match(/^[a-z]+/)?.[0];
+  const cifras = clave.match(/^[a-z]+(\d+)/)?.[1];
+  const intentos = [
+    ...new Set([clave.match(/^[a-z]+\d+/)?.[0], letras && cifras ? `${letras}-${cifras.slice(0, 2)}` : undefined, letras && cifras ? `${letras} ${cifras.slice(0, 2)}` : undefined, letras]),
+  ].filter(
+    (t): t is string => !!t && t.length >= 2 && t !== clave,
+  );
+  for (const t of intentos) {
+    const { productos } = await buscarVivo(t, MAX_RESULTADOS, true);
+    const piezas = productos.filter((p) => compacto(p.sku).startsWith(clave));
+    if (piezas.length) return piezas;
+  }
+  return [];
+}
+
+/**
+ * Buscador de fichas técnicas de /herramientas (Carla, 2026-12-01): el mismo
+ * motor que la lupa (search de la Storefront API, solo lo publicado), pero cada
+ * fila trae directo el PDF de la ficha y el de la guía de instalación para que
+ * el usuario los abra sin pasar por la página del producto. Mismo ranking (SKU
+ * exacto → prefijo de SKU → nombre → equipos → accesorios); a igual nivel, las
+ * piezas que sí tienen PDF suben.
+ */
+export async function buscarFichas(consulta: string): Promise<RespuestaFichas> {
+  const q = consulta.trim();
+  if (q.length < 2) return { resultados: [], sugerencia: null };
+  try {
+    let { productos } = await buscarVivo(q, MAX_RESULTADOS, true);
+    productos = pertinentes(productos, q);
+    let marcaCompletada: string | null = null;
+    if (!productos.length) {
+      const marca = marcaDesdePrefijo(q);
+      if (marca) {
+        const r = await buscarVivo(marca, MAX_RESULTADOS, true);
+        const piezas = pertinentes(r.productos, marca);
+        if (piezas.length) {
+          productos = piezas;
+          marcaCompletada = marca;
+        }
+      }
+    }
+    if (!productos.length) productos = await porModeloCompacto(q);
+    const clave = plano(q);
+    const ordenados = productos
+      .map((p, i) => ({ p, i, n: nivel(p, clave) * 2 + (p.fichas.length || p.instalacion.length ? 0 : 1) }))
+      .sort((a, b) => a.n - b.n || a.i - b.i)
+      .map((x) => x.p);
+    return {
+      resultados: ordenados.slice(0, MAX_FICHAS).map((p) => {
+        const { nombre, serie } = nombreYSerie(p.titulo);
+        return {
+          sku: p.sku,
+          nombre,
+          marca: p.marca,
+          serie,
+          imagen: miniatura(p),
+          producto: `/producto/${p.slug}`,
+          ficha: p.fichas[0]?.url ?? null,
+          instalacion: p.instalacion[0]?.url ?? null,
+        };
+      }),
+      sugerencia: marcaCompletada
+        ? marcaCompletada.slice(consulta.trimStart().length) || null
+        : sugerirDe(consulta, ordenados),
+    };
+  } catch (error) {
+    console.warn(`[fichas] Shopify no contestó la búsqueda "${q}":`, (error as Error).message);
+    return { resultados: [], sugerencia: null };
+  }
+}

@@ -1,5 +1,5 @@
 {
- "_nota": "Sugerencias de la ficha por marca (lib/shopify/sugerencias.ts): colores = mismo modelo en otro color; accesorios = jaladeras, paneles, filtros y kits del modelo. Bertazzoni, 2026-10-30. kits = kits de color que van primero (puerta y faldón blanco/negro de estufas Wolf, Carla 2026-11-11). Smeg, 2026-11-13: colores de enseres menores, batería de cocina y refrigeradores FAB; filtros de campana, trims, kits y accesorios de batidora/tostador. 2026-11-14 (Carla): Porsche x Smeg, 50's Style y Dolce&Gabbana son líneas distintas: sus círculos de color no se mezclan (refris FAB28, tostador TSF01, licuadora BLF03); D&G FAB28URDGME3 sin círculos. Fulgor Milano, 2026-11-14: cocción → campana del mismo ancho; hornos → cajón calientaplatos; cafetera ↔ trim; lavavajillas panelable ↔ jaladera; refrigeración acero ↔ panelable como círculos (misma bisagra y medida, como Sub-Zero) y columna de refrigerador → congelador y cava. Falmec, 2026-11-14: colores de campanas decorativas, Stella Plus, Polar Evo y Valentina Plus, lámparas Sophie y accesorios Spazio; accesorios = los que la lista pone bajo cada campana (filtros primero; en Stella Plus y Alba, que se venden sin motor, los motores primero). Tecnolam, 2026-11-14: círculos Nevada Mix (4 colores, 1 y 2 tinas), monomandos acero/cromo ↔ negro mate, Doppio, BIM30, H45MWCG, TECDW60 acero ↔ panelable, Lyra, Altair, Vortex AC ↔ NE ↔ SI (SI = plata, distinta al acero AC: Carla 2026-11-17; cava H45WC24 fuera: la .NE abre hacia abajo y la B de lado); comal GRIDDLE en FGR366/GTR366/GTR488, KITMAGIC en las Magic, pareja TSD559PR ↔ TSD559PF. Lynx, 2026-11-17: asadores → chaqueta, funda, protector de viento, carrito y kits de gas (PROLPK1/PRONGK1/WGO* los publica Viking); planchas Asado, hornos Napoli y quemadores → su funda, chaqueta y kits; despachador de cerveza → torres y fundas; tarjas → monomando LPFK y funda; puertas Ventana → kits LDRKS/LDRKL; cada accesorio → sus equipos. Eclipse, 2026-11-18: tarjas → rejilla compatible, contracanasta AAICON y dosificador ESD; llaves KS → su kit TEKS con dosificador y ESD. Commodore, 2026-11-18: triturador → su combo con control remoto (y 3-Bolt en 7600/8100), control remoto, switch de aire, imán y contracanasta; combo → su triturador, imán y contracanasta; 3-Bolt → adaptador Perfect Drain, control, switch e imán. Eclipse, 2026-11-19 (Carla): Línea Colors un producto por color (acero · BZ bronce · NG negro, como Schock); la llave sugiere el dosificador ESD de su mismo color. Coyote, 2026-11-23: asadores, quemadores, plancha, hornos y kamado → chaqueta, funda, carrito, kits de gas, regulador, rostizador, parrillas Signature y briquetas de su medida; campanas → motor C1BLOW1200 y cubreductos; refrigeradores → kit trim; cada accesorio → sus equipos. Círculos de color en hornos de pizza (30\" negro mate/rojo/amarillo; 40\" negro mate/cobre/amarillo). 2026-11-23 (Carla): Electrolux/Frigidaire — \"combos\" = pareja refri + congelador + trim ↔ sus piezas (y trim de microondas ↔ su microondas); van primero, también en accesorios. Invisacook, 2026-11-25: las 8 parrillas de inducción invisible sugieren el cargador InvisaCharge (INVCH). Supra, 2026-11-25: paquetes ↔ piezas (Stilla Black parrilla SAM-TG-08 + campana SAM-RH-04 + combo; Nova Dibase = Nova Steel 60-B + CB-60; Negrezco ↔ CB-60 Black). Supra, 2026-11-25: círculos acero ↔ negro (CB, Nube A/N, CM, CC, CI, Titan, Aura, Vortex) y 5Q de sobreponer acero/negro/blanco. Napoleon, 2026-11-25: asadores → planchas, canastas, rostizador, caja ahumadora, tapetes y charolas de su línea (Rogue, Freestyle, Prestige, PRO 500) y el termómetro ACCU-PROBE; empotrables → liner ZCL de su medida, kit de tanque BI-TSK y gabinete OASIS bajo asador; kettles de carbón 18\"/22\" → rostizador, canastas, parrilla de hierro y charola; OASIS ↔ sus módulos; cada accesorio → sus equipos.",
+ "_nota": "Sugerencias de la ficha por marca (lib/shopify/sugerencias.ts): colores = mismo modelo en otro color; accesorios = jaladeras, paneles, filtros y kits del modelo. Bertazzoni, 2026-10-30. kits = kits de color que van primero (puerta y faldón blanco/negro de estufas Wolf, Carla 2026-11-11). Smeg, 2026-11-13: colores de enseres menores, batería de cocina y refrigeradores FAB; filtros de campana, trims, kits y accesorios de batidora/tostador. 2026-11-14 (Carla): Porsche x Smeg, 50's Style y Dolce&Gabbana son líneas distintas: sus círculos de color no se mezclan (refris FAB28, tostador TSF01, licuadora BLF03); D&G FAB28URDGME3 sin círculos. Fulgor Milano, 2026-11-14: cocción → campana del mismo ancho; hornos → cajón calientaplatos; cafetera ↔ trim; lavavajillas panelable ↔ jaladera; refrigeración acero ↔ panelable como círculos (misma bisagra y medida, como Sub-Zero) y columna de refrigerador → congelador y cava. Falmec, 2026-11-14: colores de campanas decorativas, Stella Plus, Polar Evo y Valentina Plus, lámparas Sophie y accesorios Spazio; accesorios = los que la lista pone bajo cada campana (filtros primero; en Stella Plus y Alba, que se venden sin motor, los motores primero). Tecnolam, 2026-11-14: círculos Nevada Mix (4 colores, 1 y 2 tinas), monomandos acero/cromo ↔ negro mate, Doppio, BIM30, H45MWCG, TECDW60 acero ↔ panelable, Lyra, Altair, Vortex AC ↔ NE ↔ SI (SI = plata, distinta al acero AC: Carla 2026-11-17; cava H45WC24 fuera: la .NE abre hacia abajo y la B de lado); comal GRIDDLE en FGR366/GTR366/GTR488, KITMAGIC en las Magic, pareja TSD559PR ↔ TSD559PF. Lynx, 2026-11-17: asadores → chaqueta, funda, protector de viento, carrito y kits de gas (PROLPK1/PRONGK1/WGO* los publica Viking); planchas Asado, hornos Napoli y quemadores → su funda, chaqueta y kits; despachador de cerveza → torres y fundas; tarjas → monomando LPFK y funda; puertas Ventana → kits LDRKS/LDRKL; cada accesorio → sus equipos. Eclipse, 2026-11-18: tarjas → rejilla compatible, contracanasta AAICON y dosificador ESD; llaves KS → su kit TEKS con dosificador y ESD. Commodore, 2026-11-18: triturador → su combo con control remoto (y 3-Bolt en 7600/8100), control remoto, switch de aire, imán y contracanasta; combo → su triturador, imán y contracanasta; 3-Bolt → adaptador Perfect Drain, control, switch e imán. Eclipse, 2026-11-19 (Carla): Línea Colors un producto por color (acero · BZ bronce · NG negro, como Schock); la llave sugiere el dosificador ESD de su mismo color. Coyote, 2026-11-23: asadores, quemadores, plancha, hornos y kamado → chaqueta, funda, carrito, kits de gas, regulador, rostizador, parrillas Signature y briquetas de su medida; campanas → motor C1BLOW1200 y cubreductos; refrigeradores → kit trim; cada accesorio → sus equipos. Círculos de color en hornos de pizza (30\" negro mate/rojo/amarillo; 40\" negro mate/cobre/amarillo). 2026-11-23 (Carla): Electrolux/Frigidaire — \"combos\" = pareja refri + congelador + trim ↔ sus piezas (y trim de microondas ↔ su microondas); van primero, también en accesorios. Invisacook, 2026-11-25: las 8 parrillas de inducción invisible sugieren el cargador InvisaCharge (INVCH). Supra, 2026-11-25: paquetes ↔ piezas (Stilla Black parrilla SAM-TG-08 + campana SAM-RH-04 + combo; Nova Dibase = Nova Steel 60-B + CB-60; Negrezco ↔ CB-60 Black). Supra, 2026-11-25: círculos acero ↔ negro (CB, Nube A/N, CM, CC, CI, Titan, Aura, Vortex) y 5Q de sobreponer acero/negro/blanco. Napoleon, 2026-11-25: asadores → planchas, canastas, rostizador, caja ahumadora, tapetes y charolas de su línea (Rogue, Freestyle, Prestige, PRO 500) y el termómetro ACCU-PROBE; empotrables → liner ZCL de su medida, kit de tanque BI-TSK y gabinete OASIS bajo asador; kettles de carbón 18\"/22\" → rostizador, canastas, parrilla de hierro y charola; OASIS ↔ sus módulos; cada accesorio → sus equipos. Teka 2026-11-30 (lista octubre): +5 parejas de color (HBB 6050 SS/FBK, NCW 95090 y 85090 IX/BK, CPX 84220 y 64220 INOX/BLACK); fuera las claves archivadas. 2026-12-01: fuera las claves Teka archivadas por \"Disponibilidad limitada\".",
  "DW2451": {
   "accesorios": [
    "9019420",
@@ -40592,104 +40592,14 @@
    "PRO18K-LEG-3"
   ]
  },
- "115230021": {
-  "colores": [
-   "115230024",
-   "115230020"
-  ]
- },
- "115230024": {
-  "colores": [
-   "115230021",
-   "115230020"
-  ]
- },
- "115230020": {
-  "colores": [
-   "115230021",
-   "115230024"
-  ]
- },
  "115230016": {
   "colores": [
-   "115230019",
-   "115230015"
-  ]
- },
- "115230019": {
-  "colores": [
-   "115230016",
    "115230015"
   ]
  },
  "115230015": {
   "colores": [
-   "115230016",
-   "115230019"
-  ]
- },
- "115260025": {
-  "colores": [
-   "115260028",
-   "115260024"
-  ]
- },
- "115260028": {
-  "colores": [
-   "115260025",
-   "115260024"
-  ]
- },
- "115260024": {
-  "colores": [
-   "115260025",
-   "115260028"
-  ]
- },
- "090903": {
-  "colores": [
-   "090902",
-   "090905"
-  ]
- },
- "090902": {
-  "colores": [
-   "090903",
-   "090905"
-  ]
- },
- "090905": {
-  "colores": [
-   "090903",
-   "090902"
-  ]
- },
- "090803": {
-  "colores": [
-   "090802",
-   "090805"
-  ]
- },
- "090802": {
-  "colores": [
-   "090803",
-   "090805"
-  ]
- },
- "090805": {
-  "colores": [
-   "090803",
-   "090802"
-  ]
- },
- "090703": {
-  "colores": [
-   "090705"
-  ]
- },
- "090705": {
-  "colores": [
-   "090703"
+   "115230016"
   ]
  },
  "40590830": {
@@ -40710,26 +40620,6 @@
  "112140001": {
   "colores": [
    "40590835"
-  ]
- },
- "116030070": {
-  "colores": [
-   "116030071"
-  ]
- },
- "116030071": {
-  "colores": [
-   "116030070"
-  ]
- },
- "116020022": {
-  "colores": [
-   "116020023"
-  ]
- },
- "116020023": {
-  "colores": [
-   "116020022"
   ]
  },
  "113430055": {
@@ -40762,14 +40652,54 @@
    "111160033"
   ]
  },
- "23.938.12.10": {
+ "111020090": {
   "colores": [
-   "23.938.12.0I"
+   "111020076"
   ]
  },
- "23.938.12.0I": {
+ "111020076": {
   "colores": [
-   "23.938.12.10"
+   "111020090"
+  ]
+ },
+ "113050009": {
+  "colores": [
+   "113050008"
+  ]
+ },
+ "113050008": {
+  "colores": [
+   "113050009"
+  ]
+ },
+ "113050011": {
+  "colores": [
+   "113050010"
+  ]
+ },
+ "113050010": {
+  "colores": [
+   "113050011"
+  ]
+ },
+ "183150003": {
+  "colores": [
+   "113150009"
+  ]
+ },
+ "113150009": {
+  "colores": [
+   "183150003"
+  ]
+ },
+ "113150005": {
+  "colores": [
+   "113150008"
+  ]
+ },
+ "113150008": {
+  "colores": [
+   "113150005"
   ]
  }
 }

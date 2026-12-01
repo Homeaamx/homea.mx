@@ -16,9 +16,9 @@
       "marca": "teka",
       "nombre": "Teka",
       "titulo": "Lista de precios",
-      "vigencia": "abr 2026",
-      "src": "TEKA/LISTA_PRECIOS_TEKA_2026.pdf",
-      "archivo": "lista-precios-teka-abr-2026.pdf"
+      "vigencia": "oct 2026",
+      "src": "TEKA/LISTA_PRECIOS_TEKA_2026_OCTUBRE.pdf",
+      "archivo": "lista-precios-teka-oct-2026.pdf"
     },
     {
       "slug": "kele",
