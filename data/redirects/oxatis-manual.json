@@ -15,7 +15,6 @@
     "/noticias.htm": "/",
     "/mbplayer.asp?pageid=2": "/",
     "/mbplayer.asp?pageid=3": "/",
-
     "/pbcpplayer.asp?id=2033184": "/guias/aire-acondicionado/guia-de-compra/guia-de-compra-minisplits",
     "/pbcpplayer.asp?id=2386183": "/marcas#listas-de-precios",
     "/pbcpplayer.asp?id=2381362": "/guias/cocina-y-bar/coccion/guia-de-compra/guia-de-compra-coccion",
@@ -40,7 +39,6 @@
     "/pbcpplayer.asp?id=2381237": "/guias/cocina-y-bar/coccion/guia-de-compra/guia-de-compra-coccion",
     "/pbcpplayer.asp?id=2381391": "/guias/cocina-y-bar/refrigeracion/guia-de-compra/guia-de-compra-refrigerador",
     "/pbcpplayer.asp?id=2437566": "/garantias-instalacion",
-
     "/files/119914/paquetescocinarefrigeradorestufahornoparrillacampanalavavajillas.pdf": "/assets/paquetes-de-cocina-homea.pdf",
     "/files/119914/buenfin2024mabe.pdf": "/ofertas",
     "/files/119914/buenfin2024iomabeprofilerev12.pdf": "/ofertas",
@@ -53,6 +51,26 @@
     "/files/119914/241549745019083.pdf": "/productos/cocina-y-bar/tarjas-y-griferia",
     "/files/119914/241544379612946.pdf": "/productos/banos",
     "/files/119914/213291306470630.pdf": "/productos/vapor-y-sauna",
-    "/fabrica-de-hielos-15-37-cm-marca-summit-modelo-bimm44g-color-acero-inoxidable-4333-usd-c6x36251798": "/producto/bim44g"
+    "/fabrica-de-hielos-15-37-cm-marca-summit-modelo-bimm44g-color-acero-inoxidable-4333-usd-c6x36251798": "/producto/bim44g",
+    "/pbcpplayer.asp?id=2396951": "/herramientas#comparativos",
+    "/files/119914/comparativo_estufas_rev_10.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-estufas-homea.pdf?v=1796071054",
+    "/files/119914/24535104038235.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-campanas-homea.pdf?v=1796071054",
+    "/files/119914/24539097468729.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-electricas-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_parrillas_induccion_rev_2.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_parrillas_hibridas_rev_0.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-hibridas-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_parrillas_induccion_con_extraccion_integrada_rev_3.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-con-sistema-extraccion-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_parrillas_rev_8.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-a-gas-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_parrillas_insertadas_en_cubierta_rev_0.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-gas-insertadas-en-cubierta-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_hornos_rev_9.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-hornos-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_lavavajillas_rev_7.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-lavavajillas-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_refrigeradores_rev_11.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_cajones_frios_rev8.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cajones-frios-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_cavas_de_vino_rev_10.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cavas-de-vino-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_refrigeradores_bebidas_rev5.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-de-bebidas-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_fabricas_de_hielo_rev_7.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-fabrica-de-hielo-homea.pdf?v=1796071054",
+    "/files/119914/24539220272596.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-tarjas-homea.pdf?v=1796071054",
+    "/files/119914/24532028612372.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-trituradores-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_asadores_rev_8.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-asadores-homea.pdf?v=1796071054",
+    "/files/119914/comparativo_cafeteras_rev_7.pdf": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cafeteras-homea.pdf?v=1796071054"
   }
 }

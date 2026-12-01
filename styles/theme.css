@@ -5741,3 +5741,36 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
    el ancho, se estiran para cubrirlo en vez de dejar un hueco al final. Con más
    tiles de los que caben, flex-grow no hace nada y el riel se desliza igual. */
 .subcat-strip > .subcat { flex-grow: 1; }
+
+/* ---------- Próximamente (patrón reutilizable, Carla 2026-11-30) -------------
+   Secciones en construcción: el contenido queda desenfocado e inerte y encima va
+   una tarjeta "Próximamente" que acompaña el scroll (JS en v2.js). Plantilla y
+   uso en docs/PATRON-PROXIMAMENTE.md. Nació en /herramientas (02–04). */
+.sec.is-soon { position: relative; overflow: hidden; }
+.sec.is-soon > .container { filter: blur(7px); opacity: .55; pointer-events: none; user-select: none; }
+.soon-zone { position: relative; }
+.soon-veil { position: absolute; inset: 0; z-index: 2; padding: 0 16px; pointer-events: none; }
+/* Sin JS (o con movimiento reducido) la tarjeta queda sticky al centro de la pantalla. */
+.soon-card { position: sticky; top: calc(50vh - 150px); margin: 80px auto; pointer-events: auto; }
+/* Con JS la tarjeta se desliza con retraso (lerp) siguiendo el scroll. */
+.soon-zone.is-follow .soon-card { position: absolute; top: 0; left: 0; right: 0; margin: 0 auto; width: calc(100% - 32px); will-change: transform; }
+.soon-card { max-width: 520px; text-align: center; background: var(--surface); border-top: 2px solid var(--homea-gold);
+  box-shadow: var(--shadow-md); padding: 36px 40px 40px; }
+.soon-card .eyebrow { color: var(--accent-text); margin: 0 0 14px; }
+.soon-card { width: 100%; }
+.soon-card .btn { white-space: normal; line-height: 1.5; max-width: 100%; }
+.soon-ic { display: block; width: 64px; height: 64px; margin: 0 auto 20px; object-fit: contain; }
+.soon-card h2 { margin: 0 0 28px; font-family: var(--font-display); font-weight: 500; font-size: 32px; line-height: 1.15; }
+.soon-card h2 i { color: var(--accent-text); }
+.soon-card p { margin: 0 0 26px; font-size: 15px; font-weight: 400; color: var(--fg-muted); line-height: 1.6; }
+.soon-tag { display: block; margin-top: 6px; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); }
+@media (max-width: 640px) {
+  /* En celular cada sección borrosa se recorta a una pantalla y la tarjeta se
+     queda pegada (sin el lerp del JS). */
+  .sec.is-soon { max-height: 520px; padding-top: 56px; }
+  .soon-zone.is-follow .soon-card { position: sticky; top: 24px; transform: none !important; width: auto; margin: 0 auto; }
+  .soon-card { padding: 28px 22px 30px; }
+  .soon-card h2 { font-size: 26px; }
+  .soon-card .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .14em; }
+}

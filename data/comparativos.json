@@ -1,0 +1,214 @@
+{
+ "_nota": "Comparativos de /herramientas#comparativos (Carla, 2026-11-30): los mismos PDFs de OXATIS (PBCPPlayer ID=2396951) re-hospedados en Shopify Files con nombre SEO. Nueva edición: subir el PDF a Shopify Files, cambiar 'url' y 'paginas', y regenerar la sección con scripts/comparativos.py. 'legacy' redirige 301 al PDF nuevo (data/redirects/oxatis-manual.json).",
+ "comparativos": [
+  {
+   "slug": "estufas",
+   "titulo": "Estufas",
+   "categoria": "coccion",
+   "nota": "Profesionales y convencionales",
+   "paginas": 16,
+   "imagen": "assets/comparativos/foto-comparativo-estufas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-estufas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Estufas_rev_10.pdf",
+   "foto_origen": "assets/photos/estufa-wolf-perillas-rojas-cocina-roja.webp"
+  },
+  {
+   "slug": "campanas",
+   "titulo": "Campanas",
+   "categoria": "coccion",
+   "nota": "De pared, isla e insertos",
+   "paginas": 19,
+   "imagen": "assets/comparativos/foto-comparativo-campanas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-campanas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/24535104038235.pdf",
+   "foto_origen": "assets/photos/hero-sub1-coccion-gaggenau.webp"
+  },
+  {
+   "slug": "parrillas-electricas",
+   "titulo": "Parrillas eléctricas",
+   "categoria": "coccion",
+   "nota": "Radiantes y vitrocerámicas",
+   "paginas": 8,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-electricas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-electricas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/24539097468729.pdf",
+   "foto_origen": "assets/photos/parrilla-electrica-radiante-zonas-ollas.webp"
+  },
+  {
+   "slug": "parrillas-de-induccion",
+   "titulo": "Parrillas de inducción",
+   "categoria": "coccion",
+   "nota": "Zonas, potencia y medidas",
+   "paginas": 19,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-de-induccion.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Parrillas_Induccion_Rev_2.pdf",
+   "foto_origen": "assets/photos/parrilla-induccion-wolf-cocina-isla.webp"
+  },
+  {
+   "slug": "parrillas-hibridas",
+   "titulo": "Parrillas híbridas",
+   "categoria": "coccion",
+   "nota": "Gas e inducción en una cubierta",
+   "paginas": 2,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-hibridas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-hibridas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Parrillas_Hibridas_Rev_0.pdf",
+   "foto_origen": "assets/photos/parrilla-hibrida-gas-induccion-cubierta-negra.webp"
+  },
+  {
+   "slug": "parrillas-de-induccion-con-sistema-extraccion",
+   "titulo": "Inducción con extracción",
+   "categoria": "coccion",
+   "nota": "Campana integrada en la cubierta",
+   "paginas": 5,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-de-induccion-con-sistema-extraccion.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-induccion-con-sistema-extraccion-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Parrillas_Induccion_con_extraccion_integrada_Rev_3.pdf",
+   "foto_origen": "assets/photos/parrilla-induccion-extraccion-integrada-cubierta-concreto.webp"
+  },
+  {
+   "slug": "parrillas-a-gas",
+   "titulo": "Parrillas a gas",
+   "categoria": "coccion",
+   "nota": "Quemadores, BTU y medidas",
+   "paginas": 15,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-a-gas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-a-gas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Parrillas_Rev_8.pdf",
+   "foto_origen": "assets/photos/parrilla-gas-thermador-quemadores-cocina.webp"
+  },
+  {
+   "slug": "parrillas-de-gas-insertadas-en-cubierta",
+   "titulo": "Parrillas insertadas en cubierta",
+   "categoria": "coccion",
+   "nota": "Gas al ras de la cubierta",
+   "paginas": 5,
+   "imagen": "assets/comparativos/foto-comparativo-parrillas-de-gas-insertadas-en-cubierta.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-parrillas-de-gas-insertadas-en-cubierta-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Parrillas_Insertadas_en_Cubierta_Rev_0.pdf",
+   "foto_origen": "assets/photos/hero-sub1-coccion-pitt.webp"
+  },
+  {
+   "slug": "hornos",
+   "titulo": "Hornos",
+   "categoria": "coccion",
+   "nota": "Convección, vapor y velocidad",
+   "paginas": 26,
+   "imagen": "assets/comparativos/foto-comparativo-hornos.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-hornos-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Hornos_Rev_9.pdf",
+   "foto_origen": "assets/photos/brands/miele-electrodomesticos.webp"
+  },
+  {
+   "slug": "lavavajillas",
+   "titulo": "Lavavajillas",
+   "categoria": "lavado",
+   "nota": "Servicios, ruido y panelables",
+   "paginas": 13,
+   "imagen": "assets/comparativos/foto-comparativo-lavavajillas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-lavavajillas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Lavavajillas_Rev_7.pdf",
+   "foto_origen": "assets/photos/hero-sub1-lavavajillas-bosch.webp"
+  },
+  {
+   "slug": "refrigeradores",
+   "titulo": "Refrigeradores",
+   "categoria": "refrigeracion",
+   "nota": "Empotrables y de libre instalación",
+   "paginas": 38,
+   "imagen": "assets/comparativos/foto-comparativo-refrigeradores.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Refrigeradores_rev_11.pdf",
+   "foto_origen": "assets/photos/stats-refrigeracion-gaggenau-columnas-cavas.webp"
+  },
+  {
+   "slug": "cajones-frios",
+   "titulo": "Cajones fríos",
+   "categoria": "refrigeracion",
+   "nota": "Refrigeración bajo cubierta",
+   "paginas": 5,
+   "imagen": "assets/comparativos/foto-comparativo-cajones-frios.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cajones-frios-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Cajones_Frios_Rev8.pdf",
+   "foto_origen": "assets/photos/cajones-refrigerantes-sub-zero-cajon-abierto-verduras.webp"
+  },
+  {
+   "slug": "cavas-de-vino",
+   "titulo": "Cavas de vino",
+   "categoria": "refrigeracion",
+   "nota": "Bajo cubierta, de pared y piso a techo",
+   "paginas": 18,
+   "imagen": "assets/comparativos/foto-comparativo-cavas-de-vino.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cavas-de-vino-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Cavas_de_Vino_Rev_10.pdf",
+   "foto_origen": "assets/photos/cava-de-vino-sub-zero-bajo-cubierta-abierta.webp"
+  },
+  {
+   "slug": "refrigeradores-de-bebidas",
+   "titulo": "Refrigeradores de bebidas",
+   "categoria": "refrigeracion",
+   "nota": "Centros de bebidas y bar",
+   "paginas": 8,
+   "imagen": "assets/comparativos/foto-comparativo-refrigeradores-de-bebidas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-refrigeradores-de-bebidas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Refrigeradores_Bebidas_Rev5.pdf",
+   "foto_origen": "assets/photos/hero-sub1-refrigeracion-subzero.webp"
+  },
+  {
+   "slug": "fabrica-de-hielo",
+   "titulo": "Fábricas de hielo",
+   "categoria": "refrigeracion",
+   "nota": "Con y sin bomba de drenaje",
+   "paginas": 6,
+   "imagen": "assets/comparativos/foto-comparativo-fabrica-de-hielo.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-fabrica-de-hielo-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Fabricas_de_Hielo_Rev_7.pdf",
+   "foto_origen": "assets/photos/maquina-de-hielo-scotsman-cubos-gourmet.webp"
+  },
+  {
+   "slug": "tarjas",
+   "titulo": "Tarjas",
+   "categoria": "lavado",
+   "nota": "Materiales, tinas y medidas",
+   "paginas": 21,
+   "imagen": "assets/comparativos/foto-comparativo-tarjas.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-tarjas-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/24539220272596.pdf",
+   "foto_origen": "assets/photos/hero-sub1-tarjas-griferia-blanco.webp"
+  },
+  {
+   "slug": "trituradores",
+   "titulo": "Trituradores",
+   "categoria": "lavado",
+   "nota": "Trituradores de desperdicios y filtros",
+   "paginas": 5,
+   "imagen": "assets/comparativos/foto-comparativo-trituradores.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-trituradores-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/24532028612372.pdf",
+   "foto_origen": "assets/photos/triturador-insinkerator-tarja-cocina.webp"
+  },
+  {
+   "slug": "asadores",
+   "titulo": "Asadores",
+   "categoria": "exterior",
+   "nota": "Asadores y accesorios BBQ",
+   "paginas": 32,
+   "imagen": "assets/comparativos/foto-comparativo-asadores.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-asadores-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Asadores_Rev_8.pdf",
+   "foto_origen": "assets/photos/hero-exterior-cocina-asador.webp"
+  },
+  {
+   "slug": "cafeteras",
+   "titulo": "Cafeteras",
+   "categoria": "cafe",
+   "nota": "Cafeteras empotrables",
+   "paginas": 7,
+   "imagen": "assets/comparativos/foto-comparativo-cafeteras.webp?v=4",
+   "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/comparativo-cafeteras-homea.pdf?v=1796071054",
+   "legacy": "/Files/119914/Comparativo_Cafeteras_Rev_7.pdf",
+   "foto_origen": "assets/photos/prod-miele.webp"
+  }
+ ]
+}

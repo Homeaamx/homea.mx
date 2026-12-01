@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/ofertas" },
 };
 
-/** Primera vista: 50 piezas; el selector "Mostrar" deja ver 100, 200 o 500 (Carla, 2026-10-16). */
-const LIMITE_INICIAL = 50;
+/** Hasta 500 piezas; public/catalogo.js las pagina de 50 en 50 (selector 50/100/200 y
+ *  flechas ‹ 1 2 › abajo, igual que los demás listados; Carla, 2026-11-30). */
 const MAXIMO = 500;
 
 /**
@@ -30,15 +30,7 @@ async function slotsDeStock(): Promise<Record<string, string>> {
   const tc = await obtenerTipoCambio();
   const productos = (await productosEnStock(MAXIMO)).filter((p) => esOferta(p, tc));
   const n = productos.length;
-  // Lo que pasa del límite lleva `of-fuera`; el JS de preview/ofertas.html lo
-  // recalcula al filtrar, ordenar o cambiar el selector.
-  const rejilla = n
-    ? rejillaHtml(productos, tc).replace(
-        /<a class="pcard" ([^>]*?)data-orden="(\d+)"/g,
-        (m, antes: string, orden: string) =>
-          Number(orden) >= LIMITE_INICIAL ? `<a class="pcard of-fuera" ${antes}data-orden="${orden}"` : m,
-      )
-    : "";
+  const rejilla = n ? rejillaHtml(productos, tc) : "";
   return {
     "stock-filtros": panelFiltrosHtml(productos, { tc, ...opcionesPanelMacro("cocina-y-bar", productos) }),
     "stock-conteo": `${n} ${n === 1 ? "pieza" : "piezas"} en oferta`,
