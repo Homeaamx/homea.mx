@@ -3,26 +3,36 @@
 // lee proxy.ts.
 //
 // Por qué en build y no una sola vez: el destino depende de qué páginas existen HOY.
-//   · Ficha de producto: si ya existe /producto/<sku> (mismo andamiaje que las
-//     fichas actuales, preview/producto-<sku>.html), la URL vieja va a la ficha.
-//     Si la marca aún no está construida, va al listado de su familia; en cuanto
-//     se agregue la ficha, el siguiente deploy cambia el 301 solo.
+//   · Ficha de producto: si el modelo está publicado en Shopify (canal Headless),
+//     la URL vieja va a su ficha /producto/<slug>. Se consulta la Storefront API
+//     en cada build (2026-12-02): una marca recién publicada cambia sus 301 de
+//     listado a ficha en el siguiente deploy, sin tocar el mapa. El modelo sale del
+//     SKU que build-oxatis-map.py encontró en el maestro o, si no, de buscar en el
+//     slug viejo cualquier SKU publicado. Sin red (o con --sin-shopify, que usa
+//     `predev`) se usa la última foto, data/redirects/fichas-oxatis.json.
+//   · Modelo no publicado de una marca "solo PDF" (Baños, Vapor…): a la página
+//     de su marca, que es donde vive su catálogo.
 //   · Familia (macro/sub1/sub2): se recorta al nivel más profundo que ya tenga
-//     página (tipo → subcategoría → macro), así nunca apunta a un 404.
+//     página (tipo → subcategoría → macro), así nunca apunta a un 404. Si el tipo
+//     no tiene página propia pero sí tile en el riel de su subcategoría, el
+//     destino lleva `?tipo=<tile>` (el filtro se aplica en el cliente; el canónico
+//     sigue siendo la subcategoría).
 //   · Listas de precios (data/listas-precios.json): a su URL permanente
 //     /listas-de-precios/<slug>.pdf, que sirve la edición vigente.
 //   · Otros PDFs (data/redirects/pdfs-legacy.json): a su URL de Shopify Files
 //     cuando se captura; si no, al listado de su familia.
 //
 // Entradas: data/redirects/{oxatis-auto,oxatis-manual,pdfs-legacy,palabras-clave}.json,
-// data/listas-precios.json, preview/*.html, lib/filtrosPlp.ts.
+// data/listas-precios.json, data/marcas.json, preview/*.html, lib/filtrosPlp.ts y
+// la Storefront API de Shopify (productos publicados).
 
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
 const DIR = join(ROOT, "data", "redirects");
 const leer = (ruta) => JSON.parse(readFileSync(ruta, "utf8"));
+const SIN_SHOPIFY = process.argv.includes("--sin-shopify");
 
 const LISTAS = "/marcas#listas-de-precios";
 
@@ -50,6 +60,24 @@ const tipos = new Set(
   )
 );
 
+// Tiles del riel de cada página (href="?tipo=<slug>"): filtran en la misma página.
+// Solo los de su propio <main>; el mega-menú trae los de todas.
+const tilesDe = (archivo) =>
+  new Set([...readFileSync(join(ROOT, "preview", archivo), "utf8").matchAll(/href="\?tipo=([a-z0-9-]+)"/g)].map((m) => m[1]));
+const tilesSub = new Map([...subcats].map((s) => [s, tilesDe(`subcategoria-${s.replace("/", "--")}.html`)]));
+const tilesMacro = new Map([...macros].map((m) => [m, tilesDe(`categoria-${m}.html`)]));
+// Slug de la taxonomía vieja → slug del tile cuando no coinciden.
+const TILE_ALIAS = {
+  griferia: "monomandos",
+  "accesorios-banos": "accesorios-de-banos",
+  lavasecadoras: "lavasecadoras-2-en-1",
+  exprimidores: "exprimidor-de-citricos",
+};
+const conTile = (ruta, tiles, slug) => {
+  const t = TILE_ALIAS[slug] ?? slug;
+  return slug && tiles?.has(t) ? `${ruta}?tipo=${t}` : ruta;
+};
+
 /** Familia de la taxonomía → la página existente más profunda (o null). */
 function resolverFamilia(familia, filtro) {
   if (!familia) return null;
@@ -57,20 +85,179 @@ function resolverFamilia(familia, filtro) {
   const [a, b, c] = familia.split("/");
   if (c && tipos.has(`${a}/${b}/${c}`))
     return `/productos/${a}/${b}/${c}${filtro ? `?f=${filtro}` : ""}`;
-  if (b && subcats.has(`${a}/${b}`)) return `/productos/${a}/${b}`;
-  if (macros.has(a)) return `/productos/${a}`;
+  if (b && subcats.has(`${a}/${b}`)) return conTile(`/productos/${a}/${b}`, tilesSub.get(`${a}/${b}`), c);
+  if (macros.has(a)) return conTile(`/productos/${a}`, tilesMacro.get(a), b);
   return null;
+}
+
+// --- Marcas -------------------------------------------------------------------
+const normSku = (s) => String(s).toLowerCase().replace(/[^a-z0-9]/g, "");
+const marcas = leer(join(ROOT, "data", "marcas.json")).marcas;
+const marcaPorClave = new Map();
+for (const m of marcas) for (const k of [m.slug, m.nombre]) if (normSku(k).length >= 3) marcaPorClave.set(normSku(k), m);
+
+/** Marca nombrada en el slug viejo ("…-marca-subzero-modelo-…"); la de después de
+ *  "marca" gana, si no la primera que aparezca (ventanas de 1–3 palabras). */
+function marcaDeSlug(toks) {
+  const i = toks.indexOf("marca");
+  const desde = i >= 0 ? [i + 1, 0] : [0];
+  for (const ini of desde)
+    for (let a = ini; a < toks.length; a++)
+      for (let largo = 3; largo >= 1; largo--) {
+        const m = marcaPorClave.get(toks.slice(a, a + largo).join(""));
+        if (m) return m;
+      }
+  return null;
+}
+
+// --- Fichas publicadas en Shopify --------------------------------------------
+/** Mismo slug que la ficha (slugDeSku en lib/shopify/catalogoVivo.ts). */
+const slugDeSku = (sku) =>
+  sku.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9.-]+/g, "-");
+/** Lo que acepta la ruta /producto/[slug] (slugValido): lo demás daría 404. */
+const slugValido = (slug) => /^[a-z0-9][a-z0-9.-]{2,39}$/.test(slug);
+
+function variablesDeEntorno() {
+  const env = { ...process.env };
+  const local = join(ROOT, ".env.local");
+  if (existsSync(local))
+    for (const linea of readFileSync(local, "utf8").split("\n")) {
+      const m = linea.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+      if (m && !env[m[1]]) env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+    }
+  return env;
+}
+
+/** normSku de cada variante publicada → { slug de la ficha, marca (Vendor) }. */
+async function skusPublicados() {
+  const env = variablesDeEntorno();
+  const dominio = env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
+  const token = env.SHOPIFY_STOREFRONT_API_TOKEN;
+  if (!dominio || !token) throw new Error("sin token de Storefront");
+  const version = env.SHOPIFY_STOREFRONT_API_VERSION || "2026-07";
+  const consulta = `query($after: String) { products(first: 250, after: $after) {
+    pageInfo { hasNextPage endCursor } nodes { vendor variants(first: 250) { nodes { sku } } } } }`;
+  const skus = new Map();
+  let after = null;
+  do {
+    const r = await fetch(`https://${dominio}/api/${version}/graphql.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
+      body: JSON.stringify({ query: consulta, variables: { after } }),
+      signal: AbortSignal.timeout(30000),
+    });
+    const j = await r.json();
+    if (!r.ok || j.errors || !j.data) throw new Error(`Shopify: ${JSON.stringify(j.errors ?? r.status)}`);
+    for (const p of j.data.products.nodes) {
+      const vs = p.variants.nodes.map((v) => v.sku).filter(Boolean);
+      if (!vs.length) continue;
+      // La ficha es la de la primera variante; el SKU de un color lleva a ella.
+      const slug = slugDeSku(vs[0]);
+      if (!slugValido(slug)) continue;
+      for (const v of vs) if (!skus.has(normSku(v))) skus.set(normSku(v), { slug, marca: normSku(p.vendor) });
+    }
+    after = j.data.products.pageInfo.hasNextPage ? j.data.products.pageInfo.endCursor : null;
+  } while (after);
+  if (skus.size < 100) throw new Error(`Shopify devolvió solo ${skus.size} SKUs`);
+  return skus;
+}
+
+/** Misma búsqueda que build-oxatis-map.py (buscar_sku), contra lo publicado. Se
+ *  prueba también con la bisagra a una letra: OXATIS escribía "cl3650r-s-t-rh" y
+ *  Shopify tiene "CL3650R/S/T/R" (Sub-Zero, 2026-11-10). */
+function buscarSku(toks, skus) {
+  const a = buscarSkuEn(toks, skus);
+  const bisagra = toks.map((t) => (t === "rh" ? "r" : t === "lh" ? "l" : t));
+  const b = bisagra.some((t, i) => t !== toks[i]) ? buscarSkuEn(bisagra, skus) : null;
+  return b && (!a || b.length > a.length) ? b : a;
+}
+
+function buscarSkuEn(toks, skus) {
+  const k = toks.indexOf("modelo") + 1;
+  if (k > 0)
+    for (let j = Math.min(k + 5, toks.length); j > k; j--) {
+      const n = toks.slice(k, j).join("");
+      if (skus.has(n)) return n;
+    }
+  let mejor = null;
+  for (let i = 0; i < toks.length; i++)
+    for (let j = i + 1; j <= Math.min(i + 5, toks.length); j++) {
+      const n = toks.slice(i, j).join("");
+      // Claves cortas o sin letra+dígito chocan con palabras del slug ("acero", "36").
+      if (n.length >= 5 && /[a-z]/.test(n) && /\d/.test(n) && skus.has(n) && (!mejor || n.length > mejor.length)) mejor = n;
+    }
+  return mejor;
+}
+
+/** Palabras del slug viejo (mismo recorte que build-oxatis-map.py). */
+function tokens(ruta) {
+  let slug = ruta.replace(/^\//, "");
+  if (slug.startsWith("es/product/")) slug = slug.slice("es/product/".length);
+  return slug.replace(/-c\d+x\d+$/, "").split(/[_-]+/).filter(Boolean);
 }
 
 // --- Construcción del mapa ----------------------------------------------------
 const mapa = {};
-const stats = { ficha: 0, listado: 0, manual: 0, pdf: 0, pdfPendiente: 0, sinPagina: [] };
+const stats = { ficha: 0, marca: 0, otraMarca: [], listado: 0, manual: 0, pdf: 0, pdfPendiente: 0, sinPagina: [] };
 
 const auto = leer(join(DIR, "oxatis-auto.json"));
+
+// Ruta vieja → ficha publicada. La foto (fichas-oxatis.json) se reescribe solo si
+// cambió, ordenada y sin fecha, para que git solo la marque cuando hay algo nuevo.
+const FOTO = join(DIR, "fichas-oxatis.json");
+let aFicha;
+let origenFichas = "Shopify";
+try {
+  if (SIN_SHOPIFY) throw new Error("--sin-shopify");
+  const skus = await skusPublicados();
+  aFicha = {};
+  for (const [ruta, e] of Object.entries(auto)) {
+    // Gana la coincidencia más larga: la pareja "FPRU19F8WF-FPFU19F8WF" sobre el
+    // refrigerador solo, cuando el slug trae los dos modelos.
+    const hallado = buscarSku(tokens(ruta), skus);
+    let n = e.s && skus.has(e.s) && (!hallado || e.s.length >= hallado.length) ? e.s : hallado;
+    // OXATIS truncaba el slug ("…-modelos-fpru19f8wf-f-c2x…"): en una pareja/combo,
+    // si está publicada la pareja que empieza con ese modelo, va a la pareja.
+    const toks = tokens(ruta);
+    if (n && (toks.includes("pareja") || toks.includes("combo")) && toks[0] !== "trim") {
+      const pareja = [...skus.keys()].find((k) => k.startsWith(n) && k.length >= n.length + 6);
+      if (pareja) n = pareja;
+    }
+    // Clave corta o solo números ("598", "3719"): si el slug nombra una marca, el
+    // modelo hallado tiene que ser de esa marca. Las claves largas no se revisan:
+    // el grupo Mabe publica GE/IO Mabe con otro Vendor y el modelo sí es el mismo.
+    const marca = n && (n.length < 6 || !/[a-z]/.test(n)) && marcaDeSlug(toks);
+    if (marca && ![normSku(marca.nombre), normSku(marca.slug)].includes(skus.get(n).marca)) {
+      stats.otraMarca.push(`${ruta} → ${skus.get(n).slug}`);
+      continue;
+    }
+    if (n) aFicha[ruta] = skus.get(n).slug;
+  }
+  const nuevo = JSON.stringify(
+    { _nota: "GENERADO por scripts/build-redirects.mjs: URL vieja de OXATIS → ficha publicada en Shopify. Respaldo para builds sin red.", fichas: Object.fromEntries(Object.entries(aFicha).sort()) },
+    null,
+    1,
+  ) + "\n";
+  if (!existsSync(FOTO) || readFileSync(FOTO, "utf8") !== nuevo) writeFileSync(FOTO, nuevo);
+} catch (error) {
+  origenFichas = `foto (${error.message})`;
+  aFicha = existsSync(FOTO) ? leer(FOTO).fichas : {};
+  if (!SIN_SHOPIFY) console.warn(`[redirects] ⚠ Sin catálogo de Shopify: ${error.message}. Se usa ${FOTO}.`);
+}
+
 for (const [ruta, e] of Object.entries(auto)) {
-  if (e.s && fichas.has(e.s)) {
-    mapa[ruta] = `/producto/${e.s}`;
+  const ficha = aFicha[ruta] ?? (e.s && fichas.has(e.s) ? e.s : null);
+  if (ficha) {
+    mapa[ruta] = `/producto/${ficha}`;
     stats.ficha++;
+    continue;
+  }
+  // Modelo sin ficha de una marca "solo PDF": su página de marca. Igual una
+  // categoría de campaña por marca ("buen-fin-2025-wolf"): la marca es lo específico.
+  const marca = (e.s || e.u === "/ofertas") && marcaDeSlug(tokens(ruta));
+  if (marca && (marca.canal === "pdf" || !e.s)) {
+    mapa[ruta] = `/marcas/${marca.slug}`;
+    stats.marca++;
     continue;
   }
   const destino = resolverFamilia(e.t, e.f) ?? e.u ?? null;
@@ -137,7 +324,9 @@ const salida = {
 writeFileSync(join(DIR, "oxatis-map.json"), JSON.stringify(salida));
 
 console.log(
-  `[redirects] ${Object.keys(mapa).length} rutas · ficha ${stats.ficha} · listado ${stats.listado} · ` +
+  `[redirects] ${Object.keys(mapa).length} rutas · ficha ${stats.ficha} (${origenFichas}) · marca ${stats.marca} · listado ${stats.listado} · ` +
     `manual ${stats.manual} · pdf ${stats.pdf} (pendientes ${stats.pdfPendiente}) · ` +
-    `sin página ${stats.sinPagina.length} · fichas publicadas ${fichas.size}`
+    `sin página ${stats.sinPagina.length} · fichas del preview ${fichas.size}`
 );
+if (stats.otraMarca.length)
+  console.log(`[redirects] ${stats.otraMarca.length} modelos hallados de otra marca (van a su listado):\n  ${stats.otraMarca.slice(0, 15).join("\n  ")}`);

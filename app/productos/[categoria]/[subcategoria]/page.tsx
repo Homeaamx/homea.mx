@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import JsonLd from "@/components/JsonLd";
 import MarketingPage from "@/components/MarketingPage";
-import { getMain, getTitle, subcategoriaFile, subcategoriaParams } from "@/lib/preview";
+import { breadcrumbLd } from "@/lib/jsonLd";
+import { categoriaFile, getDescription, getH1, getMain, getTitle, subcategoriaFile, subcategoriaParams } from "@/lib/preview";
 import { productosDeSub1 } from "@/lib/shopify/listados";
 import { tiposDeSub1 } from "@/lib/shopify/coleccionesWeb";
 import { conteoHtml, panelFiltrosHtml, rejillaHtml } from "@/lib/shopify/htmlCatalogo";
@@ -31,9 +33,10 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
   const params = await props.params;
   if (!exists(params)) return {};
-  const title = getTitle(subcategoriaFile(params.categoria, params.subcategoria));
+  const file = subcategoriaFile(params.categoria, params.subcategoria);
   return {
-    title,
+    title: getTitle(file),
+    description: getDescription(file),
     alternates: {
       canonical: `/productos/${params.categoria}/${params.subcategoria}`,
     },
@@ -75,5 +78,15 @@ export default async function SubcategoriaPage(props: { params: Promise<Params> 
   const params = await props.params;
   if (!exists(params)) notFound();
   const file = subcategoriaFile(params.categoria, params.subcategoria);
-  return <MarketingPage file={file} slots={await slotsDeCatalogo(file, params)} />;
+  const migas = breadcrumbLd([
+    { nombre: "Inicio", ruta: "/" },
+    { nombre: getH1(categoriaFile(params.categoria)) ?? params.categoria, ruta: `/productos/${params.categoria}` },
+    { nombre: getH1(file) ?? params.subcategoria },
+  ]);
+  return (
+    <>
+      <MarketingPage file={file} slots={await slotsDeCatalogo(file, params)} />
+      <JsonLd data={migas} />
+    </>
+  );
 }

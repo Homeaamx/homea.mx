@@ -10,10 +10,10 @@ import { absUrl } from "@/lib/site";
 
 // Páginas de marketing (front-end propio). Las de Guías y las de categoría se agregan
 // dinámicamente. NO hay índice /productos: se navega directo a cada macrocategoría.
+// /producto (ficha de muestra del diseño) no va: no es un producto y es noindex.
 const MARKETING_PATHS = [
   "/",
   "/marcas",
-  "/producto",
   "/proyectos",
   "/nosotros",
   "/contacto",

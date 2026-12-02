@@ -6,7 +6,9 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Producto",
   description: "Ficha de producto premium con especificaciones, disponibilidad y asesoría HOMEA.",
-  alternates: { canonical: "/producto" },
+  // Ficha de muestra del diseño (no es un producto real): fuera del índice y del
+  // sitemap. Las fichas reales viven en /producto/<sku>.
+  robots: { index: false, follow: true },
 };
 
 export default function ProductoPage() {

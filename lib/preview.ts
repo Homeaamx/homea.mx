@@ -210,6 +210,25 @@ export function getTitle(file: string): string | undefined {
   return decodeEntities(m[1]).trim().replace(RE_MARCA_TITULO, "").trim() || undefined;
 }
 
+/** <meta name="description"> de una página del preview (para metadata), si la trae. */
+export function getDescription(file: string): string | undefined {
+  const m = readPreview(file).match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  return m ? decodeEntities(m[1]).trim() || undefined : undefined;
+}
+
+/** Nombres de los tiles del riel de una página del preview (<a class="subcat">). */
+export function getTilesRiel(file: string): string[] {
+  return [...getMain(file).matchAll(/<a class="subcat"[^>]*>[\s\S]*?<span class="lbl">([^<]+)<\/span>/g)].map((m) =>
+    decodeEntities(m[1]).trim(),
+  );
+}
+
+/** Texto del <h1> de una página del preview. */
+export function getH1(file: string): string | undefined {
+  const m = getMain(file).match(/<h1[^>]*>([\s\S]*?)<\/h1>/i);
+  return m ? decodeEntities(m[1].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim() || undefined : undefined;
+}
+
 /** Slugs de las páginas de categoría del preview (categoria-<slug>.html → <slug>). */
 export function categoriaSlugs(): string[] {
   return readdirSync(PREVIEW_DIR)
