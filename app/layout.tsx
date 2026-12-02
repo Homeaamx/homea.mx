@@ -88,6 +88,29 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Script src="/tipos.js?v=5" strategy="afterInteractive" />
         {/* Filtros, orden y galería del catálogo vivo de Shopify (lib/shopify/htmlCatalogo.ts). */}
         <Script src="/catalogo.js?v=40" strategy="afterInteractive" />
+        {/* Microsoft Clarity (mapas de calor y grabaciones de sesión), proyecto
+            zmjg5zc8kh — Carla, 2026-12-01. Respeta el aviso de cookies: si el
+            visitante eligió "Solo necesarias", Clarity sigue midiendo sin cookies
+            (consentv2 denied); con "Aceptar", con cookies. Sin elección todavía,
+            usa la configuración del proyecto en clarity.microsoft.com.
+            Ojo: el id NO puede ser "clarity" — el navegador expone los ids como
+            window.<id> y el snippet creería que Clarity ya existe. */}
+        <Script id="ms-clarity-tag" strategy="afterInteractive">{`
+(function(c,l,a,r,i,t,y){
+  c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+  t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+  y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+})(window, document, "clarity", "script", "zmjg5zc8kh");
+(function(){
+  function aplicar(c){
+    if(!c) return;
+    var s = function(v){ return v ? "granted" : "denied"; };
+    window.clarity("consentv2", { analytics_Storage: s(c.analitica), ad_Storage: s(c.publicidad) });
+  }
+  try { var r = JSON.parse(localStorage.getItem("homea:cookies") || "null"); aplicar(r); } catch(e) {}
+  document.addEventListener("homea:consent", function(e){ aplicar(e.detail); });
+})();
+`}</Script>
       </body>
     </html>
   );
