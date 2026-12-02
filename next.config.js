@@ -27,6 +27,14 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // El mismo despliegue responde en *.vercel.app (homeawebsite.vercel.app y
+        // las vistas previas): esas copias no se indexan, para que no compitan con
+        // www.homea.mx como contenido duplicado. En www.homea.mx no aplica.
+        source: "/:ruta*",
+        has: [{ type: "host", value: "(?<sub>.+)\\.vercel\\.app" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
         // Las fuentes nunca cambian de contenido bajo el mismo nombre.
         source: "/fonts/:archivo*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
@@ -74,6 +82,10 @@ const nextConfig = {
     const R = "/productos/cocina-y-bar/refrigeracion/refrigeradores";
     const P = "/productos/cocina-y-bar/coccion/parrillas";
     const C = "/productos/cocina-y-bar/coccion/campanas";
+    const RF = "/productos/cocina-y-bar/refrigeracion";
+    const CO = "/productos/cocina-y-bar/coccion";
+    const TA = "/productos/cocina-y-bar/tarjas-y-griferia";
+    const AS = "/productos/exterior/asadores-y-hornos";
     const oxatisTier12 = {
       // — Refrigeración (PLP con filtro exacto)
       "/refrigeradores-pareja-panelables-c102x3177452": `${R}?f=parejas`,
@@ -87,11 +99,12 @@ const nextConfig = {
       "/refrigeradores-de-piso-bottom-freezer-c102x3177353": `${R}?f=bottom-mount`,
       "/solo-refrigerador-para-parejas-acero-inoxidable-c102x3966615": `${R}?f=parejas`,
       "/solo-refrigerador-para-parejas-panelable-c102x3966616": `${R}?f=parejas`,
-      // — Refrigeración (sin PLP propio todavía → subcat.1)
-      "/cajones-refrigerantes-c102x2875111": "/productos/cocina-y-bar/refrigeracion",
-      "/cavas-de-vino-refrigeradores-de-bebidas-c102x3177318": "/productos/cocina-y-bar/refrigeracion",
-      "/cavas-de-vino-empotrable-under-counter-c102x4334855": "/productos/cocina-y-bar/refrigeracion",
-      "/fabricas-de-hielos-c102x3177330": "/productos/cocina-y-bar/refrigeracion",
+      // — Refrigeración (sin PLP propio → subcat.1 con el tile del tipo, ?tipo=;
+      //   el filtro se aplica en el cliente y el canónico sigue siendo la subcat.1)
+      "/cajones-refrigerantes-c102x2875111": `${RF}?tipo=cajones-refrigerantes`,
+      "/cavas-de-vino-refrigeradores-de-bebidas-c102x3177318": `${RF}?tipo=cavas-de-vino`,
+      "/cavas-de-vino-empotrable-under-counter-c102x4334855": `${RF}?tipo=cavas-de-vino`,
+      "/fabricas-de-hielos-c102x3177330": `${RF}?tipo=maquinas-de-hielo`,
       // — Parrillas
       "/parrillas-c102x3175068": P,
       "/parrillas-induccion-bajo-cubierta-invisibles-c102x4409646": `${P}?f=invisible`,
@@ -113,30 +126,30 @@ const nextConfig = {
       "/campanas-de-isla-gran-formato-c102x4335273": `${C}?f=gran-formato`,
       "/campanas-empotrables-c102x2874926": `${C}?f=tipo-inserto`,
       "/motor-para-campana-c102x3173988": C,
-      // — Asadores (subcat.1 de Exterior ya existe)
-      "/asadores-de-gas-de-empotrar-c102x3527945": "/productos/exterior/asadores-y-hornos",
-      "/asadores-grills-c102x3180308": "/productos/exterior/asadores-y-hornos",
-      "/asadores-de-carbon-c102x3322265": "/productos/exterior/asadores-y-hornos",
-      "/asadores-de-gas-c102x3322263": "/productos/exterior/asadores-y-hornos",
-      "/asadores-de-gas-con-carrito-c102x3527944": "/productos/exterior/asadores-y-hornos",
-      "/asadores-mixtos-gas-carbon-c102x3322266": "/productos/exterior/asadores-y-hornos",
-      // — Tarjas (subcat.1)
-      "/tarjas-fregaderos-sinks-c102x3171127": "/productos/cocina-y-bar/tarjas-y-griferia",
-      "/tarja-de-sobreponer-c102x3171128": "/productos/cocina-y-bar/tarjas-y-griferia",
-      "/tarjas-con-accesorios-c102x3171132": "/productos/cocina-y-bar/tarjas-y-griferia",
-      "/tarja-de-submontar-para-bar-o-isla-c102x3171129": "/productos/cocina-y-bar/tarjas-y-griferia",
-      "/tarja-de-submontar-1-tina-c102x4342245": "/productos/cocina-y-bar/tarjas-y-griferia",
-      // — Estufas y cocción (PLP de estufas pendiente → subcat.1 Cocción)
-      "/estufas-profesionales-de-48-c102x3179414": "/productos/cocina-y-bar/coccion",
-      "/estufas-profesionales-de-60-c102x3179415": "/productos/cocina-y-bar/coccion",
-      "/estufas-profesionales-de-36-c102x3179413": "/productos/cocina-y-bar/coccion",
-      "/estufas-profesionales-de-30-c102x3179412": "/productos/cocina-y-bar/coccion",
-      "/estufas-de-empotrar-tipo-cassette-80-cm-c102x3163668": "/productos/cocina-y-bar/coccion",
-      "/estufas-de-empotrar-tipo-cassette-51-cm-c102x3163665": "/productos/cocina-y-bar/coccion",
-      "/estufas-de-empotrar-slide-in-a-gas-c102x3158483": "/productos/cocina-y-bar/coccion",
-      "/estufas-de-piso-de-36-c102x3894371": "/productos/cocina-y-bar/coccion",
-      "/productos-mas-vendidos-estufas-c102x4332585": "/productos/cocina-y-bar/coccion",
-      "/microndas-con-campana-bajo-mueble-c102x3176670": "/productos/cocina-y-bar/coccion",
+      // — Asadores (subcat.1 de Exterior; empotrables y con carrito tienen tile)
+      "/asadores-de-gas-de-empotrar-c102x3527945": `${AS}?tipo=asadores-empotrables`,
+      "/asadores-grills-c102x3180308": AS,
+      "/asadores-de-carbon-c102x3322265": AS,
+      "/asadores-de-gas-c102x3322263": AS,
+      "/asadores-de-gas-con-carrito-c102x3527944": `${AS}?tipo=asadores-con-carrito`,
+      "/asadores-mixtos-gas-carbon-c102x3322266": AS,
+      // — Tarjas (subcat.1, tile Tarjas)
+      "/tarjas-fregaderos-sinks-c102x3171127": `${TA}?tipo=tarjas`,
+      "/tarja-de-sobreponer-c102x3171128": `${TA}?tipo=tarjas`,
+      "/tarjas-con-accesorios-c102x3171132": `${TA}?tipo=tarjas`,
+      "/tarja-de-submontar-para-bar-o-isla-c102x3171129": `${TA}?tipo=tarjas`,
+      "/tarja-de-submontar-1-tina-c102x4342245": `${TA}?tipo=tarjas`,
+      // — Estufas y microondas (sin PLP propio → subcat.1 Cocción con su tile)
+      "/estufas-profesionales-de-48-c102x3179414": `${CO}?tipo=estufas`,
+      "/estufas-profesionales-de-60-c102x3179415": `${CO}?tipo=estufas`,
+      "/estufas-profesionales-de-36-c102x3179413": `${CO}?tipo=estufas`,
+      "/estufas-profesionales-de-30-c102x3179412": `${CO}?tipo=estufas`,
+      "/estufas-de-empotrar-tipo-cassette-80-cm-c102x3163668": `${CO}?tipo=estufas`,
+      "/estufas-de-empotrar-tipo-cassette-51-cm-c102x3163665": `${CO}?tipo=estufas`,
+      "/estufas-de-empotrar-slide-in-a-gas-c102x3158483": `${CO}?tipo=estufas`,
+      "/estufas-de-piso-de-36-c102x3894371": `${CO}?tipo=estufas`,
+      "/productos-mas-vendidos-estufas-c102x4332585": `${CO}?tipo=estufas`,
+      "/microndas-con-campana-bajo-mueble-c102x3176670": `${CO}?tipo=microondas`,
       // — Líneas fuera de la taxonomía nueva → macro más cercana
       "/pasto-artificial-c102x2874966": "/productos/exterior",
       "/muebles-de-jardin-c102x2874839": "/productos/exterior",

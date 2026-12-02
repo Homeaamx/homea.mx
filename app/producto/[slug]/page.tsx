@@ -14,7 +14,8 @@ import {
   type PrecioPublico,
   type ProductoVivo,
 } from "@/lib/shopify/catalogoVivo";
-import { esAccesorio, tipoWeb } from "@/lib/shopify/coleccionesWeb";
+import { esAccesorio, tileDePieza, tipoWeb } from "@/lib/shopify/coleccionesWeb";
+import { breadcrumbLd, type Miga } from "@/lib/jsonLd";
 import { fichaHtml, type Relacionados } from "@/lib/shopify/htmlCatalogo";
 import { coleccionesCandidatas, otrosColores, sugerenciasDeCompra, sugeridasAMano } from "@/lib/shopify/sugerencias";
 import { anotarFichaLenta, LIMITE_FICHA_MS } from "@/lib/shopify/fichasLentas";
@@ -125,6 +126,24 @@ function jsonLdVivo(p: ProductoVivo, precio: PrecioPublico, url: string): Record
 }
 
 /**
+ * Migas de la ficha para JSON-LD: las mismas que se ven (htmlCatalogo.ts → fichaHtml).
+ * Un tile que filtra en sitio (?tipo=) no es URL canónica: ese nivel no lleva
+ * enlace propio en los datos estructurados.
+ */
+function migasDeFicha(p: ProductoVivo): Miga[] {
+  const tw = tipoWeb(p.tipo);
+  const tile = tileDePieza(p);
+  const migas: Miga[] = [{ nombre: "Inicio", ruta: "/" }];
+  if (tw && tile) {
+    migas.push({ nombre: tw.macro.nombre, ruta: tw.macro.ruta });
+    if (tw.sub1.ruta !== tw.macro.ruta) migas.push({ nombre: tw.sub1.nombre, ruta: tw.sub1.ruta });
+    if (!tile.ruta.includes("?") && tile.ruta !== tw.sub1.ruta) migas.push({ nombre: tile.nombre, ruta: tile.ruta });
+  }
+  migas.push({ nombre: `${p.marca} ${p.sku}` });
+  return migas;
+}
+
+/**
  * Productos relacionados de la ficha (regla de Carla, 2026-10-08): primero las
  * sugerencias de compra del catálogo (accesorios, kits, campanas…, ver
  * lib/shopify/sugerencias.ts); si no hay ninguna, tres similares del mismo tipo.
@@ -226,6 +245,7 @@ export default async function ProductoFichaPage(props: { params: Promise<Params>
     <>
       <div dangerouslySetInnerHTML={{ __html: fichaHtml(vivo, tc, relacionados, colores) }} />
       <JsonLd data={jsonLdVivo(vivo, precio, url)} />
+      <JsonLd data={breadcrumbLd(migasDeFicha(vivo))} />
     </>
   );
 }

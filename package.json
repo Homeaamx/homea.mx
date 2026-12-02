@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "prebuild": "node scripts/build-redirects.mjs",
-    "predev": "node scripts/build-redirects.mjs",
+    "predev": "node scripts/build-redirects.mjs --sin-shopify",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

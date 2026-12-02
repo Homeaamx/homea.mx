@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import JsonLd from "@/components/JsonLd";
 import MarketingPage from "@/components/MarketingPage";
-import { categoriaFile, categoriaSlugs, getMain, getTitle } from "@/lib/preview";
+import { breadcrumbLd } from "@/lib/jsonLd";
+import { categoriaFile, categoriaSlugs, getDescription, getH1, getMain, getTilesRiel, getTitle } from "@/lib/preview";
 import { tiposDeMacro } from "@/lib/shopify/coleccionesWeb";
 import { productosDeMacro } from "@/lib/shopify/listados";
 import { opcionesPanelMacro } from "@/lib/shopify/panelMacro";
@@ -28,11 +30,40 @@ export function generateStaticParams(): Params[] {
 export async function generateMetadata(props: { params: Promise<Params> }): Promise<Metadata> {
   const params = await props.params;
   if (!categoriaSlugs().includes(params.categoria)) return {};
-  const title = getTitle(categoriaFile(params.categoria));
+  const file = categoriaFile(params.categoria);
   return {
-    title,
+    title: tituloMacro(file) ?? getTitle(file),
+    description: getDescription(file) ?? descripcionMacro(file),
     alternates: { canonical: `/productos/${params.categoria}` },
   };
+}
+
+/** Lista en español: "a, b y c". */
+const enLista = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(", ")} y ${xs[xs.length - 1]}` : xs[0] ?? "");
+
+/**
+ * Título con lo que se busca, no "Catálogo": "Cocina y Bar: Refrigeración, Cocción,
+ * Lavavajillas y más". Sale del H1 y de los tiles del riel de la propia página.
+ */
+function tituloMacro(file: string): string | undefined {
+  const h1 = getH1(file);
+  const tiles = getTilesRiel(file);
+  if (!h1 || !tiles.length) return undefined;
+  return tiles.length > 3 ? `${h1}: ${tiles.slice(0, 3).join(", ")} y más` : `${h1}: ${enLista(tiles)}`;
+}
+
+/** En minúsculas para ir a media frase, salvo siglas ("WC y Sanitarios" → "WC y sanitarios"). */
+const minusculas = (t: string) =>
+  t
+    .split(" ")
+    .map((w) => (/^[A-ZÁÉÍÓÚÑ]{2,}$/.test(w) ? w : w.toLowerCase()))
+    .join(" ");
+
+function descripcionMacro(file: string): string | undefined {
+  const h1 = getH1(file);
+  const tiles = getTilesRiel(file);
+  if (!h1 || !tiles.length) return undefined;
+  return `${h1} premium en HOMEA: ${enLista(tiles.map(minusculas))}. Marcas oficiales, asesoría experta, showroom en Querétaro y entregas en todo México.`;
 }
 
 /**
@@ -121,10 +152,11 @@ export default async function CategoriaPage(props: { params: Promise<Params> }) 
   const slots =
     slotsDeMarcasPdf(params.categoria) ??
     (await slotsDeCatalogo(categoriaFile(params.categoria), params.categoria));
+  const file = categoriaFile(params.categoria);
   return (
-    <MarketingPage
-      file={categoriaFile(params.categoria)}
-      slots={slots}
-    />
+    <>
+      <MarketingPage file={file} slots={slots} />
+      <JsonLd data={breadcrumbLd([{ nombre: "Inicio", ruta: "/" }, { nombre: getH1(file) ?? params.categoria }])} />
+    </>
   );
 }
