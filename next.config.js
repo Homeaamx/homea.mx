@@ -231,7 +231,10 @@ const nextConfig = {
         destination: "/servicio-post-venta",
         statusCode: 301,
       },
-      // El resto del mapa OXATIS 1:1 (docs/PLAN-REDIRECTS-MIGRACION.md) se añade en Fase 4.
+      // /Marcas (con mayúscula) está en el sitemap de OXATIS; las rutas de Next distinguen
+      // mayúsculas, así que sin esta regla da 404.
+      { source: "/Marcas", destination: "/marcas", statusCode: 301 },
+      // El resto del mapa OXATIS 1:1 lo resuelve proxy.ts con data/redirects/oxatis-map.json.
     ];
   },
 };
