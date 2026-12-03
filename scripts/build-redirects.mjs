@@ -10,8 +10,11 @@
 //     SKU que build-oxatis-map.py encontró en el maestro o, si no, de buscar en el
 //     slug viejo cualquier SKU publicado. Sin red (o con --sin-shopify, que usa
 //     `predev`) se usa la última foto, data/redirects/fichas-oxatis.json.
-//   · Modelo no publicado de una marca "solo PDF" (Baños, Vapor…): a la página
-//     de su marca, que es donde vive su catálogo.
+//   · Modelo no publicado: a su modelo nuevo o al similar publicado más cercano
+//     (data/redirects/oxatis-similares.json, mientras ese SKU siga publicado); sin
+//     similar, a la página de su marca. Marcas "solo PDF" (Baños, Vapor…): a la
+//     página de su marca, que es donde vive su catálogo.
+//   · Líneas que ya no se venden (jardín, muebles, pasto artificial…): 410 Gone.
 //   · Familia (macro/sub1/sub2): se recorta al nivel más profundo que ya tenga
 //     página (tipo → subcategoría → macro), así nunca apunta a un 404. Si el tipo
 //     no tiene página propia pero sí tile en el riel de su subcategoría, el
@@ -22,7 +25,7 @@
 //   · Otros PDFs (data/redirects/pdfs-legacy.json): a su URL de Shopify Files
 //     cuando se captura; si no, al listado de su familia.
 //
-// Entradas: data/redirects/{oxatis-auto,oxatis-manual,pdfs-legacy,palabras-clave}.json,
+// Entradas: data/redirects/{oxatis-auto,oxatis-similares,oxatis-manual,pdfs-legacy,palabras-clave}.json,
 // data/listas-precios.json, data/marcas.json, preview/*.html, lib/filtrosPlp.ts y
 // la Storefront API de Shopify (productos publicados).
 
@@ -35,6 +38,10 @@ const leer = (ruta) => JSON.parse(readFileSync(ruta, "utf8"));
 const SIN_SHOPIFY = process.argv.includes("--sin-shopify");
 
 const LISTAS = "/marcas#listas-de-precios";
+// Destino especial: proxy.ts responde 410 Gone (línea dada de baja) en vez de 301.
+const BAJA = "410";
+// Familias de la taxonomía vieja que ya no se venden (ver más abajo).
+const LINEAS_BAJA = new Set(["exterior"]);
 
 // --- Páginas que existen hoy --------------------------------------------------
 const preview = readdirSync(join(ROOT, "preview"));
@@ -198,7 +205,7 @@ function tokens(ruta) {
 
 // --- Construcción del mapa ----------------------------------------------------
 const mapa = {};
-const stats = { ficha: 0, marca: 0, otraMarca: [], listado: 0, manual: 0, pdf: 0, pdfPendiente: 0, sinPagina: [] };
+const stats = { ficha: 0, similar: 0, marca: 0, baja: 0, otraMarca: [], listado: 0, manual: 0, pdf: 0, pdfPendiente: 0, sinPagina: [] };
 
 const auto = leer(join(DIR, "oxatis-auto.json"));
 
@@ -207,9 +214,11 @@ const auto = leer(join(DIR, "oxatis-auto.json"));
 const FOTO = join(DIR, "fichas-oxatis.json");
 let aFicha;
 let origenFichas = "Shopify";
+let publicados = null; // normSku publicados (null sin red: se confía en la foto)
 try {
   if (SIN_SHOPIFY) throw new Error("--sin-shopify");
   const skus = await skusPublicados();
+  publicados = skus;
   aFicha = {};
   for (const [ruta, e] of Object.entries(auto)) {
     // Gana la coincidencia más larga: la pareja "FPRU19F8WF-FPFU19F8WF" sobre el
@@ -245,6 +254,11 @@ try {
   if (!SIN_SHOPIFY) console.warn(`[redirects] ⚠ Sin catálogo de Shopify: ${error.message}. Se usa ${FOTO}.`);
 }
 
+// Modelo viejo sin ficha → su modelo nuevo o el similar publicado (misma marca,
+// tipo, ancho y combustible); sin similar, la página de su marca (Carla,
+// 2026-12-02). Lista revisable en docs/REDIRECTS-SUCESORES-Y-SIMILARES.csv.
+const similares = leer(join(DIR, "oxatis-similares.json")).rutas;
+
 for (const [ruta, e] of Object.entries(auto)) {
   const ficha = aFicha[ruta] ?? (e.s && fichas.has(e.s) ? e.s : null);
   if (ficha) {
@@ -252,10 +266,32 @@ for (const [ruta, e] of Object.entries(auto)) {
     stats.ficha++;
     continue;
   }
-  // Modelo sin ficha de una marca "solo PDF": su página de marca. Igual una
-  // categoría de campaña por marca ("buen-fin-2025-wolf"): la marca es lo específico.
-  const marca = (e.s || e.u === "/ofertas") && marcaDeSlug(tokens(ruta));
-  if (marca && (marca.canal === "pdf" || !e.s)) {
+  const sim = similares[ruta];
+  if (sim?.slug && (!publicados || publicados.get(normSku(sim.sku))?.slug === sim.slug)) {
+    mapa[ruta] = `/producto/${sim.slug}`;
+    stats.similar++;
+    continue;
+  }
+  if (sim?.marca) {
+    mapa[ruta] = `/marcas/${sim.marca}`;
+    stats.marca++;
+    continue;
+  }
+  // Líneas que HOMEA ya no vende (jardín: pasto y plantas artificiales, muebles,
+  // macetas, lámparas, nebulización…; en la taxonomía vieja son la familia
+  // "exterior" a secas): 410 Gone, sin redirect. Carla, 2026-12-02: "ya no
+  // vendemos nada de eso, elimínalo, no queremos que nos escriban por productos
+  // que ya no vendemos".
+  if (e.t && LINEAS_BAJA.has(e.t) && !e.s) {
+    mapa[ruta] = BAJA;
+    stats.baja++;
+    continue;
+  }
+  // Modelo sin ficha de una marca "solo PDF": su página de marca. Las campañas
+  // ("buen-fin-2025-wolf") se quedan en /ofertas aunque nombren una marca (Carla,
+  // 2026-12-02: lo de ofertas o descuentos va a la página de ofertas).
+  const marca = e.s && marcaDeSlug(tokens(ruta));
+  if (marca && marca.canal === "pdf") {
     mapa[ruta] = `/marcas/${marca.slug}`;
     stats.marca++;
     continue;
@@ -309,7 +345,7 @@ for (const [ruta, destino] of Object.entries(leer(join(DIR, "oxatis-manual.json"
 
 // Palabras clave ya resueltas, para URLs viejas que no están en el inventario.
 const claves = leer(join(DIR, "palabras-clave.json"))
-  .claves.map(([clave, familia, filtro]) => [clave, resolverFamilia(familia, filtro)])
+  .claves.map(([clave, familia, filtro]) => [clave, LINEAS_BAJA.has(familia) ? BAJA : resolverFamilia(familia, filtro)])
   .filter(([, destino]) => destino);
 
 // Destinos deduplicados: el mapa guarda índices (≈4k rutas → pocos cientos de destinos).
@@ -324,7 +360,7 @@ const salida = {
 writeFileSync(join(DIR, "oxatis-map.json"), JSON.stringify(salida));
 
 console.log(
-  `[redirects] ${Object.keys(mapa).length} rutas · ficha ${stats.ficha} (${origenFichas}) · marca ${stats.marca} · listado ${stats.listado} · ` +
+  `[redirects] ${Object.keys(mapa).length} rutas · ficha ${stats.ficha} (${origenFichas}) · sucesor/similar ${stats.similar} · marca ${stats.marca} · baja 410 ${stats.baja} · listado ${stats.listado} · ` +
     `manual ${stats.manual} · pdf ${stats.pdf} (pendientes ${stats.pdfPendiente}) · ` +
     `sin página ${stats.sinPagina.length} · fichas del preview ${fichas.size}`
 );

@@ -150,10 +150,8 @@ const nextConfig = {
       "/estufas-de-piso-de-36-c102x3894371": `${CO}?tipo=estufas`,
       "/productos-mas-vendidos-estufas-c102x4332585": `${CO}?tipo=estufas`,
       "/microndas-con-campana-bajo-mueble-c102x3176670": `${CO}?tipo=microondas`,
-      // — Líneas fuera de la taxonomía nueva → macro más cercana
-      "/pasto-artificial-c102x2874966": "/productos/exterior",
-      "/muebles-de-jardin-c102x2874839": "/productos/exterior",
-      "/plantas-artificiales-c102x2875026": "/productos/exterior",
+      // Pasto artificial, muebles de jardín y plantas artificiales ya no se venden:
+      // responden 410 desde proxy.ts (Carla, 2026-12-02), no van aquí.
     };
     const oxatisAgua = {
       "/filtros-de-agua-c102x3166686": "/productos/cocina-y-bar/filtros-y-purificadores-de-agua",
