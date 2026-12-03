@@ -3,10 +3,11 @@
 // lee proxy.ts.
 //
 // Por qué en build y no una sola vez: el destino depende de qué páginas existen HOY.
-//   · Ficha de producto: si ya existe /producto/<sku> (mismo andamiaje que las
-//     fichas actuales, preview/producto-<sku>.html), la URL vieja va a la ficha.
-//     Si la marca aún no está construida, va al listado de su familia; en cuanto
-//     se agregue la ficha, el siguiente deploy cambia el 301 solo.
+//   · Ficha de producto: si el SKU está publicado en Shopify (canal Headless, se
+//     consulta aquí con SHOPIFY_STOREFRONT_API_TOKEN) o es del piloto
+//     (preview/producto-<sku>.html), la URL vieja va a /producto/<slug>. Si no, va
+//     al listado de su familia; en cuanto se publique, el siguiente deploy cambia
+//     el 301 solo. Sin token (desarrollo local) todas van al listado.
 //   · Familia (macro/sub1/sub2): se recorta al nivel más profundo que ya tenga
 //     página (tipo → subcategoría → macro), así nunca apunta a un 404.
 //   · Listas de precios (data/listas-precios.json): a su URL permanente
@@ -28,11 +29,78 @@ const LISTAS = "/marcas#listas-de-precios";
 
 // --- Páginas que existen hoy --------------------------------------------------
 const preview = readdirSync(join(ROOT, "preview"));
-const fichas = new Set(
+// Fichas: SKU (mayúsculas) → slug de su ficha. Las del piloto (preview) y, si hay
+// token, todas las piezas publicadas en el canal Headless de Shopify.
+const fichas = new Map(
   preview
     .filter((f) => f.startsWith("producto-") && f.endsWith(".html"))
     .map((f) => f.slice("producto-".length, -".html".length))
+    .map((slug) => [slug.toUpperCase(), slug])
 );
+
+/** Igual que slugDeSku() de lib/shopify/catalogoVivo.ts (la ruta de la ficha). */
+const slugDeSku = (sku) =>
+  sku
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/[^a-z0-9.-]+/g, "-");
+
+/**
+ * SKUs publicados en Shopify → slug de su ficha. La ficha toma el slug de la PRIMERA
+ * variante (normalizar() en catalogoVivo.ts); las demás variantes (colores, gas)
+ * apuntan a esa misma ficha, así el 301 llega en un solo salto.
+ * Sin token (desarrollo local) o si Shopify no contesta, se queda solo con el piloto:
+ * el build nunca falla por esto.
+ */
+async function fichasDeShopify() {
+  try {
+    process.loadEnvFile?.(join(ROOT, ".env.local"));
+  } catch {
+    // Sin .env.local: se usan las variables del entorno (Vercel).
+  }
+  const dominio = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN;
+  const token = process.env.SHOPIFY_STOREFRONT_API_TOKEN;
+  const version = process.env.SHOPIFY_STOREFRONT_API_VERSION ?? "2026-07";
+  if (!dominio || !token) {
+    console.warn("[redirects] Sin token de Storefront: las fichas viejas van al listado de su familia.");
+    return new Map();
+  }
+  const query = `query($after: String) { products(first: 250, after: $after) {
+    pageInfo { hasNextPage endCursor }
+    nodes { variants(first: 25) { nodes { sku } } } } }`;
+  const porSku = new Map();
+  let after = null;
+  try {
+    for (let pagina = 0; pagina < 200; pagina++) {
+      const res = await fetch(`https://${dominio}/api/${version}/graphql.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Shopify-Storefront-Access-Token": token },
+        body: JSON.stringify({ query, variables: { after } }),
+        signal: AbortSignal.timeout(20000),
+      });
+      const json = await res.json();
+      if (!res.ok || json.errors) throw new Error(JSON.stringify(json.errors ?? res.status));
+      for (const p of json.data.products.nodes) {
+        const skus = p.variants.nodes.map((v) => v.sku).filter(Boolean);
+        if (!skus.length) continue;
+        const slug = slugDeSku(skus[0]);
+        for (const s of skus) {
+          porSku.set(s.toUpperCase(), slug);
+          porSku.set(slugDeSku(s).toUpperCase(), slug);
+        }
+      }
+      const { hasNextPage, endCursor } = json.data.products.pageInfo;
+      if (!hasNextPage) break;
+      after = endCursor;
+    }
+  } catch (error) {
+    console.warn(`[redirects] Shopify no contestó (${error.message}): fichas viejas al listado de su familia.`);
+    return new Map();
+  }
+  return porSku;
+}
+for (const [sku, slug] of await fichasDeShopify()) if (!fichas.has(sku)) fichas.set(sku, slug);
 const macros = new Set(
   preview
     .filter((f) => f.startsWith("categoria-") && f.endsWith(".html"))
@@ -68,8 +136,9 @@ const stats = { ficha: 0, listado: 0, manual: 0, pdf: 0, pdfPendiente: 0, sinPag
 
 const auto = leer(join(DIR, "oxatis-auto.json"));
 for (const [ruta, e] of Object.entries(auto)) {
-  if (e.s && fichas.has(e.s)) {
-    mapa[ruta] = `/producto/${e.s}`;
+  const ficha = e.s && (fichas.get(e.s.toUpperCase()) ?? fichas.get(slugDeSku(e.s).toUpperCase()));
+  if (ficha) {
+    mapa[ruta] = `/producto/${ficha}`;
     stats.ficha++;
     continue;
   }
@@ -139,5 +208,5 @@ writeFileSync(join(DIR, "oxatis-map.json"), JSON.stringify(salida));
 console.log(
   `[redirects] ${Object.keys(mapa).length} rutas · ficha ${stats.ficha} · listado ${stats.listado} · ` +
     `manual ${stats.manual} · pdf ${stats.pdf} (pendientes ${stats.pdfPendiente}) · ` +
-    `sin página ${stats.sinPagina.length} · fichas publicadas ${fichas.size}`
+    `sin página ${stats.sinPagina.length} · SKUs con ficha ${fichas.size}`
 );
