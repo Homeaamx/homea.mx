@@ -1,0 +1,1665 @@
+{
+ "_nota": "GENERADO 2026-12-02 (Carla: modelos viejos → su modelo nuevo; sin modelo nuevo → el similar publicado: misma marca, tipo, ancho y combustible; sin similar → la página de la marca). Lo lee scripts/build-redirects.mjs: el 301 va a la ficha solo si el SKU sigue publicado; si no, sigue el flujo normal. Revisión: docs/REDIRECTS-SUCESORES-Y-SIMILARES.csv.",
+ "rutas": {
+  "/refrigerador-31-80-cm-marca-io-mabe-modelo-idm25eskcss-color-acero-inoxidable-c2x34613474": {
+   "sku": "ROS510IIMRX0",
+   "slug": "ros510iimrx0",
+   "tipo": "similar"
+  },
+  "/refrigerador-bottom-freezer-french-door-36-90-cm-marca-viking-modelo-rvrf3361ss-color-acero-inoxidab-c2x36289572": {
+   "sku": "RVFFR336SS",
+   "slug": "rvffr336ss",
+   "tipo": "similar"
+  },
+  "/lavadora-28-70-cm-marca-maytag-modelo-7mmvwb855ec-color-gris-metalico-c2x35351977": {
+   "sku": "7MMVW5430PW",
+   "slug": "7mmvw5430pw",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-cove-modelo-dw2450-color-acero-inoxidable-3992-usd-c2x35875089": {
+   "sku": "DW2451",
+   "slug": "dw2451",
+   "tipo": "sucesor"
+  },
+  "/lavavajillas-panelable-24-60-cm-marca-smeg-modelo-stm8649p-color-panelable-c2x28528376": {
+   "sku": "STL281SMX",
+   "slug": "stl281smx",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-profesional-36-90-cm-marca-wolf-modelo-srt366g-color-acero-inoxidable-6198-usd-c2x35080653": {
+   "sku": "SRT366",
+   "slug": "srt366",
+   "tipo": "similar"
+  },
+  "/refrigerador-bottom-mount-27-70-cm-marca-whirlpool-modelo-wre57bktww-color-acero-inoxidable-c2x39635422": {
+   "sku": "WRE56CKTWW",
+   "slug": "wre56cktww",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-all-gas-36-90-cm-marca-monogram-modelo-zgp366ntss-color-acero-inoxidable-9999-usd-c2x33892094": {
+   "sku": "ZDP366NTSS",
+   "slug": "zdp366ntss",
+   "tipo": "similar"
+  },
+  "/refrigerador-columna-30-76-cm-marca-gaggenau-modelo-rc472705-color-acero-inoxidable-16686-usd-c2x40040490": {
+   "sku": "RVC477790",
+   "slug": "rvc477790",
+   "tipo": "similar"
+  },
+  "/refrigerador-28-70-cm-marca-mabe-modelo-rme360fdmrs0-color-silver-c2x35836041": {
+   "sku": "RME360FDMRM0",
+   "slug": "rme360fdmrm0",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-smeg-modelo-pgf96k-4-color-acero-inoxidable-c2x37044639": {
+   "sku": "PGF96K2",
+   "slug": "pgf96k2",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-duplex-side-by-side-36-90-cm-marca-whirlpool-modelo-wd1006s-color-acero-inoxidable-c2x28268627": {
+   "sku": "WD1600S",
+   "slug": "wd1600s",
+   "tipo": "similar"
+  },
+  "/horno-electrico-profesional-30-76-cm-marca-wolf-modelo-so30pm-s-ph-color-acero-inoxidable-9503-usd-c2x36252441": {
+   "sku": "SO3050PM/S/P",
+   "slug": "so3050pm-s-p",
+   "tipo": "similar"
+  },
+  "/campana-hood-down-draft-36-90-cm-marca-smeg-modelo-kdd90cne-color-negro-c2x28516487": {
+   "sku": "KDD90CNE2",
+   "slug": "kdd90cne2",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-28-70-cm-marca-mabe-modelo-rme360fdmrd0-color-negro-c2x35836040": {
+   "sku": "RME360FZMRP0",
+   "slug": "rme360fzmrp0",
+   "tipo": "similar"
+  },
+  "/lavadora-automatica-24-60-cm-marca-mabe-modelo-lma70200wdab1-color-blanco-c2x34555079": {
+   "sku": "LMA70214CBAB0",
+   "slug": "lma70214cbab0",
+   "tipo": "similar"
+  },
+  "/asador-36-90-cm-marca-coyote-modelo-c2c36ng-color-acero-inoxidable-4216-usd-c2x37482661": {
+   "sku": "C2C36LP",
+   "slug": "c2c36lp",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-techo-boxin-plus-35-90-cm-marca-elica-modelo-prf0097796a-color-acero-inoxidable-841-usd-c2x41153000": {
+   "sku": "PRF0097708A",
+   "slug": "prf0097708a",
+   "tipo": "similar"
+  },
+  "/refrigerador-duplex-side-by-side-empotrable-48-120-cm-marca-kitchenaid-modelo-kbsd608ess-color-acero-c2x19223799": {
+   "sku": "KBSD748SPS",
+   "slug": "kbsd748sps",
+   "tipo": "similar"
+  },
+  "/estufa-a-gas-de-piso-acros-30-76cm-modelo-af6271d-color-silver-c2x41139774": {
+   "sku": "AFR2000B",
+   "slug": "afr2000b",
+   "tipo": "similar"
+  },
+  "/asador-de-gas-lp-32-broilking-modelo-regal-s420-acero-inoxidable-c2x31570020": {
+   "sku": "886714",
+   "slug": "886714",
+   "tipo": "similar"
+  },
+  "/lavavajillas-de-piso-25-65-cm-marca-whirlpool-modelo-7mwdf830sfgm-color-acero-inoxidable-c2x19221807": {
+   "sku": "WDF730SFGD",
+   "slug": "wdf730sfgd",
+   "tipo": "similar"
+  },
+  "/lavadora-automatica-28-70-cm-marca-easy-modelo-lea77114cbab0-color-blanco-c2x34571376": {
+   "marca": "easy"
+  },
+  "/horno-electrico-220v-80cm-tecnolam-te80pxplusx-acero-inoxidable-c2x19221701": {
+   "marca": "tecnolam"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-cafe-modelo-cfe28tp4mw2-color-blanco-6999-usd-c2x32356917": {
+   "marca": "cafe"
+  },
+  "/refrigerador-duplex-side-by-side-36-90-cm-marca-io-mabe-modelo-onm23wkzgs-color-acero-inoxidable-c2x34613381": {
+   "marca": "io-mabe"
+  },
+  "/horno-electrico-de-vapor-de-mesa-20-50-cm-marca-viking-modelo-vctso5200ss-color-acero-inoxidable-740-c2x36289926": {
+   "marca": "viking"
+  },
+  "/lavadora-automatica-24-60-cm-marca-easy-modelo-lea46102vbab0-color-blanco-c2x34571336": {
+   "marca": "easy"
+  },
+  "/microondas-24-60-cm-marca-frigidaire-pro-modelo-fpmo227nuf-color-acero-inoxidable-c2x28402551": {
+   "sku": "PMBS3080BF",
+   "slug": "pmbs3080bf",
+   "tipo": "similar"
+  },
+  "/congelador-all-freezer-36-90-cm-marca-subzero-modelo-bi-36f-s-color-acero-inoxidable-1221944-usd-c2x19220953": {
+   "marca": "sub-zero"
+  },
+  "/estufa-electrica-de-piso-30-76-cm-marca-whirlpool-modelo-wee745h0lz-color-acero-inoxidable-c2x40457048": {
+   "sku": "WEE750H0HV",
+   "slug": "wee750h0hv",
+   "tipo": "similar"
+  },
+  "/tarja-2-tinas-32-83-cm-marca-eclipse-modelo-3218-color-acero-inoxidable-c2x35448103": {
+   "marca": "eclipse"
+  },
+  "/horno-electrico-30-76-cm-marca-frigidaire-pro-modelo-fpew3077rf-color-acero-inoxidable-c2x25042758": {
+   "sku": "PCWS3080AF",
+   "slug": "pcws3080af",
+   "tipo": "similar"
+  },
+  "/horno-para-pizza-de-lena-o-gas-modelos-de-2-pizzas-95cm-y-de-5-pizzas-118cm-marca-alfa-forni-precios-c2x41607094": {
+   "sku": "ALFA2RSC",
+   "slug": "alfa2rsc",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-vitroceramica-36-90-cm-marca-smeg-modelo-se395etb-color-negro-c2x28438258": {
+   "sku": "SE495ETD",
+   "slug": "se495etd",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-profesional-36-90-cm-marca-viking-modelo-vrt5366b-color-acero-inoxidable-6659-usd-c2x36290609": {
+   "sku": "VRT53646BSSLP",
+   "slug": "vrt53646bsslp",
+   "tipo": "similar"
+  },
+  "/refrigerador-24-60-cm-marca-mabe-modelo-rma1025ymxp0-color-negro-inoxidable-c2x35836035": {
+   "sku": "RMA300FZMRP0",
+   "slug": "rma300fzmrp0",
+   "tipo": "similar"
+  },
+  "/horno-electrico-coleccion-diseno-multifuncion-advantium-76-cm-marca-monogram-modelo-240v-zsc2201jss-c2x33947130": {
+   "sku": "ZTS90DPSNSS",
+   "slug": "zts90dpsnss",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-maytag-modelo-mgc7536ds-color-acero-inoxidable-c2x19220663": {
+   "sku": "7MMGC7536DS",
+   "slug": "7mmgc7536ds",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-profesional-48-120-cm-marca-tecnolam-modelo-grt488-color-acero-inoxidable-c2x36914319": {
+   "sku": "GTR488",
+   "slug": "gtr488",
+   "tipo": "similar"
+  },
+  "/horno-electrico-24-60-cm-marca-ge-profile-modelo-hgp6065ewai0-color-acero-inoxidable-c2x35431714": {
+   "sku": "HGP6065EWAI1",
+   "slug": "hgp6065ewai1",
+   "tipo": "sucesor"
+  },
+  "/mezcladora-monomando-marca-eclipse-modelo-ea-63-ng-color-negro-inoxidable-206-usd-c2x36082720": {
+   "sku": "EA 62C NG",
+   "slug": "ea-62c-ng",
+   "tipo": "similar"
+  },
+  "/cafetera-empotrable-wolf-24-60-cm-modec24-s-color-inox-usd508200-c2x19221314": {
+   "sku": "EC2450TE/S",
+   "slug": "ec2450te-s",
+   "tipo": "similar"
+  },
+  "/horno-doble-horno-conveccion-microondas-multifuncion-30-76-cm-marca-kitchen-aid-modelo-koce500ess-co-c2x19220918": {
+   "sku": "KOEC530PPS",
+   "slug": "koec530pps",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-io-mabe-modelo-io8075getii1-color-acero-inoxidabl-c2x22618769": {
+   "sku": "IO8061GETSS0",
+   "slug": "io8061getss0",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-30-76-cm-marca-frigidaire-pro-modelo-fpec3077rf-color-negro-c2x19221869": {
+   "sku": "GCCE3070AS",
+   "slug": "gcce3070as",
+   "tipo": "similar"
+  },
+  "/horno-de-microondas-24-60-cm-marca-maytag-modelo-7umc5165gz-color-acero-inoxidable-c2x19223941": {
+   "sku": "MMCS5022PZ",
+   "slug": "mmcs5022pz",
+   "tipo": "similar"
+  },
+  "/microcampana-30-76-cm-marca-frigidaire-classic-modelo-ffmv1846vs-color-acero-inoxidable-c2x19222803": {
+   "sku": "FMOS1846BS",
+   "slug": "fmos1846bs",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-monogram-modelo-ze2160sf-color-acero-inoxidable-1026-usd-c2x35681358": {
+   "marca": "monogram"
+  },
+  "/parrilla-gas-profesional-36-90-cm-marca-viking-modelo-vrt5366bsslp-color-acero-inoxidable-7783-usd-c2x38794941": {
+   "sku": "VRT53646BSSLP",
+   "slug": "vrt53646bsslp",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-on-glass-36-90-cm-marca-whirlpool-modelo-wp3790e-color-gris-acero-c2x28829068": {
+   "marca": "whirlpool"
+  },
+  "/secadora-electrica-24-60-cm-marca-bosch-modelo-wtw87nh1uc-color-blanco-2805-usd-c2x37554244": {
+   "sku": "WPA12100UC",
+   "slug": "wpa12100uc",
+   "tipo": "similar"
+  },
+  "/campana-hood-techo-boxin-plus-47-120-cm-marca-elica-modelo-prf0097797a-color-acero-inoxidable-971-us-c2x41153001": {
+   "sku": "PRF0157470",
+   "slug": "prf0157470",
+   "tipo": "similar"
+  },
+  "/hielera-drop-in-25-63-cm-marca-coyote-modelo-cdic-color-acero-inoxidable-1210-usd-c2x19222801": {
+   "sku": "C3-CPOC",
+   "slug": "c3-cpoc",
+   "tipo": "similar"
+  },
+  "/parrilla-induccion-wolf-30-76-cm-ci304c-b-294800-usd-c2x19220964": {
+   "sku": "CI304TF/S",
+   "slug": "ci304tf-s",
+   "tipo": "similar"
+  },
+  "/estufa-electrica-de-piso-30-76-cm-marca-whirlpool-modelo-wfe525s0hv-color-negro-inoxidable-c2x35937161": {
+   "sku": "WFES3530RB",
+   "slug": "wfes3530rb",
+   "tipo": "similar"
+  },
+  "/horno-electrico-30-76-cm-marca-smeg-modelo-sou330x1-color-acero-inoxidable-c2x19222283": {
+   "sku": "SOU3300TX2",
+   "slug": "sou3300tx2",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-maytag-modelo-mgc7536ds-color-acero-inoxidable-09-2025-c2x19220663": {
+   "sku": "7MMGC7536DS",
+   "slug": "7mmgc7536ds",
+   "tipo": "similar"
+  },
+  "/hielera-drop-in-25-63-cm-marca-coyote-modelo-cdic-color-acero-inoxidable-1210-usd-09-2025-c2x19222801": {
+   "sku": "C3-CPOC",
+   "slug": "c3-cpoc",
+   "tipo": "similar"
+  },
+  "/horno-doble-horno-conveccion-microondas-multifuncion-30-76-cm-marca-kitchenaid-modelo-koce500ebs-col-c2x28912544": {
+   "sku": "KOEC530PPS",
+   "slug": "koec530pps",
+   "tipo": "similar"
+  },
+  "/horno-electrico-28-70-cm-marca-smeg-modelo-sf7390x-color-acero-inoxidable-c2x28460418": {
+   "sku": "SF7302TX",
+   "slug": "sf7302tx",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-extraible-42x22cm-marca-kele-modelo-kss1233-acabado-acero-inoxidable-c2x28662370": {
+   "sku": "KSS1230",
+   "slug": "kss1230",
+   "tipo": "similar"
+  },
+  "/parrilla-modular-electrica-tipo-teppanyaki-15-38-cm-marca-ge-profile-modelo-ptp401di-color-acero-ino-c2x38428801": {
+   "marca": "ge-profile"
+  },
+  "/refrigerador-gemelo-all-refrigerator-apertura-izquierda-36-90-cm-marca-monogram-modelo-zirs360nnlh-c-c2x34023252": {
+   "sku": "ZIR361NPRII",
+   "slug": "zir361nprii",
+   "tipo": "similar"
+  },
+  "/estufa-gas-de-piso-36-90-cm-marca-smeg-modelo-cpf9gmx1-color-acero-inoxidable-c2x28413855": {
+   "sku": "CPF36UGMX",
+   "slug": "cpf36ugmx",
+   "tipo": "similar"
+  },
+  "/estufa-gas-profesional-48-120-cm-marca-bertazzoni-modelo-prof486ggasxt-color-acero-inoxidable-11982-c2x37356329": {
+   "sku": "PRO486BTFGMXT",
+   "slug": "pro486btfgmxt",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-mabe-modelo-mtm482senss0-color-acero-inoxidable-c2x36223562": {
+   "sku": "MTM482SENSS1",
+   "slug": "mtm482senss1",
+   "tipo": "sucesor"
+  },
+  "/horno-de-microondas-24-60-cm-marca-maytag-modelo-7umc5165gz-color-acero-inoxidable-c2x35331209": {
+   "sku": "MMCS5022PZ",
+   "slug": "mmcs5022pz",
+   "tipo": "similar"
+  },
+  "/lavadora-automatica-24-60-cm-marca-mabe-modelo-lma70200wdab1-color-blanco-2025-12-c2x34555079": {
+   "sku": "LMA70214CBAB0",
+   "slug": "lma70214cbab0",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-12-30-cm-marca-io-mabe-modelo-io313dbbqi0-color-acero-inoxidable-c2x35659088": {
+   "sku": "IO312DVI0",
+   "slug": "io312dvi0",
+   "tipo": "similar"
+  },
+  "/enfriador-de-cerveza-24-60-cm-marca-electrolux-icon-modelo-ercq10t4isb-color-negro-c2x40300784": {
+   "sku": "EI24BC15VS",
+   "slug": "ei24bc15vs",
+   "tipo": "similar"
+  },
+  "/lavavajillas-empotrable-panelable-60x82-cm-smeg-stm8249p-c2x28528377": {
+   "marca": "smeg"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-teka-modelo-maestro-rfd-77820-gbk-color-negro-c2x32179988": {
+   "sku": "113430099",
+   "slug": "113430099",
+   "tipo": "similar"
+  },
+  "/despachador-de-agua-de-piso-marca-mabe-modelo-embl01s-color-blanco-c2x35729193": {
+   "sku": "EMBL1TB",
+   "slug": "embl1tb",
+   "tipo": "similar"
+  },
+  "/refrigerador-marca-thermador-36-para-empotrar-tipo-columna-modelot36ir905sp-panelable-20714-usd-2026-c2x29108817": {
+   "sku": "T36IR100SP",
+   "slug": "t36ir100sp",
+   "tipo": "similar"
+  },
+  "/estufa-gas-30-76-cm-marca-whirlpool-modelo-weg745h0lz-color-acero-inoxidable-c2x40462430": {
+   "sku": "WFR3000S",
+   "slug": "wfr3000s",
+   "tipo": "similar"
+  },
+  "/estufa-gas-profesional-36-90-cm-marca-bertazzoni-modelo-prof366gasrot-color-rojo-9146-usd-c2x37356280": {
+   "sku": "PRO366BCFGMXT",
+   "slug": "pro366bcfgmxt",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-piso-48-120-cm-marca-smeg-modelo-cpf48ugmx-color-acero-inoxidable-2025-06-c2x32326139": {
+   "sku": "SPR48UGMX",
+   "slug": "spr48ugmx",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-ge-profile-modelo-peb7227andd-color-gris-c2x34666137": {
+   "sku": "PEB110SFSS",
+   "slug": "peb110sfss",
+   "tipo": "similar"
+  },
+  "/microondas-30-76-cm-marca-bertazzoni-modelo-mo30stane-16-color-acero-inoxidable-1389-usd-c2x37433802": {
+   "sku": "MO30STANE/24",
+   "slug": "mo30stane-24",
+   "tipo": "sucesor"
+  },
+  "/asador-de-gas-lp-37-broilking-modelo-regal-s520-acero-inoxidable-c2x31570123": {
+   "sku": "886714",
+   "slug": "886714",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-io-mabe-modelo-io8060getii1-color-acero-inoxidabl-c2x26890573": {
+   "sku": "IO8061GETSS0",
+   "slug": "io8061getss0",
+   "tipo": "similar"
+  },
+  "/hielera-de-cajon-26-67-cm-marca-coyote-modelo-cpoc-color-acero-inoxidable-1330-usd-c2x38374618": {
+   "sku": "C3-CPOC",
+   "slug": "c3-cpoc",
+   "tipo": "similar"
+  },
+  "/horno-electrico-220v-80cm-tecnolam-te80pxplusx-acero-inoxidable-c2x40704164": {
+   "marca": "tecnolam"
+  },
+  "/lavavajillas-24-60-cm-marca-frigidaire-pro-modelo-fpid2498sf-color-acero-inoxidable-c2x25043455": {
+   "sku": "PDSH4816AF",
+   "slug": "pdsh4816af",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-cafe-modelo-cwe19sp2nd9-color-acero-inoxidable-c2x41129873": {
+   "sku": "CWE19SP2NS9",
+   "slug": "cwe19sp2ns9",
+   "tipo": "sucesor"
+  },
+  "/tarja-2-tinas-de-quarzo-submontar-o-empotrar-marca-kele-modelo-kqd3322a-color-blanco-negro-cafe-c2x32290272": {
+   "sku": "KQD3322A-BL",
+   "slug": "kqd3322a-bl",
+   "tipo": "similar"
+  },
+  "/campana-hood-bajo-mueble-31-80-cm-marca-io-mabe-modelo-io8095i-color-acero-inoxidable-c2x35952019": {
+   "sku": "IOT8002I1",
+   "slug": "iot8002i1",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-profesional-30-76-cm-marca-smeg-modelo-rtu304gx-color-acero-inoxidable-c2x40209090": {
+   "marca": "smeg"
+  },
+  "/horno-electrico-30-76-cm-marca-smeg-modelo-sou3300tx-color-acero-inoxidable-c2x35842012": {
+   "sku": "SOU3300TX2",
+   "slug": "sou3300tx2",
+   "tipo": "sucesor"
+  },
+  "/horno-electrico-multifuncion-advantium-120v-30-76-cm-marca-cafe-modelo-csb913p2ns1-color-acero-inoxi-c2x32369909": {
+   "sku": "CTS90DP2NS1",
+   "slug": "cts90dp2ns1",
+   "tipo": "similar"
+  },
+  "/horno-gas-31-80-cm-marca-tecnolam-modelo-te80geplusx-color-acero-inoxidable-c2x19221702": {
+   "sku": "TE75GAS.AC",
+   "slug": "te75gas.ac",
+   "tipo": "similar"
+  },
+  "/microondas-combinado-24-60-cm-marca-smeg-modelo-sf4390mcxk-color-acero-inoxidable-c2x40166583": {
+   "marca": "smeg"
+  },
+  "/microondas-multifuncion-30-76-cm-marca-electrolux-icon-modelo-embs2411ab-color-acero-inoxidable-c2x37330685": {
+   "sku": "EMBS2411BB",
+   "slug": "embs2411bb",
+   "tipo": "sucesor"
+  },
+  "/parrilla-gas-36-90-cm-marca-io-mabe-modelo-io96ti0-color-acero-inoxidable-c2x34599243": {
+   "sku": "PIO96KMTI0",
+   "slug": "pio96kmti0",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-lugano-36-90-cm-marca-elica-modelo-prf01443099a-color-acero-inoxidable-1170-usd-c2x41194120": {
+   "sku": "PRF0142453A",
+   "slug": "prf0142453a",
+   "tipo": "similar"
+  },
+  "/campana-hood-empotrable-31-80-cm-marca-mabe-modelo-cm8041si-color-acero-inoxidable-c2x25113899": {
+   "sku": "CM8041AI",
+   "slug": "cm8041ai",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-techo-boxin-plus-24-60-cm-marca-elica-modelo-prf0097795a-color-acero-inoxidable-739-usd-c2x41152999": {
+   "sku": "PRF0097676A",
+   "slug": "prf0097676a",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-cafe-modelo-cdt845p3nd1-color-negro-mate-2649-usd-c2x41037514": {
+   "sku": "CDT858P3VD1",
+   "slug": "cdt858p3vd1",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-viking-30-vec530-298584-usd-c2x19221953": {
+   "sku": "VECU53616BSB",
+   "slug": "vecu53616bsb",
+   "tipo": "similar"
+  },
+  "/refrigerador-columna-30-76-cm-marca-gaggenau-modelo-rc472705-color-acero-inoxidable-19457-usd-10-202-c2x40040490": {
+   "sku": "RVC477790",
+   "slug": "rvc477790",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-para-revestir-filo-36-90-cm-marca-elica-modelo-prf0025028-color-acero-inoxidable-11-c2x36039925": {
+   "sku": "PRF0095073A",
+   "slug": "prf0095073a",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-dem7673cfix4-color-acero-inoxidable-c2x34396661": {
+   "sku": "EM7660CFIX3",
+   "slug": "em7660cfix3",
+   "tipo": "similar"
+  },
+  "/estufa-gas-de-piso-30-76-cm-marca-io-mabe-modelo-io900fix0-color-acero-inoxidable-c2x35641124": {
+   "sku": "IO940TS0",
+   "slug": "io940ts0",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-smeg-modelo-fmiu330x-color-acero-inoxidable-c2x34906332": {
+   "sku": "FMIU330XT1",
+   "slug": "fmiu330xt1",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-duplex-side-by-side-36-90-cm-marca-whirlpool-modelo-wd1006s-color-acero-inoxidable-09-2-c2x28268627": {
+   "sku": "WD1600S",
+   "slug": "wd1600s",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-whirlpool-modelo-wrf535swhz-color-acero-inoxidable-c2x39795302": {
+   "sku": "WRMF3636RV",
+   "slug": "wrmf3636rv",
+   "tipo": "similar"
+  },
+  "/secadora-electrica-24-60-cm-marca-bosch-modelo-wtg86403uc-color-blanco-2217-usd-c2x37454802": {
+   "sku": "WPA12100UC",
+   "slug": "wpa12100uc",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-profesional-48-120-cm-marca-monogram-modelo-zv48tsfss-color-acero-inoxidable-c2x40541310": {
+   "sku": "ZVW1480SPSS",
+   "slug": "zvw1480spss",
+   "tipo": "similar"
+  },
+  "/campana-inserto-para-revestir-29-73-cm-marca-teka-modelo-total-gfh-73-inox-color-acero-inoxidable-c2x26523330": {
+   "sku": "40446712",
+   "slug": "40446712",
+   "tipo": "similar"
+  },
+  "/cava-de-vinos-22-57-cm-marca-frigidaire-classic-modelo-ffwc3822qs-color-acero-inoxidable-c2x35403624": {
+   "sku": "FRWW4543AS",
+   "slug": "frww4543as",
+   "tipo": "similar"
+  },
+  "/horno-electrico-empotrable-24-60-cm-marca-io-mabe-modelo-io6056hewi0-color-acero-inoxidable-c2x35659034": {
+   "sku": "IO6056HEWI1",
+   "slug": "io6056hewi1",
+   "tipo": "sucesor"
+  },
+  "/horno-gas-24-60-cm-marca-teka-modelo-maestro-hlb-7600-g-st-color-gris-c2x34697584": {
+   "sku": "111050009",
+   "slug": "111050009",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-ge-profile-modelo-plv1817xss-color-acero-inoxidable-c2x19221327": {
+   "marca": "ge-profile"
+  },
+  "/mezcladora-monomando-marca-tecnolam-modelo-tec534negro-oro-color-negro-c2x35816096": {
+   "sku": "TEC546NEGRO",
+   "slug": "tec546negro",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-kitchenaid-modelo-kcgs956ess-color-acero-inoxidable-c2x19223785": {
+   "sku": "KCGS256KSS",
+   "slug": "kcgs256kss",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-ge-profile-modelo-pnm25fskcss-color-acero-inoxidable-c2x34691883": {
+   "sku": "PFF27JYRFFS",
+   "slug": "pff27jyrffs",
+   "tipo": "similar"
+  },
+  "/asador-ahumador-de-carbon-lp-19-broilking-modelo-keg2000-c2x41308920": {
+   "sku": "420150",
+   "slug": "420150",
+   "tipo": "similar"
+  },
+  "/cava-de-vino-bajo-cubierta-24-60-cm-marca-viking-modelo-vuwc524gss-color-acero-inoxidable-8568-usd-c2x40032990": {
+   "marca": "viking"
+  },
+  "/microondas-combinado-24-60-cm-marca-smeg-modelo-sf4604wmcnrk-color-negro-c2x34897177": {
+   "marca": "smeg"
+  },
+  "/minisplit-inverter-marca-mabe-modelo-mmi36hdbwcaaxme8-color-blanco-c2x36081562": {
+   "sku": "MMI36HDBWCA32ME1",
+   "slug": "mmi36hdbwca32me1",
+   "tipo": "similar"
+  },
+  "/refrigerador-duplex-side-by-side-36-90-cm-marca-subzero-modelo-bi-36s-s-color-acero-inoxidable-15033-c2x19220864": {
+   "marca": "sub-zero"
+  },
+  "/refrigerador-duplex-side-by-side-panelable-empotrable-48-120-cm-marca-kitchenaid-modelo-kbsn608epa-c-c2x19223834": {
+   "sku": "KBSN748SPA",
+   "slug": "kbsn748spa",
+   "tipo": "similar"
+  },
+  "/refrigerador-side-by-side-empotrable-48-120-cm-marca-kitchenaid-modelo-kbsn708mps-color-acero-inoxid-c2x19223799": {
+   "sku": "KBSN748SPS",
+   "slug": "kbsn748sps",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-tipo-repisa-48-120-cm-220v-marca-falmec-mod-shelf-color-negro-mate-desde-3177-usd-c2x41061769": {
+   "marca": "falmec"
+  },
+  "/centro-de-bebidas-free-standing-24-60-cm-marca-monogram-modelo-zdbr240nbs-color-acero-inoxidable-398-c2x24998830": {
+   "marca": "monogram"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-io-mabe-modelo-io8077getii1-color-acero-inoxidabl-c2x34613341": {
+   "sku": "IO8061GETSS0",
+   "slug": "io8061getss0",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-all-gas-30-76-cm-marca-monogram-modelo-zgp304ntss-color-acero-inoxidable-7399-usd-c2x35875307": {
+   "marca": "monogram"
+  },
+  "/fabrica-de-hielos-sin-bomba-scotsman-15-38-cm-50-lbs-sccg50-panelable-79286-usd-c2x19220503": {
+   "sku": "SRCP065A-1SU",
+   "slug": "srcp065a-1su",
+   "tipo": "similar"
+  },
+  "/frigobar-auto-clasico-fiat-500-49-124-cm-marca-smeg-modelo-smeg500rdus-color-rojo-2025-06-c2x34972124": {
+   "marca": "smeg"
+  },
+  "/mezcladora-monomando-extraible-tipo-telefono-37x26cm-marca-kele-modelo-kb90261-acabado-acero-inoxida-c2x35770663": {
+   "marca": "kele-master-sinks"
+  },
+  "/microcampana-30-76-cm-marca-frigidaire-pro-modelo-fpbm3077rf-color-acero-inoxidable-c2x35403406": {
+   "sku": "PMOS1980AF",
+   "slug": "pmos1980af",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-electrolux-icon-modelo-e36gc76prs-color-acero-inoxidable-c2x25034339": {
+   "marca": "electrolux"
+  },
+  "/parrilla-gas-empotrable-24-60-cm-marca-mabe-modelo-pmi6004i-color-acero-inoxidable-c2x34507699": {
+   "sku": "PMI6044PA0",
+   "slug": "pmi6044pa0",
+   "tipo": "similar"
+  },
+  "/parrilla-induccion-36-90-cm-marca-cafe-modelo-chp95362mss-color-gris-3899-usd-c2x32357992": {
+   "sku": "CHP90362TSS",
+   "slug": "chp90362tss",
+   "tipo": "similar"
+  },
+  "/parrilla-modular-tipo-asador-wolf-15-38-cm-ig15-s-222952-usd-c2x19222576": {
+   "marca": "wolf"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-cafe-modelo-cwe19sp2nd9-color-acero-inoxidable-09-2025-c2x41129873": {
+   "sku": "CWE19SP2NS9",
+   "slug": "cwe19sp2ns9",
+   "tipo": "sucesor"
+  },
+  "/estufa-electrica-slide-in-30-76-cm-marca-whirlpool-modelo-wee750h0hzcolor-acero-inoxidable-c2x40457051": {
+   "sku": "WEE750H0HZ",
+   "slug": "wee750h0hz",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-mabe-modelo-emc80170bb1-color-blanco-c2x34402718": {
+   "sku": "EMC80170S0",
+   "slug": "emc80170s0",
+   "tipo": "similar"
+  },
+  "/fabrica-de-hielos-con-bomba-scotsman-15-38-cm-60-lbs-scn60pa-panelable-853412-usd-c2x19220755": {
+   "sku": "SRCP065A-1SU",
+   "slug": "srcp065a-1su",
+   "tipo": "similar"
+  },
+  "/horno-electrico-de-mesa-24-60-cm-marca-wolf-modelo-icbwgco150s-mx-color-acero-inoxidable-c2x31754801": {
+   "marca": "wolf"
+  },
+  "/horno-electrico-maestro-pizza-24-60-cm-marca-teka-modelo-maestro-hlb-85-g1-p-bm-maestro-pizza-color-c2x40869160": {
+   "sku": "111000098",
+   "slug": "111000098",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-cafe-modelo-cdt845p4nw2-color-blanco-mate-2499-usd-c2x41039139": {
+   "sku": "CDT858P4VW2",
+   "slug": "cdt858p4vw2",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-profesional-53x22cm-marca-kele-modelo-kb90260-bl-ai-acabado-acero-inoxidable-c2x35770640": {
+   "sku": "KSS1230",
+   "slug": "kss1230",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-profesional-36-90-cm-marca-viking-modelo-vrt5366bsslp-color-acero-inoxidable-6862-usd-c2x38794941": {
+   "sku": "VRT53646BSSLP",
+   "slug": "vrt53646bsslp",
+   "tipo": "similar"
+  },
+  "/tarja-1-tina-21-53-cm-con-llave-drenaje-y-dispensador-de-jabon-marca-coyote-modelo-c1sinkf21-color-a-c2x38374476": {
+   "sku": "C1SINK1618",
+   "slug": "c1sink1618",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-io-mabe-modelo-io8085gegi1-color-acero-inoxidable-c2x35641046": {
+   "sku": "IO8084GETSS0",
+   "slug": "io8084getss0",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-teka-modelo-total-emgg-8665-s-rx-color-acero-inox-c2x32131435": {
+   "sku": "111570013",
+   "slug": "111570013",
+   "tipo": "similar"
+  },
+  "/refrigerador-bottom-freezer-28-70-cm-marca-smeg-modelo-fab38urpg-color-verde-pastel-c2x34964542": {
+   "sku": "FA490URX",
+   "slug": "fa490urx",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-counterdepth-marca-smeg-modelo-ft171x7-color-acero-inox-c2x28537151": {
+   "sku": "FQ55UFX",
+   "slug": "fq55ufx",
+   "tipo": "similar"
+  },
+  "/campana-pared-36-90-cm-marca-mabe-modelo-cmp9002i-color-acero-inoxidable-c2x35705082": {
+   "sku": "CM9013P0I",
+   "slug": "cm9013p0i",
+   "tipo": "similar"
+  },
+  "/cava-de-vino-free-standing-24-60-cm-marca-monogram-modelo-zdwr240hbs-color-acero-inoxidable-usd-4656-c2x38773789": {
+   "marca": "monogram"
+  },
+  "/centro-de-bebidas-y-cava-de-vinos-24-60-cm-marca-elica-modelo-prf017367-color-acero-inoxidable-1974-c2x38786210": {
+   "sku": "PRF0173671",
+   "slug": "prf0173671",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-em7630bapb1-color-blanco-c2x35839943": {
+   "sku": "EM7630BAPN2",
+   "slug": "em7630bapn2",
+   "tipo": "sucesor"
+  },
+  "/estufa-profesional-wolf-48-120-cm-df486g-acero-inoxidable-1875800-usd-c2x19221715": {
+   "sku": "DF48650C/S/P",
+   "slug": "df48650c-s-p",
+   "tipo": "similar"
+  },
+  "/hielera-de-cajon-26-67-cm-marca-coyote-modelo-cpoc-color-acero-inoxidable-1749-usd-09-2025-c2x38374618": {
+   "sku": "C3-CPOC",
+   "slug": "c3-cpoc",
+   "tipo": "similar"
+  },
+  "/minisplit-inverter-marca-mabe-modelo-mmi18hdbwca6mi8-color-blanco-c2x34576943": {
+   "sku": "MMI18HDBWCA32ME2",
+   "slug": "mmi18hdbwca32me2",
+   "tipo": "similar"
+  },
+  "/refrigerador-28-70-cm-marca-mabe-modelo-rms400iamrp0-color-negro-c2x35839793": {
+   "sku": "RMS400IAMRM0",
+   "slug": "rms400iamrm0",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-alto-all-refrigerator-36-90-cm-marca-subzero-modelo-it-36rid-color-acero-inoxidable-138-c2x33206843": {
+   "marca": "sub-zero"
+  },
+  "/refrigerador-duplex-side-by-side-empotrable-48-120-cm-marca-kitchenaid-modelo-kbsn708mps-color-acero-c2x19223799": {
+   "sku": "KBSN748SPS",
+   "slug": "kbsn748sps",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-ge-profile-modelo-pfm25lencds-color-acero-inoxidable-dark-c2x34721553": {
+   "sku": "PNF25FYRCFS",
+   "slug": "pnf25fyrcfs",
+   "tipo": "similar"
+  },
+  "/cava-de-vino-free-standing-24-60-cm-marca-monogram-modelo-zdwr240nbs-color-acero-inoxidable-6278-usd-c2x33972917": {
+   "marca": "monogram"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-wem7643cfis0-color-plata-mercury-c2x37372968": {
+   "sku": "EM7620BAIS2",
+   "slug": "em7620bais2",
+   "tipo": "similar"
+  },
+  "/estufa-electrica-de-piso-30-76-cm-marca-whirlpool-modelo-wfe515s0js-color-gris-c2x39789111": {
+   "sku": "WFES3530RB",
+   "slug": "wfes3530rb",
+   "tipo": "similar"
+  },
+  "/horno-electrico-30-76-cm-marca-maytag-modelo-mew9530fz-color-acero-inoxidable-c2x28866024": {
+   "sku": "MOES6030LZ",
+   "slug": "moes6030lz",
+   "tipo": "similar"
+  },
+  "/lavadora-automatica-28-70-cm-marca-mabe-modelo-lmh70203wdab1-color-silver-c2x35740605": {
+   "sku": "LMH74201WDAB0",
+   "slug": "lmh74201wdab0",
+   "tipo": "similar"
+  },
+  "/minisplit-inverter-marca-mabe-modelo-mmi12habwcame9-color-blanco-c2x36081616": {
+   "sku": "MMI12HABWCA32BME2",
+   "slug": "mmi12habwca32bme2",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-36-90-cm-marca-frigidaire-pro-modelo-fpec3677rf-color-negro-c2x19221769": {
+   "marca": "frigidaire"
+  },
+  "/refrigerador-bottom-freezer-panelable-36-90-cm-marca-monogram-modelo-zic360nnrh-14899-usd-c2x25005251": {
+   "sku": "ZIC363IPVLH",
+   "slug": "zic363ipvlh",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-cafe-modelo-cfe28tp3md1-color-negro-6999-usd-c2x32356914": {
+   "marca": "cafe"
+  },
+  "/secadora-electrica-29-75-cm-marca-mabe-modelo-sme47n5msbbp0-color-blanca-c2x34584370": {
+   "sku": "SME47N5MSBBT0",
+   "slug": "sme47n5msbbt0",
+   "tipo": "sucesor"
+  },
+  "/asador-grill-con-carrito-28-71-cm-marca-coyote-modelo-c1c28ng-fs-color-acero-inoxidable-3029-usd-c2x37482429": {
+   "sku": "C2P28-FS",
+   "slug": "c2p28-fs",
+   "tipo": "similar"
+  },
+  "/centro-de-bebidas-panelable-24-60-cm-marca-subzero-modelo-uc-24bg-o-color-acero-inoxidable-347884-us-c2x33341835": {
+   "sku": "DEU2450BG/R",
+   "slug": "deu2450bg-r",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-cem7640bapn2-color-negro-2025-12-c2x35734811": {
+   "sku": "EM7620BAPN2",
+   "slug": "em7620bapn2",
+   "tipo": "similar"
+  },
+  "/estufa-electrica-30-76-cm-marca-kitchenaid-modelo-kseb900ess-color-acero-inoxidable-c2x19223718": {
+   "sku": "KSES530SPS",
+   "slug": "kses530sps",
+   "tipo": "similar"
+  },
+  "/horno-doble-horno-conveccion-microondas-multifuncion-con-airfry-30-76-cm-marca-kitchen-aid-modelo-ko-c2x19220918": {
+   "sku": "KOEC530PPS",
+   "slug": "koec530pps",
+   "tipo": "similar"
+  },
+  "/horno-electrico-multifuncion-advantium-30-76-cm-marca-cafe-modelo-csb913p2ns1-color-acero-inoxidable-c2x32369909": {
+   "sku": "CTS90DP2NS1",
+   "slug": "cts90dp2ns1",
+   "tipo": "similar"
+  },
+  "/horno-gas-empotrable-24-60-cm-marca-io-mabe-modelo-io6032hgwd0-color-acero-inoxidable-c2x19221655": {
+   "sku": "IO6032HGWD1",
+   "slug": "io6032hgwd1",
+   "tipo": "sucesor"
+  },
+  "/horno-gas-empotrable-24-60-cm-marca-io-mabe-modelo-io6062hgwi0-color-acero-inoxidable-c2x25082137": {
+   "sku": "IO6062HGWI1",
+   "slug": "io6062hgwi1",
+   "tipo": "sucesor"
+  },
+  "/horno-vapor-con-conveccion-wolf-30-cso30te-s-th-849500-usd-c2x19220827": {
+   "sku": "CSO3050TE/S/T",
+   "slug": "cso3050te-s-t",
+   "tipo": "similar"
+  },
+  "/horno-vapor-con-conveccion-wolf-30-cso30tm-s-th-852300-usd-c2x19221013": {
+   "sku": "CSO3050TE/S/T",
+   "slug": "cso3050te-s-t",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-con-extraible-tipo-telefono-kele-42x24cm-modelokss1231-bk-acabado-acero-inoxida-c2x32286516": {
+   "marca": "kele-master-sinks"
+  },
+  "/mezcladora-monomando-profesional-70x32cm-marca-kele-modelo-kss1636-acabado-acero-inoxidable-c2x28669109": {
+   "sku": "KSS1637",
+   "slug": "kss1637",
+   "tipo": "similar"
+  },
+  "/microondas-grill-24-60-cm-marca-smeg-modelo-s45mxk-color-acero-inoxidable-c2x35853448": {
+   "marca": "smeg"
+  },
+  "/microondas-multifuncion-30-76-cm-marca-electrolux-icon-modelo-e30mo65gss-color-acero-inoxidable-c2x19221064": {
+   "marca": "electrolux"
+  },
+  "/refrigerador-24-60-cm-marca-mabe-modelo-rma1130ymfe0-color-grafito-c2x25258719": {
+   "sku": "RMA300FXMRQ0",
+   "slug": "rma300fxmrq0",
+   "tipo": "similar"
+  },
+  "/refrigerador-30-76-cm-marca-mabe-modelo-rmt510rymrp0-color-negro-inoxidable-c2x35990118": {
+   "marca": "mabe"
+  },
+  "/refrigerador-bottom-mount-30-76-cm-marca-gaggenau-modelo-rb472705-color-acero-inoxidable-18356-usd-c2x40036740": {
+   "sku": "RVB477790",
+   "slug": "rvb477790",
+   "tipo": "similar"
+  },
+  "/tarja-2-tinas-submontar-o-empotrar-marca-kele-modelo-khd4720-color-acero-inoxidable-c2x19220429": {
+   "sku": "KHD3319A",
+   "slug": "khd3319a",
+   "tipo": "similar"
+  },
+  "/asador-28-71-cm-marca-coyote-modelo-c1c28lp-color-acero-inoxidable-2552-usd-c2x37482295": {
+   "sku": "C2P28",
+   "slug": "c2p28",
+   "tipo": "similar"
+  },
+  "/campana-de-isla-48-120-cm-marca-falmec-modelo-levante-color-blanco-o-negro-4789-usd-2025-06-c2x36291132": {
+   "sku": "Levante Blanco",
+   "slug": "levante-blanco",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-bolsena-36-90-cm-marca-elica-modelo-prf0137361-color-acero-inoxidble-925-usd-c2x41197269": {
+   "sku": "PRF0137788A",
+   "slug": "prf0137788a",
+   "tipo": "similar"
+  },
+  "/campana-hood-pared-profesional-48-120-cm-marca-monogram-modelo-zv48rsfss-color-acero-inoxidable-c2x19219978": {
+   "sku": "ZVW1480SPSS",
+   "slug": "zvw1480spss",
+   "tipo": "similar"
+  },
+  "/centro-de-bebidas-y-cava-de-vinos-24-60-cm-marca-elica-modelo-prf017367-color-acero-inoxidable-1839-c2x38786210": {
+   "sku": "PRF0173671",
+   "slug": "prf0173671",
+   "tipo": "similar"
+  },
+  "/estufa-electrica-30-76-cm-marca-kitchenaid-modelo-kseb900ess-color-acero-inoxidable-2025-12-c2x19223718": {
+   "sku": "KSES530SPS",
+   "slug": "kses530sps",
+   "tipo": "similar"
+  },
+  "/estufa-gas-profesional-36-90-cm-marca-bertazzoni-modelo-prof366gasgit-color-amarillo-9146-usd-c2x37356271": {
+   "sku": "PRO366BCFGMXT",
+   "slug": "pro366bcfgmxt",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-all-gas-freestanding-viking-48-120-cm-sealed-burner-range-vgcc548-6g-1511400-c2x19222087": {
+   "sku": "VGIC54828BSSLP",
+   "slug": "vgic54828bsslp",
+   "tipo": "similar"
+  },
+  "/fabrica-de-hielos-con-bomba-panelable-15-38-cm-marca-scotsman-modelo-dce33pa-1ssd-4066-usd-c2x19220707": {
+   "sku": "SRCP065A-1SU",
+   "slug": "srcp065a-1su",
+   "tipo": "similar"
+  },
+  "/fabrica-de-hielos-con-bomba-scotsman-1487-30-lbs-sccp30-483024-usd-c2x19220923": {
+   "marca": "scotsman"
+  },
+  "/fabrica-de-hielos-para-exterior-viking-15-fgim515-6965-usd-c2x19221433": {
+   "marca": "viking"
+  },
+  "/horno-electrico-conveccion-30-76-cm-marca-kitchenaid-modelo-kose500ebs-color-negro-inoxidable-c2x26656178": {
+   "sku": "KOES730SBE",
+   "slug": "koes730sbe",
+   "tipo": "similar"
+  },
+  "/horno-electrico-multifuncion-microondas-24-60-cm-marca-teka-modelo-maestro-hlc-8440-c-st-color-gris-c2x34698420": {
+   "sku": "111000098",
+   "slug": "111000098",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-ge-profile-modelo-gdf650smjes-color-acero-inoxidable-c2x35956700": {
+   "marca": "ge-profile"
+  },
+  "/mezcladora-monomando-marca-eclipse-modelo-ea-64-ng-color-negro-inoxidable-214-usd-c2x36082759": {
+   "sku": "EA 62C NG",
+   "slug": "ea-62c-ng",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-maytag-modelo-7umc5225gz-color-acero-inoxidable-c2x28997455": {
+   "sku": "MMCS5022PZ",
+   "slug": "mmcs5022pz",
+   "tipo": "similar"
+  },
+  "/microondas-grill-24-60-cm-marca-smeg-modelo-sf4301mxk-color-acero-inoxidable-c2x28463384": {
+   "marca": "smeg"
+  },
+  "/parrilla-electrica-vitroceramica-36-90-cm-marca-monogram-modelo-zeu36rsjss-color-negro-3949-usd-c2x24986980": {
+   "sku": "ZHU36RDTBB",
+   "slug": "zhu36rdtbb",
+   "tipo": "similar"
+  },
+  "/refrigerador-22-56-cm-marca-mabe-modelo-rma0821vmxa0-color-menta-c2x34521462": {
+   "sku": "RMA250FYMRX0",
+   "slug": "rma250fymrx0",
+   "tipo": "similar"
+  },
+  "/refrigerador-duplex-side-by-side-empotrable-42-105-cm-marca-kitchenaid-modelo-kbsd602ess-color-acero-c2x19223796": {
+   "sku": "KBSD742SPS",
+   "slug": "kbsd742sps",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-ge-profile-modelo-pyf19jyrffscolor-acero-inoxidable-c2x27321427": {
+   "sku": "PYF19JYRFFS",
+   "slug": "pyf19jyrffs",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-cafe-modelo-cfe28tp4mw2-color-blanco-7999-usd-c2x32356917": {
+   "marca": "cafe"
+  },
+  "/refrigerador-french-door-bottom-freezer-36-90-cm-marca-kitchenaid-modelo-krfc704fss-color-acero-inox-c2x28892755": {
+   "sku": "KRFC136TPS",
+   "slug": "krfc136tps",
+   "tipo": "similar"
+  },
+  "/tarja-1-tina-submontar-28-71-cm-marca-smeg-modelo-vstr71cux-color-copper-c2x34897207": {
+   "sku": "VSTQ72-2",
+   "slug": "vstq72-2",
+   "tipo": "similar"
+  },
+  "/asador-gas-natural-32-82-cm-marca-broil-king-modelo-imperial-s-490-ng-color-acero-inoxidable-c2x35937160": {
+   "sku": "885717",
+   "slug": "885717",
+   "tipo": "similar"
+  },
+  "/cafetera-empotrable-24-60-cm-marca-bosch-modelo-bcm8450uc-color-acero-inoxidable-7202-usd-09-2025-c2x37454807": {
+   "sku": "BCM8451UC",
+   "slug": "bcm8451uc",
+   "tipo": "similar"
+  },
+  "/cafetera-empotrable-24-60-cm-marca-teka-modelo-maestro-clc-85-g1-gm-bm-color-negro-c2x40877117": {
+   "sku": "111630008",
+   "slug": "111630008",
+   "tipo": "similar"
+  },
+  "/campana-bajo-mueble-30-76-cm-marca-tecnolam-modelo-atlasac76-color-acero-inoxidable-c2x38591474": {
+   "sku": "ALTAIR75.AC",
+   "slug": "altair75.ac",
+   "tipo": "similar"
+  },
+  "/campana-de-pared-para-revestir-palermo-73-cm-elica-acero-inox-prf0135457-48900-usd-c2x29088006": {
+   "sku": "PRF0135457B",
+   "slug": "prf0135457b",
+   "tipo": "similar"
+  },
+  "/campana-hood-pared-profesional-36-90-cm-marca-kitchenaid-modelo-kvwc956jss-color-acero-inoxidable-c2x31527477": {
+   "sku": "KVWC956KSS",
+   "slug": "kvwc956kss",
+   "tipo": "similar"
+  },
+  "/centro-de-bebidas-22-55-cm-marca-frigidaire-classic-modelo-ffbc4622qs-color-acero-inoxidable-c2x19220925": {
+   "sku": "FRYB4623AS",
+   "slug": "fryb4623as",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-electrica-self-clean-viking-30-vesc530-4b-961000-usd-c2x19222441": {
+   "sku": "VER53044BSS",
+   "slug": "ver53044bss",
+   "tipo": "similar"
+  },
+  "/horno-de-microondas-campana-maytag-20-p3-mmv4205ds-acero-inox-c2x19223945": {
+   "marca": "maytag"
+  },
+  "/lavadora-automatica-28-70-cm-marca-mabe-modelo-lmh72205wdab1-color-diamond-gray-c2x34591621": {
+   "sku": "LMH74201WDAB0",
+   "slug": "lmh74201wdab0",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-bosch-modelo-shv89pw73n-color-acero-inoxidable-3730-usd-c2x37478202": {
+   "sku": "SHV78CM3N",
+   "slug": "shv78cm3n",
+   "tipo": "similar"
+  },
+  "/llave-de-monomando-profesional-extraible-smeg-cromado-midr55cr-c2x37068098": {
+   "sku": "MID20MN",
+   "slug": "mid20mn",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-whirlpool-modelo-wmc30516hz-color-negro-c2x28983872": {
+   "sku": "WM1711D",
+   "slug": "wm1711d",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-vitroceramica-30-76-cm-marca-smeg-modelo-se384emtd-color-negro-c2x32294128": {
+   "sku": "SI2741D",
+   "slug": "si2741d",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-30-76-cm-marca-io-mabe-modelo-io75bg0-color-negro-c2x34599039": {
+   "sku": "PIO75KMNR0",
+   "slug": "pio75kmnr0",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-tecnolam-modelo-lg904htcix-color-acero-inoxidable-c2x33386673": {
+   "sku": "LG916.AC",
+   "slug": "lg916.ac",
+   "tipo": "similar"
+  },
+  "/parrilla-modular-2-quemadores-a-gas-wolf-15-38-cm-ct15g-s-c2x19222513": {
+   "marca": "wolf"
+  },
+  "/refrigerador-marca-thermador-36-para-empotrar-tipo-columna-modelot36ir905sp-panelable-16753-usd-10-2-c2x29108817": {
+   "sku": "T36IR100SP",
+   "slug": "t36ir100sp",
+   "tipo": "similar"
+  },
+  "/secadora-gas-29-74-cm-marca-whirlpool-modelo-7mwgd2150en-color-blanco-c2x36303435": {
+   "sku": "7MWGD2140JB",
+   "slug": "7mwgd2140jb",
+   "tipo": "similar"
+  },
+  "/tarja-1-tina-empotrable-marca-kele-modelo-kts1916-color-acero-inoxidable-c2x28678640": {
+   "sku": "KTS2116-P",
+   "slug": "kts2116-p",
+   "tipo": "similar"
+  },
+  "/asador-de-gas-40-102-cm-marca-blaze-grills-modelo-blz-5lte2-lp-ng-color-acero-inoxidable-4930-usd-c2x39681787": {
+   "sku": "BLZ-5LTE3",
+   "slug": "blz-5lte3",
+   "tipo": "similar"
+  },
+  "/cafetera-wolf-gourmet-modelo-wgcm100s-colorinox-c2x31759328": {
+   "marca": "wolf"
+  },
+  "/campana-de-pared-30-76-cm-marca-mabe-modelo-cm7618p2is-color-acero-inoxidable-con-cristal-c2x34450044": {
+   "sku": "CM7618PIW0",
+   "slug": "cm7618piw0",
+   "tipo": "similar"
+  },
+  "/centro-de-lavado-gas-natural-20-kg-marca-mabe-modelo-mcl2040gsbb0-color-blanco-c2x34571377": {
+   "sku": "MCL2440PSBB0",
+   "slug": "mcl2440psbb0",
+   "tipo": "similar"
+  },
+  "/congelador-thermador-36-t36if905sp-con-fabrica-de-hielos-interna-panel-ready-16075-usd-10-2025-c2x29116274": {
+   "sku": "T36IF100SP",
+   "slug": "t36if100sp",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-cem7640bapn2-color-negro-c2x35734811": {
+   "sku": "EM7620BAPN2",
+   "slug": "em7620bapn2",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-wem7631baib1-color-blanco-c2x37344355": {
+   "sku": "EM7620BAIS2",
+   "slug": "em7620bais2",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-para-empotrar-30-80-cm-marca-io-mabe-modelo-io8063gegss0-color-acero-inoxidable-2025-c2x41887456": {
+   "sku": "IO8061GETSS0",
+   "slug": "io8061getss0",
+   "tipo": "similar"
+  },
+  "/estufa-gas-piso-36-90-cm-marca-smeg-modelo-b91gmxi9-color-acero-inoxidable-c2x38493879": {
+   "sku": "B91GMX2",
+   "slug": "b91gmx2",
+   "tipo": "sucesor"
+  },
+  "/estufa-gas-profesional-36-90-cm-marca-bertazzoni-modelo-prof366gasxtlp-color-acero-inoxidable-6825-u-c2x37356298": {
+   "sku": "PRO366BCFGMXT",
+   "slug": "pro366bcfgmxt",
+   "tipo": "similar"
+  },
+  "/fabrica-de-hielo-tipo-nugget-para-exterior-con-bomba-de-drenaje-viking-fpni515-597516-usd-c2x19221611": {
+   "marca": "viking"
+  },
+  "/fabrica-de-hielos-scotsman-15-38-cm-60-lbs-scn60ga-panelable-79286-usd-c2x19220505": {
+   "sku": "SRCP065A-1SU",
+   "slug": "srcp065a-1su",
+   "tipo": "similar"
+  },
+  "/lavavajillas-24-60-cm-marca-thermador-modelo-dwhd560cfp-color-acero-inoxidable-2465-usd-c2x40424018": {
+   "sku": "DWHD640EFM",
+   "slug": "dwhd640efm",
+   "tipo": "similar"
+  },
+  "/lavavajillas-tina-inoxidable-viking-12-servicios-vdw302ss-232000-usd-c2x19219521": {
+   "sku": "VDWU724SS",
+   "slug": "vdwu724ss",
+   "tipo": "similar"
+  },
+  "/microondas-24-60-cm-marca-monogram-modelo-zeb1227slss-color-acero-inoxidable-1099-usd-c2x19221063": {
+   "marca": "monogram"
+  },
+  "/minisplit-inverter-marca-mabe-modelo-mmi12cdbwcame9-color-blanco-c2x36081590": {
+   "sku": "MMI12CDBWCA32BME2",
+   "slug": "mmi12cdbwca32bme2",
+   "tipo": "similar"
+  },
+  "/minisplit-tradicional-marca-mabe-modelo-mmt12cabwlcami8-color-blanco-c2x34577052": {
+   "sku": "MMT12CABWCA32BME1",
+   "slug": "mmt12cabwca32bme1",
+   "tipo": "similar"
+  },
+  "/parrilla-de-induccion-36-90-cm-marca-kitchenaid-modelo-kicu569xbl-color-negro-c2x19220537": {
+   "sku": "KCIG556JBL",
+   "slug": "kcig556jbl",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-24-60-cm-marca-tecnolam-modelo-bu614hfac-color-acero-inoxidable-c2x28304159": {
+   "sku": "FORZA604.AC",
+   "slug": "forza604.ac",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-28-70-cm-marca-tecnolam-modelo-vetro7041tcnx-color-negro-c2x33386674": {
+   "sku": "VETRO705.NE",
+   "slug": "vetro705.ne",
+   "tipo": "similar"
+  },
+  "/parrilla-gas-36-90-cm-marca-io-mabe-modelo-io95rg0-color-acero-inoxidable-c2x34618101": {
+   "sku": "PIO96KMTI0",
+   "slug": "pio96kmti0",
+   "tipo": "similar"
+  },
+  "/purificador-de-agua-bajo-tarja-3-etapas-marca-mabe-modelo-pmu003x1bb0-color-blanco-c2x37425619": {
+   "sku": "PMU001Z3SS0",
+   "slug": "pmu001z3ss0",
+   "tipo": "similar"
+  },
+  "/secadora-gas-28-70-cm-marca-whirlpool-modelo-7mwgd6621hc-color-gris-metalico-c2x36303870": {
+   "sku": "7MWGD6605MC",
+   "slug": "7mwgd6605mc",
+   "tipo": "similar"
+  },
+  "/tarja-2-tinas-submontar-81-x-52-marca-tecnolam-modelo-tec813x527r-color-acero-inoxidable-c2x36027246": {
+   "sku": "TEC819X470",
+   "slug": "tec819x470",
+   "tipo": "similar"
+  },
+  "/tarja-2-tinas-submontar-o-empotrar-marca-kele-modelo-khd3719a-gd-color-gold-c2x35999622": {
+   "sku": "KHD3719",
+   "slug": "khd3719",
+   "tipo": "similar"
+  },
+  "/triturador-de-desperdicios-10hp-marca-insinkerator-modelo-evolution-200-color-acero-inoxidable-834-u-c2x19224086": {
+   "sku": "EVOLUTION-PLUS-1000-SR-4-AS",
+   "slug": "evolution-plus-1000-sr-4-as",
+   "tipo": "similar"
+  },
+  "/campana-decorativa-de-isla-54-cm-falmec-modelo-sophie-color-antracita-cobre-antiguo-laton-antiguo-de-c2x40469645": {
+   "sku": "Sophie Antracita",
+   "slug": "sophie-antracita",
+   "tipo": "similar"
+  },
+  "/campana-hood-bajo-mueble-calabria-36-91-cm-marca-elica-modelo-prf014117a-color-acero-inoxidable-2133-c2x41169785": {
+   "sku": "PRF0142453A",
+   "slug": "prf0142453a",
+   "tipo": "similar"
+  },
+  "/campana-hood-pared-profesional-36-90-cm-marca-monogram-modelo-zv36rsfss-color-acero-inoxidable-c2x34483398": {
+   "sku": "ZVW1360SPSS",
+   "slug": "zvw1360spss",
+   "tipo": "similar"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-em7622baps1-color-plata-mercury-c2x35839941": {
+   "sku": "EM7622BAPS2",
+   "slug": "em7622baps2",
+   "tipo": "sucesor"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-wem7643cfis0-color-plata-mercury-2025-12-c2x37372968": {
+   "sku": "EM7620BAIS2",
+   "slug": "em7620bais2",
+   "tipo": "similar"
+  },
+  "/estufa-dual-profesional-wolf-60-150-cm-df606cg-acero-inoxidable-2397400-usd-c2x19221987": {
+   "sku": "DF60650F/S/P",
+   "slug": "df60650f-s-p",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-31-80-cm-marca-io-mabe-modelo-io8094getss0-color-acero-inoxidable-2025-12-c2x41902893": {
+   "sku": "IO8061GETSS0",
+   "slug": "io8061getss0",
+   "tipo": "similar"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-mabe-modelo-ma0c80500ci1-color-acero-inoxidable-c2x25103120": {
+   "sku": "MA0C80500CI3",
+   "slug": "ma0c80500ci3",
+   "tipo": "sucesor"
+  },
+  "/estufa-gas-empotrable-tipo-cassette-31-80-cm-marca-teka-modelo-easy-emgg-8660-s-rx-color-acero-inoxi-c2x32131437": {
+   "sku": "111570013",
+   "slug": "111570013",
+   "tipo": "similar"
+  },
+  "/estufa-gas-piso-36-90-cm-marca-teka-modelo-maestro-fs3rl966ggx-color-acero-inoxidable-c2x32131467": {
+   "sku": "40297050",
+   "slug": "40297050",
+   "tipo": "similar"
+  },
+  "/estufa-profesional-piso-48-120-cm-marca-smeg-modelo-cpf48ugmx-color-acero-inoxidable-c2x32326139": {
+   "sku": "SPR48UGMX",
+   "slug": "spr48ugmx",
+   "tipo": "similar"
+  },
+  "/fabrica-de-hielo-gourmet-15-38-cm-marca-thor-modelo-tim1501-color-acero-inox-2545-usd-09-2025-c2x42163869": {
+   "sku": "TIM15",
+   "slug": "tim15",
+   "tipo": "sucesor"
+  },
+  "/frigobar-auto-clasico-fiat-500-49-124-cm-marca-smeg-modelo-smeg500rdus-color-rojo-c2x34972124": {
+   "marca": "smeg"
+  },
+  "/horno-electrico-conveccion-30-76-cm-marca-kitchenaid-modelo-kose500ess-color-acero-inoxidable-c2x19220942": {
+   "sku": "KOES530SPS",
+   "slug": "koes530sps",
+   "tipo": "similar"
+  },
+  "/horno-gas-24-60-cm-marca-teka-modelo-total-hsb-756-g-ss-color-negro-c2x34698355": {
+   "sku": "111030006",
+   "slug": "111030006",
+   "tipo": "similar"
+  },
+  "/horno-gas-empotrable-24-60-cm-marca-io-mabe-modelo-io6056hgwi0-color-acero-inoxidable-c2x34599619": {
+   "sku": "IO6056HGWI1",
+   "slug": "io6056hgwi1",
+   "tipo": "sucesor"
+  },
+  "/lavadora-automatica-24-60-cm-marca-bosch-modelo-waw285h1uc-color-blanco-2805-usd-c2x37554197": {
+   "sku": "WGA14400UC",
+   "slug": "wga14400uc",
+   "tipo": "similar"
+  },
+  "/lavadora-automatica-28-70-cm-marca-mabe-modelo-lmh79104sbab0-color-blanco-c2x35984510": {
+   "sku": "LMH74201WDAB0",
+   "slug": "lmh74201wdab0",
+   "tipo": "similar"
+  },
+  "/lavavajillas-piso-24-60-cm-marca-smeg-modelo-lvs2124smx-color-silver-c2x28528378": {
+   "marca": "smeg"
+  },
+  "/lavavajillas-piso-24-60-cm-marca-teka-modelo-dw8-57-fim-codigo-40782127-color-panelable-2025-12-c2x42015922": {
+   "sku": "40782127",
+   "slug": "40782127",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-extraible-tipo-telefono-435x27cm-marca-kele-modelo-kss1232-acabado-acero-inoxid-c2x28662369": {
+   "sku": "KSS1230",
+   "slug": "kss1230",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-marca-tecnolam-modelo-tec534negro-oro-color-negro-c2x35816740": {
+   "sku": "TEC546NEGRO",
+   "slug": "tec546negro",
+   "tipo": "similar"
+  },
+  "/mezcladora-monomando-profesional-57x27cm-marca-kele-modelo-kb90221-ai-acabado-acero-inoxidable-c2x35770636": {
+   "sku": "KSS1230",
+   "slug": "kss1230",
+   "tipo": "similar"
+  },
+  "/microondas-20-51-cm-marca-whirlpool-modelo-wm1311ds-color-acero-inoxidable-c2x28983850": {
+   "sku": "WM1211D",
+   "slug": "wm1211d",
+   "tipo": "similar"
+  },
+  "/parrilla-de-induccion-36-90-cm-marca-smeg-modelo-si2m7953d-color-negro-c2x28448593": {
+   "sku": "SI2951D",
+   "slug": "si2951d",
+   "tipo": "similar"
+  },
+  "/parrilla-electrica-wolf-30-76-cm-ce304c-b-287000-usd-c2x19220526": {
+   "marca": "wolf"
+  },
+  "/refrigerador-24-60-cm-marca-smeg-x-porsche-modelo-fab28rdpcw6-color-carrara-white-10-2025-c2x42278641": {
+   "sku": "FAB28URBL3",
+   "slug": "fab28urbl3",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-36-90-cm-marca-bertazzoni-modelo-ref36fdfixnv-color-acero-inoxidable-5000-u-c2x37471137": {
+   "sku": "RFD36FZNX",
+   "slug": "rfd36fznx",
+   "tipo": "similar"
+  },
+  "/refrigerador-french-door-bottom-freezer-30-76-cm-marca-kitchenaid-modelo-7mkrff300ess-color-acero-in-c2x33736697": {
+   "sku": "7MKRFF300EBS",
+   "slug": "7mkrff300ebs",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-side-by-side-48-120-cm-marca-kitchenaid-modelo-kbsn708mps-color-acero-inoxidable-2025-1-c2x42217709": {
+   "sku": "KBSN748SPS",
+   "slug": "kbsn748sps",
+   "tipo": "similar"
+  },
+  "/tetera-o-hervidor-de-agua-marca-smeg-modelo-klf04pkus-color-rosa-pastel-c2x37076099": {
+   "sku": "KLF04PBUS",
+   "slug": "klf04pbus",
+   "tipo": "similar"
+  },
+  "/triturador-de-desperdicios-055hp-marca-insinkerator-modelo-56-color-negro-296-usd-c2x19224094": {
+   "marca": "insinkerator"
+  },
+  "/cafetera-empotrable-24-60-cm-marca-thermador-modelo-tcm24ps-color-acero-inoxidable-8507-usd-09-2025-c6x37569310": {
+   "sku": "TCM24PSN",
+   "slug": "tcm24psn",
+   "tipo": "sucesor"
+  },
+  "/cafetera-empotrable-24-60-cm-marca-thermador-modelo-tcm24ts-color-acero-inoxidable-7826-usd-10-2025-c6x37554449": {
+   "sku": "TCM24TSN",
+   "slug": "tcm24tsn",
+   "tipo": "sucesor"
+  },
+  "/cafetera-empotrable-24-60-cm-marca-wolf-modelo-ec2450te-color-acero-inoxidable-7280-usd-03-2026-c6x42685662": {
+   "sku": "EC2450TE/S",
+   "slug": "ec2450te-s",
+   "tipo": "sucesor"
+  },
+  "/cafetera-empotrable-30-76-cm-marca-wolf-modelo-ec3050pm-color-acero-inoxidable-7990-usd-03-2026-c6x42702062": {
+   "sku": "EC3050PM/S",
+   "slug": "ec3050pm-s",
+   "tipo": "sucesor"
+  },
+  "/cafetera-empotrable-30-76-cm-marca-wolf-modelo-ec3050te-color-acero-inoxidable-7990-usd-03-2026-c6x42702055": {
+   "sku": "EC3050TE/S",
+   "slug": "ec3050te-s",
+   "tipo": "sucesor"
+  },
+  "/cafetera-profesional-empotrable-30-76-cm-marca-wolf-modelo-ec3050pe-color-acero-inoxidable-7990-usd-c6x42702058": {
+   "sku": "EC3050PE/S",
+   "slug": "ec3050pe-s",
+   "tipo": "sucesor"
+  },
+  "/cafetera-tradicional-empotrable-30-76-cm-marca-wolf-modelo-ec3050tm-color-acero-inoxidable-7990-usd-c6x42702061": {
+   "sku": "EC3050TM/S",
+   "slug": "ec3050tm-s",
+   "tipo": "sucesor"
+  },
+  "/campana-de-pared-bajo-mueble-24-60-cm-marca-whirlpool-modelo-wh6010s-color-acero-inoxidable-c6x28765020": {
+   "sku": "WH6010SS",
+   "slug": "wh6010ss",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-down-draft-36-90-cm-marca-smeg-modelo-kdd90cne-color-negro-c6x28516487": {
+   "sku": "KDD90CNE2",
+   "slug": "kdd90cne2",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-empotrable-31-80-cm-marca-mabe-modelo-cm8041si-color-acero-inoxidable-c6x25113899": {
+   "sku": "CM8041AI",
+   "slug": "cm8041ai",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-isla-vavano-48-120-cm-marca-elica-modelo-prf0142551-color-acero-inoxidable-3051-usd-02-c6x29088610": {
+   "sku": "PRF0142551A",
+   "slug": "prf0142551a",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-pared-30-76-cm-marca-whirlpool-modelo-wh7610b-color-negro-c6x28773832": {
+   "sku": "WH7610BB",
+   "slug": "wh7610bb",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-pared-30-76-cm-marca-whirlpool-modelo-wh7610d-color-gris-acero-c6x19219788": {
+   "sku": "WH7610DD",
+   "slug": "wh7610dd",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-pared-31-80-cm-marca-whirlpool-modelo-wh8010d-color-gris-acero-c6x19219793": {
+   "sku": "WH8010DD",
+   "slug": "wh8010dd",
+   "tipo": "sucesor"
+  },
+  "/campana-hood-pared-31-80-cm-marca-whirlpool-modelo-wh8011s-color-gris-acero-c6x35861635": {
+   "sku": "WH8011SS",
+   "slug": "wh8011ss",
+   "tipo": "sucesor"
+  },
+  "/campana-pared-36-90-cm-marca-mabe-modelo-cm9018p2ds-color-black-slate-2025-12-c6x41822560": {
+   "sku": "CM9018P2I",
+   "slug": "cm9018p2i",
+   "tipo": "sucesor"
+  },
+  "/despachador-de-agua-de-mesa-marca-mabe-modelo-emm2pb-color-blanco-2025-12-c6x34577041": {
+   "sku": "EMM2PN",
+   "slug": "emm2pn",
+   "tipo": "sucesor"
+  },
+  "/despachador-de-agua-de-mesa-marca-mabe-modelo-emm2ps-color-silver-2025-12-c6x35729177": {
+   "sku": "EMM2PN",
+   "slug": "emm2pn",
+   "tipo": "sucesor"
+  },
+  "/despachador-de-agua-de-piso-marca-mabe-modelo-emdpccb1-color-blanco-2025-12-c6x34577045": {
+   "sku": "EMDPCCB3",
+   "slug": "emdpccb3",
+   "tipo": "sucesor"
+  },
+  "/estufa-de-piso-30-76-cm-marca-mabe-modelo-em7620bais12-color-plata-mercury-01-2026-c6x34403019": {
+   "sku": "EM7620BAIS2",
+   "slug": "em7620bais2",
+   "tipo": "sucesor"
+  },
+  "/estufa-dual-fuel-profesional-36-90-cm-marca-thermador-modelo-prd366whu-color-acero-inoxidable-19777-c6x37621078": {
+   "sku": "PRD366WGU",
+   "slug": "prd366wgu",
+   "tipo": "sucesor"
+  },
+  "/estufa-gas-piso-36-90-cm-marca-smeg-modelo-b91gmxi9-color-acero-inoxidable-c6x38493879": {
+   "sku": "B91GMX2",
+   "slug": "b91gmx2",
+   "tipo": "sucesor"
+  },
+  "/estufa-gas-profesional-36-90-cm-marca-thermador-modelo-prd366wg-color-acero-inoxidable-21564-usd-09-c6x37614620": {
+   "sku": "PRD366WGU",
+   "slug": "prd366wgu",
+   "tipo": "sucesor"
+  },
+  "/estufa-profesional-60-thermador-prd606wesg-6-quemadores-plancha-doble-horno-de-conveccion-y-vapor-ca-c6x29147334": {
+   "sku": "PRD606WEG",
+   "slug": "prd606weg",
+   "tipo": "sucesor"
+  },
+  "/fabrica-de-hielo-gourmet-15-38-cm-marca-thor-modelo-tim1501-color-acero-inox-2519-usd-04-2026-c6x42163869": {
+   "sku": "TIM15",
+   "slug": "tim15",
+   "tipo": "sucesor"
+  },
+  "/fabrica-de-hielos-puerta-de-acero-inoxidable-15-38-cm-marca-hoshizaki-modelo-am50baj-color-acero-ino-c6x39624364": {
+   "sku": "AM50BAK",
+   "slug": "am50bak",
+   "tipo": "sucesor"
+  },
+  "/horno-de-microondas-profesional-empotrable-16-cuft-30-76-cm-marca-wolf-modelo-mdd3050cm-color-acero-c6x42702008": {
+   "sku": "MDD3050CM/B/T",
+   "slug": "mdd3050cm-b-t",
+   "tipo": "sucesor"
+  },
+  "/horno-de-microondas-profesional-empotrable-30-76-cm-marca-wolf-modelo-mdd3050pm-color-acero-inoxidab-c6x42160088": {
+   "sku": "MDD3050PM/S/P",
+   "slug": "mdd3050pm-s-p",
+   "tipo": "sucesor"
+  },
+  "/horno-electrico-24-60-cm-marca-tecnolam-modelo-te75elettricplusac-color-cristal-negro-01-2026-c6x42518419": {
+   "sku": "TE75ELETTRICPLUS.NE",
+   "slug": "te75elettricplus.ne",
+   "tipo": "sucesor"
+  },
+  "/horno-gas-empotrable-24-60-cm-marca-io-mabe-modelo-io6056hgwi0-color-acero-inoxidable-c6x34599619": {
+   "sku": "IO6056HGWI1",
+   "slug": "io6056hgwi1",
+   "tipo": "sucesor"
+  },
+  "/horno-speed-oven-multifuncion-220v-linea-profesional-30-76-cm-marca-wolf-modelo-spo3050cm-color-negr-c6x42701750": {
+   "sku": "SPO3050CM/B/T",
+   "slug": "spo3050cm-b-t",
+   "tipo": "sucesor"
+  },
+  "/lavadora-automatica-28-70-cm-marca-mabe-modelo-lmh74201wdab1-color-silver-c6x34591668": {
+   "sku": "LMH74201WDAB0",
+   "slug": "lmh74201wdab0",
+   "tipo": "sucesor"
+  },
+  "/lavavajillas-24-60-cm-marca-cove-modelo-dw2450-color-acero-inoxidable-4810-usd-04-2026-c6x35875089": {
+   "sku": "DW2451",
+   "slug": "dw2451",
+   "tipo": "sucesor"
+  },
+  "/microondas-19-50-cm-marca-mabe-modelo-hmm09nj-color-negro-2025-12-c6x41899776": {
+   "sku": "HMM09NJ1",
+   "slug": "hmm09nj1",
+   "tipo": "sucesor"
+  },
+  "/microondas-30-76-cm-marca-bertazzoni-modelo-mo30stane-16-color-acero-inoxidable-1575-usd-05-2026-c6x37433802": {
+   "sku": "MO30STANE/24",
+   "slug": "mo30stane-24",
+   "tipo": "sucesor"
+  },
+  "/microondas-30-76-cm-marca-kitchenaid-modelo-kmbp100ess-color-acero-inoxidable-2025-12-c6x28945915": {
+   "sku": "KMBP100EBS",
+   "slug": "kmbp100ebs",
+   "tipo": "sucesor"
+  },
+  "/monomando-extraible-marca-smeg-modelo-md22dkx-color-dark-inoxidable-2025-07-c6x34972873": {
+   "sku": "MD22DKX1",
+   "slug": "md22dkx1",
+   "tipo": "sucesor"
+  },
+  "/parrilla-gas-36-90-cm-marca-smeg-modelo-pv695lcnr-color-negro-2026-02-c6x34896830": {
+   "sku": "PV695LCT",
+   "slug": "pv695lct",
+   "tipo": "sucesor"
+  },
+  "/parrilla-induccion-invisible-220v-2-zonas-de-coccion-marca-invisacook-modelo-8140-257-001b-instalaci-c6x42695582": {
+   "sku": "8140-257-001G",
+   "slug": "8140-257-001g",
+   "tipo": "sucesor"
+  },
+  "/parrilla-induccion-invisible-220v-3-zonas-de-coccion-77-cm-marca-invisacook-modelo-8140-257-001b-ins-c6x42695581": {
+   "sku": "8140-257-001G",
+   "slug": "8140-257-001g",
+   "tipo": "sucesor"
+  },
+  "/parrilla-induccion-invisible-220v-4-zonas-de-coccion-58-cm-marca-invisacook-modelo-8140-257-001b-ins-c6x42695580": {
+   "sku": "8140-257-001G",
+   "slug": "8140-257-001g",
+   "tipo": "sucesor"
+  },
+  "/parrilla-induccion-invisible-220v-5-zonas-de-coccion-36-90-cm-marca-invisacook-modelo-8150-256-001b-c6x42693208": {
+   "sku": "8150-256-001",
+   "slug": "8150-256-001",
+   "tipo": "sucesor"
+  },
+  "/parrilla-modular-electrica-vitroceramica-domino-12-30-cm-marca-smeg-modelo-se232td1-color-2025-06-ne-c6x35845755": {
+   "sku": "SE232TD2",
+   "slug": "se232td2",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-28-70-cm-marca-mabe-modelo-rme360pvmre0-color-grafito-2025-12-c6x34544033": {
+   "sku": "RME360PVMRM0",
+   "slug": "rme360pvmrm0",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-32-83-cm-marca-mabe-modelo-mtm482senss0-color-acero-inoxidable-01-2026-c6x42081086": {
+   "sku": "MTM482SENSS1",
+   "slug": "mtm482senss1",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-bottom-freezer-28-70-cm-marca-smeg-modelo-fa490uran-color-antracita-c6x38687749": {
+   "sku": "FA490URX",
+   "slug": "fa490urx",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-bottom-mount-french-door-36-90-cm-marca-subzero-modelo-cl3650ufd-color-panel-ready-1936-c6x32987679": {
+   "sku": "CL3650UFD/O",
+   "slug": "cl3650ufd-o",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-bottom-mount-french-door-42-105-cm-marca-subzero-modelo-cl4250ufd-color-panel-ready-205-c6x32994299": {
+   "sku": "CL4250UFD/O",
+   "slug": "cl4250ufd-o",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-french-door-32-83-cm-marca-cafe-modelo-cwe19sp2nd9-color-acero-inoxidable-04-2026-c6x41129873": {
+   "sku": "CWE19SP2NS9",
+   "slug": "cwe19sp2ns9",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-french-door-48-120-cm-marca-kitchenaid-modelo-kbsd708mss-color-acero-inoxidable-2025-12-c6x42051537": {
+   "sku": "KBSD708MPS",
+   "slug": "kbsd708mps",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-french-door-bottom-freezer-30-76-cm-marca-kitchenaid-modelo-7mkrff300ess-color-acero-in-c6x33736697": {
+   "sku": "7MKRFF300EBS",
+   "slug": "7mkrff300ebs",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-side-by-side-48-120-cm-marca-kitchenaid-modelo-kbsd708mbs-color-acero-inoxidable-2025-1-c6x42051668": {
+   "sku": "KBSD708MPS",
+   "slug": "kbsd708mps",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-side-by-side-empotrable-42-105-cm-marca-kitchenaid-modelo-kbsd702mps-color-acero-inox-2-c6x42038091": {
+   "sku": "KBSD702MSS",
+   "slug": "kbsd702mss",
+   "tipo": "sucesor"
+  },
+  "/refrigerador-side-by-side-empotrable-42-105-cm-marca-kitchenaid-modelo-kbsn702mps-color-acero-inox-2-c6x42038041": {
+   "sku": "KBSN702MPA",
+   "slug": "kbsn702mpa",
+   "tipo": "sucesor"
+  },
+  "/secadora-electrica-28-70-cm-marca-mabe-modelo-sme26n5mnbbp0-color-blanco-2025-12-c6x34583912": {
+   "sku": "SME26N5MNBBT0",
+   "slug": "sme26n5mnbbt0",
+   "tipo": "sucesor"
+  },
+  "/side-burner-sencillo-marca-coyote-modelo-c3sb-1249-usd-04-2026-c6x19222799": {
+   "sku": "C3SBLP",
+   "slug": "c3sblp",
+   "tipo": "sucesor"
+  },
+  "/tarja-1-tina-de-submontar-o-empotrar-marca-kele-modelo-khs3219ia-color-acero-inoxidable-04-2026-c6x28715207": {
+   "sku": "KHS3219",
+   "slug": "khs3219",
+   "tipo": "sucesor"
+  },
+  "/tarja-1-tina-submontar-o-empotrar-marca-kele-modelo-khs3219da-color-acero-inoxidable-04-2026-c6x32290188": {
+   "sku": "KHS3219",
+   "slug": "khs3219",
+   "tipo": "sucesor"
+  },
+  "/tarja-1-tina-submontar-o-empotrar-marca-kele-modelo-khs3220-color-acero-inoxidable-c6x19222747": {
+   "sku": "KHS3219",
+   "slug": "khs3219",
+   "tipo": "sucesor"
+  },
+  "/tostador-2-rebanadas-marca-smeg-x-porsche-modelo-tsf01pcwu-color-carrara-white-10-2025-c6x42278643": {
+   "sku": "TSF01PCWUS",
+   "slug": "tsf01pcwus",
+   "tipo": "sucesor"
+  },
+  "/trim-para-microondas-30-76-cm-marca-frigidaire-gallery-modelo-gmtk3068ad-color-acero-inoxidable-oscu-c6x40236118": {
+   "sku": "GMTK3068AF",
+   "slug": "gmtk3068af",
+   "tipo": "sucesor"
+  }
+ }
+}

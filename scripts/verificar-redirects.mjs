@@ -1,6 +1,7 @@
 // Verifica la migración OXATIS → sitio nuevo contra un servidor corriendo
 // (docs/PLAN-REDIRECTS-MIGRACION.md §7): cada URL vieja (sitemap de OXATIS +
-// páginas de GSC) debe responder 301 y su destino 200, en un solo salto.
+// páginas de GSC) debe responder 301 y su destino 200, en un solo salto, o 410
+// si es una línea que ya no se vende.
 //
 //   npm run build && node node_modules/next/dist/bin/next start -p 3107
 //   node scripts/verificar-redirects.mjs http://localhost:3107
@@ -56,11 +57,13 @@ await enParalelo(destinos, 6, async (d) => {
   }
 });
 
-const ok = (x) => (x.s === 301 || x.s === 308) ? destino.get(x.loc.split("#")[0]) === 200 : x.s === 200 && new URL(BASE + x.u).pathname === "/";
+// 410: línea que HOMEA ya no vende (scripts/build-redirects.mjs, LINEAS_BAJA). No es fallo.
+const baja = res.filter((x) => x.s === 410);
+const ok = (x) => x.s === 410 || ((x.s === 301 || x.s === 308) ? destino.get(x.loc.split("#")[0]) === 200 : x.s === 200 && new URL(BASE + x.u).pathname === "/");
 const fallos = res.filter((x) => !ok(x)).sort((a, b) => b.c - a.c);
 const conClics = fallos.filter((x) => x.c > 0);
 
-console.log(`${res.length} URLs viejas · ${destinos.length} destinos · ${res.length - fallos.length} OK · ${fallos.length} fallan (${conClics.length} con clics de GSC)`);
+console.log(`${res.length} URLs viejas · ${destinos.length} destinos · ${res.length - fallos.length} OK (${baja.length} dadas de baja con 410, ${baja.reduce((n, x) => n + x.c, 0)} clics) · ${fallos.length} fallan (${conClics.length} con clics de GSC)`);
 for (const x of fallos.slice(0, 60))
   console.log(`  ${String(x.c).padStart(5)} clics  ${x.s}  ${x.u.slice(0, 110)}${x.loc ? `  →  ${x.loc}  (${destino.get(x.loc.split("#")[0])})` : ""}`);
 process.exit(conClics.length ? 1 : 0);
