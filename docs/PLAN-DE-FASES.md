@@ -184,6 +184,13 @@ existe en ninguna herramienta.
 
 ### 3.5 Google Ads + rastreo de clicks (conversiones) ⭐ NUEVO
 *Cada clic relevante debe ser rastreable a la cuenta de Google de HOMEA.*
+- [ ] **Acceso de Claude a GA4 por API (pendiente de Carla, 2026-12-04).** En vez de exportar CSV a mano: cuenta de servicio de solo lectura con la **Google Analytics Data API**. Pasos de Carla:
+  1. console.cloud.google.com → proyecto nuevo `homea-analytics` → **APIs & Services → Library → Google Analytics Data API → Enable**.
+  2. **IAM & Admin → Service Accounts → Create service account** `claude-ga4-reader` (sin roles) → pestaña **Keys → Add key → JSON**.
+  3. Guardar la llave en `~/.config/homea/ga4-service-account.json` (**nunca dentro del repo**, es público).
+  4. GA4 → **Admin → Property access management → Add users** → correo de la cuenta de servicio (`…@homea-analytics.iam.gserviceaccount.com`), rol **Viewer**.
+  5. GA4 → **Admin → Property details** → pasar el **Property ID** a Claude.
+  Luego Claude: instalar `google-analytics-data`, script en `scripts/` que lea la llave de esa ruta y saque páginas de destino, fuentes de tráfico, páginas y eventos clave. Si Google bloquea la creación de llaves por política, usar otro método de acceso.
 - [ ] Crear/instalar **GA4** y vincularlo con **Google Ads** (import de conversiones).
 - [ ] Configurar **etiqueta de conversión de Google Ads** (gtag/`AW-XXXX`) en el front-end.
 - [ ] **Evento `whatsapp_click` → marcar como CONVERSIÓN** en GA4 e importarlo a Google Ads. *El disparo ya está cableado en el preview (`v2.js`): cada clic de WhatsApp empuja `whatsapp_click` a `dataLayer` y a `gtag` con `data-label` (`wa_float`, `wa_contacto_directo`). Solo falta inyectar GA4/Ads para que registre.*
