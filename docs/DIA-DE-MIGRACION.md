@@ -31,6 +31,18 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 3. **Variables de Vercel en Production** *(Carla, con guía)*: que existan `BANXICO_TOKEN`,
    `CRON_SECRET` y `SHOPIFY_STOREFRONT_API_TOKEN` (ver `PENDIENTES-CARRITO-SHOPIFY.md`).
    Opcional: `META_CAPI_TOKEN` (API de Conversiones de Meta).
+3b. **Compra de prueba real ANTES del día** *(juntos)*: el pago nunca se ha probado de punta a
+   punta con dinero real, y es lo único que puede fallar el día por configuración de Shopify
+   y no por código. En una máquina con `CHECKOUT_ABIERTO=1` y la contraseña de la tienda ya
+   escrita en el navegador (`lib/flags.ts`): Mi proyecto → Pagar → pagar una pieza barata en
+   MXN → reembolsar. Revisar:
+   - que Shopify Payments, o la pasarela que se use, esté activa y no en modo prueba;
+   - que haya tarifas de envío para todo México;
+   - que el IVA salga bien;
+   - que el precio cobrado sea el de la ficha. Riesgo de moneda: una pieza en USD no debe
+     cobrarse como si la cifra fueran pesos (`PENDIENTES-CARRITO-SHOPIFY.md` §5).
+   La app de Claude no tiene permiso para leer pagos, envíos ni pedidos en Shopify: esto se
+   ve en el panel.
 4. **Pasar `test` a `main` y revisar el sitio de producción** *(juntos)*: merge, despliegue en
    `homeawebsite.vercel.app` y QA de Fase 5 (búsqueda, filtros, Mi proyecto, pre-cotización,
    WhatsApp, móvil).
