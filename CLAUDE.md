@@ -80,6 +80,7 @@ Migramos de OXATIS → Next.js conservando el dominio `homea.mx`. El riesgo #1 e
 
 - `docs/PLAN-DE-FASES.md` — las 6 fases y su estado.
 - `docs/PLAYBOOK-MIGRACION-SEO.md` — checklist accionable de migración (la columna vertebral SEO).
+- `docs/DIA-DE-MIGRACION.md` — **paso a paso del día del cambio de dominio** (OXATIS → Vercel): antes, el día en orden, plan de regreso y las semanas después; incluye `checkout.homea.mx` para Shopify.
 - `docs/PLAN-REDIRECTS-MIGRACION.md` — plan de redirects 301 (estructura Google, reglas de mapeo, Tier 1–2).
 - `docs/PENDIENTES-CARRITO-SHOPIFY.md` — **qué falta para que el carrito hable de verdad con Shopify**: los 4 pendientes de configuración (token Headless, token Banxico, `CRON_SECRET`, quitar la contraseña de la tienda), el riesgo de moneda y cómo verificar cada uno. Leer ANTES de mergear o de dar por buena la integración.
 - `docs/PDFS-OXATIS-PENDIENTES.md` — PDFs en Shopify Files: §0 catálogos vigentes por marca (78/85 marcas con PDF publicado, cuáles faltan, qué borrar en Shopify; se limpian con `scripts/preparar-pdfs-marca.py`), los que esperan aprobación de Carla y los que ya murieron en OXATIS (con enlaces Wayback).

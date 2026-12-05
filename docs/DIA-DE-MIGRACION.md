@@ -1,0 +1,130 @@
+# Día de la migración: OXATIS → Vercel (www.homea.mx)
+
+> Paso a paso del cambio de dominio. Escrito el 2026-12-04 con lo que ya está conectado
+> (GA4, Google Ads, Pixel de Meta, Search Console, redirects). Quién lo hace: **Carla**,
+> **Claude** (con sus accesos o desde el Chrome de Carla, con ella presente) o **juntos**.
+> Detalle de cada pieza: `PLAN-DE-FASES.md` (Fase 3.5 y 5), `PLAN-REDIRECTS-MIGRACION.md`,
+> `PENDIENTES-CARRITO-SHOPIFY.md`.
+
+## Cómo queda armado
+
+| Dirección | Quién la sirve | Para qué |
+|---|---|---|
+| `www.homea.mx` | Vercel (este repo, rama `main`) | Todo el sitio: catálogo, fichas, guías, carrito "Mi proyecto" |
+| `homea.mx` | Vercel | Redirige a `www.homea.mx` |
+| `checkout.homea.mx` (nuevo) | Shopify | El pago y las cuentas de cliente. Es un **subdominio**, no un dominio nuevo: no se compra, se crea en GoDaddy |
+| `promociones.homea.mx` | Vercel (proyecto `homea-promociones`) | No cambia |
+| `homeashop.mx` | — | Deja de usarse (decisión Carla, 2026-12-04) |
+
+Por qué el subdominio: `www.homea.mx` lo sirve Vercel, pero el pago sigue ocurriendo en
+Shopify, que necesita un dominio propio conectado. Con un subdominio de homea.mx, GA4, Google
+Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cruzados.
+
+---
+
+## A. Antes del día (1 a 2 semanas)
+
+1. **Repo sin información delicada** *(Claude)*: borrar los Excel de `catalogo-shopify/` y
+   decidir qué hacer con el historial de git (PLAN Fase 4 y 5). El repo es público.
+2. **Cerrar la fuga de precios de promociones.homea.mx** *(Claude)*: sacar
+   `PRECIOS_CLAUDE_2026.xlsx`, `prices.json`, `*_rows.json` y los `.py` del deploy (PLAN Fase 5).
+3. **Variables de Vercel en Production** *(Carla, con guía)*: que existan `BANXICO_TOKEN`,
+   `CRON_SECRET` y `SHOPIFY_STOREFRONT_API_TOKEN` (ver `PENDIENTES-CARRITO-SHOPIFY.md`).
+   Opcional: `META_CAPI_TOKEN` (API de Conversiones de Meta).
+4. **Pasar `test` a `main` y revisar el sitio de producción** *(juntos)*: merge, despliegue en
+   `homeawebsite.vercel.app` y QA de Fase 5 (búsqueda, filtros, Mi proyecto, pre-cotización,
+   WhatsApp, móvil).
+5. **Redirects al día** *(Claude)*: si cambió el maestro de catálogo, volver a correr
+   `MAESTRO_XLSX=… python3 scripts/build-oxatis-map.py`. Después correr
+   `node scripts/verificar-redirects.mjs https://homeawebsite.vercel.app` y la lista fresca de
+   Search Console (top 500 por la API). Meta: cero URLs con clics en 404.
+6. **Tema de redirección para Shopify** *(Claude)*: un tema mínimo que mande cualquier página
+   de la Tienda online a `www.homea.mx` y deje vivos el checkout y las cuentas. Se sube sin
+   publicar.
+7. **Verificar homea.mx en Meta** *(juntos)*: Business Manager → Seguridad de la marca →
+   Dominios → agregar `homea.mx` → registro TXT en GoDaddy. No afecta al sitio.
+8. **Foto de todos los registros DNS de GoDaddy** *(Carla)*: captura completa de la zona de
+   homea.mx (A, CNAME, MX, TXT y todos los subdominios). Es el plan de regreso: con eso se
+   deshace todo en minutos.
+9. **Bajar el TTL** *(Carla, 48 h antes)*: en GoDaddy, poner `@` y `www` en **600 segundos**
+   (10 min). Así, si hay que regresar, regresa rápido.
+10. **Agregar los dominios en Vercel** *(juntos, 1 día antes)*: Vercel → proyecto → Settings →
+    Domains → agregar `www.homea.mx` y `homea.mx`. Va a decir "Invalid configuration" hasta el
+    día del cambio, y ahí muestra los valores exactos de DNS. Anotarlos.
+11. **Elegir día y hora** *(Carla)*: entre semana, temprano por la mañana (la hora con menos
+    visitas sale de GA4, Claude la saca). Nunca en Hot Sale, Buen Fin o con una campaña
+    arrancando.
+
+## B. El día, en este orden
+
+1. **Conectar `checkout.homea.mx` a Shopify** *(juntos)*:
+   1. Shopify → Configuración → Dominios → **Conectar dominio existente** → `checkout.homea.mx`.
+   2. GoDaddy → DNS de homea.mx → agregar **CNAME** `checkout` → `shops.myshopify.com`.
+   3. Esperar a que Shopify lo marque conectado y con SSL (de minutos a 1 h).
+   4. Hacerlo **dominio principal** en Shopify. Desde ese momento el checkout sale en
+      `checkout.homea.mx` y `homeashop.mx` redirige ahí sola.
+2. **Variables de Vercel (Production)** *(Claude, Carla aprueba)*:
+   - `NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN` = `0fmwh5-sv.myshopify.com`. Hoy dice `homeashop.mx`
+     y por ahí habla el sitio con Shopify (catálogo, carrito, aviso de cookies y el mapa de
+     redirects del build): hay que cambiarlo **antes** de soltar homeashop.mx. También en
+     `.env.local`.
+   - `NEXT_PUBLIC_SITE_URL` = `https://www.homea.mx`.
+   - Redesplegar.
+3. **Abrir la tienda** *(Carla)*: Shopify → Tienda online → Preferencias → **quitar la
+   contraseña**, y publicar el tema de redirección del paso A6. Luego `CHECKOUT_ABIERTO=1` en
+   Vercel y redesplegar. Sin la contraseña fuera, el pago termina en `/password`.
+4. **Cambiar el DNS del sitio** *(Carla, Claude al lado)*: en GoDaddy, **solo** estos dos,
+   con los valores exactos que muestra Vercel:
+   - `www` → **CNAME** al valor de Vercel (suele ser `cname.vercel-dns.com`).
+   - `@` → **A** a la IP de Vercel (suele ser `76.76.21.21`).
+
+   **No tocar:** MX y TXT del correo, `promociones`, `checkout`, ni ningún otro subdominio.
+5. **Vercel** *(Claude)*: `www.homea.mx` como dominio principal y `homea.mx` redirigiendo a
+   www. Esperar el certificado SSL (minutos).
+6. **Comprobar el sitio** *(Claude, primera hora)*:
+   - `https://www.homea.mx` abre el sitio nuevo, sin `X-Robots-Tag: noindex`. Ese encabezado
+     solo debe salir en `*.vercel.app`.
+   - `robots.txt` y `sitemap.xml` responden y apuntan a www.homea.mx.
+   - `node scripts/verificar-redirects.mjs https://www.homea.mx`, más las 500 URLs de Search
+     Console. Las URLs viejas deben dar 301 en un salto y conservar `gclid`.
+   - Compra real de punta a punta con una pieza barata (después se reembolsa): Mi proyecto →
+     Pagar → `checkout.homea.mx` → pedido en Shopify.
+7. **Comprobar la medición** *(Claude por la API; Carla mira las pantallas)*:
+   - GA4 → Realtime: visitas con hostname `www.homea.mx` y eventos `page_view`, `view_item`,
+     `whatsapp_click`, `begin_checkout`.
+   - Meta → Administrador de eventos → Probar eventos: PageView, ViewContent, AddToCart, Lead.
+   - Google Ads → Conversiones → **Whatsapp_Nuevo**: que siga sumando (tarda unas horas).
+   - Clarity: que lleguen sesiones.
+8. **Search Console** *(Claude desde el Chrome de Carla)*:
+   - Sitemaps → enviar `https://www.homea.mx/sitemap.xml`.
+   - Inspección de URL → pedir indexación de la home y las 10 páginas con más clics.
+9. **Google Ads** *(juntos)*: cambiar las URLs finales que apuntan a páginas de OXATIS
+   (`/PBCPPlayer.asp?ID=…`, categorías `-c102x…`) a su página nueva. Ya redirigen bien, pero
+   es mejor que el anuncio lleve directo. Revisar que no salgan anuncios rechazados por
+   "Destino no funciona".
+10. **Perfil de Negocio de Google** *(Carla)*: que el sitio web diga `https://www.homea.mx`.
+
+## C. Si algo sale mal
+
+- **El sitio no abre o falla algo grave:** en GoDaddy, regresar `@` y `www` a los valores de
+  la captura del paso A8. Con el TTL en 600 s, OXATIS vuelve en unos 10 minutos.
+- **Falla solo el pago:** el sitio puede seguir en Vercel. Se apaga `CHECKOUT_ABIERTO` y todo
+  se cierra por WhatsApp mientras se arregla.
+- **Falla la medición:** no es motivo para regresar. Se corrige en el código y se redespliega.
+
+## D. Después (2 a 6 semanas)
+
+1. **Vigilancia diaria** *(Claude, por la API)*: Search Console (clics, impresiones, 404 y
+   páginas excluidas contra la línea base), GA4 (sesiones, `whatsapp_click`, compras) y
+   conversiones de Ads. Cualquier URL con tráfico que dé 404 se redirige ese mismo día.
+2. **Compras en GA4 y Meta** *(Claude escribe el código, se pega en Shopify → Configuración
+   → Eventos del cliente)*: que cada venta llegue como `purchase` / `Purchase`.
+3. **Subir el TTL** de `@` y `www` a 1 hora cuando todo esté estable *(Carla)*.
+4. **OXATIS:** no cancelar antes de 2 a 6 semanas. Al cancelar, confirmar que ningún PDF ni
+   imagen sigue saliendo de sus servidores.
+5. **Quitar `homeashop.mx`** de Shopify cuando el checkout lleve semanas estable en
+   `checkout.homea.mx`.
+6. **Promociones sin doble medición** (PLAN Fase 3.5), cuando no haya campaña activa.
+7. **Cuentas de cliente** (PLAN Fase 7): el inicio de sesión sigue en la cuenta hospedada de
+   Shopify (`shopify.com/68807884860/account`) y al salir regresa al dominio principal
+   (`checkout.homea.mx`, que el tema manda a www). Opcional: dominio propio `cuenta.homea.mx`.
