@@ -18,6 +18,7 @@
 import { useState } from "react";
 
 import { tonoDe } from "@/lib/coloresMarca";
+import { medir } from "@/lib/medicion";
 import { mensajeCotizacion, queryCotizacion, serializarPartidas, type DatosCliente } from "@/lib/cotizacion";
 import type { Aviso, Carrito, Dinero } from "@/lib/shopify/tipos";
 import { formatearDinero } from "@/lib/shopify/tipos";
@@ -254,6 +255,13 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
                   setConfirmar(null);
                   ctx?.abrirCotizacion();
                 }
+          }
+          onPagar={() =>
+            medir("begin_checkout", {
+              piezas: carrito.lineas.map((l) => ({ sku: l.sku, cantidad: l.cantidad })),
+              valor: carrito.subtotal.monto,
+              moneda: carrito.subtotal.moneda,
+            })
           }
           onCerrar={() => setConfirmar(null)}
         />

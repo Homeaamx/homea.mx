@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { after } from "next/server";
 
 import JsonLd from "@/components/JsonLd";
+import MedirVista from "@/components/MedirVista";
 import MarketingPage from "@/components/MarketingPage";
 import { productoPorSku } from "@/lib/catalogo";
 import { getMain, getTitle, productoFile, productoSlugs } from "@/lib/preview";
@@ -246,6 +247,15 @@ export default async function ProductoFichaPage(props: { params: Promise<Params>
       <div dangerouslySetInnerHTML={{ __html: fichaHtml(vivo, tc, relacionados, colores) }} />
       <JsonLd data={jsonLdVivo(vivo, precio, url)} />
       <JsonLd data={breadcrumbLd(migasDeFicha(vivo))} />
+      <MedirVista
+        datos={{
+          sku: vivo.sku,
+          nombre: vivo.titulo,
+          marca: vivo.marca,
+          categoria: vivo.tipo,
+          ...(precio.venta > 0 ? { valor: precio.venta, moneda: precio.moneda } : {}),
+        }}
+      />
     </>
   );
 }

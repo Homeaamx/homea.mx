@@ -1146,14 +1146,12 @@
       }
     }
 
-    /* ---------- WhatsApp: clicks rastreables (GA4 + Google Ads) ---------- */
+    /* ---------- WhatsApp: dataLayer (GA4 y Meta los manda homeaMedir en app/layout.tsx) ---------- */
     var waLinks = document.querySelectorAll('[data-track="whatsapp_click"], .wa-track');
     Array.prototype.forEach.call(waLinks, function (a) {
       a.addEventListener("click", function () {
         var label = a.getAttribute("data-label") || "wa_generic";
-        if (typeof window.gtag === "function") {
-          window.gtag("event", "whatsapp_click", { event_category: "lead", event_label: label, transport_type: "beacon" });
-        }
+        // GA4 y Meta: los manda window.homeaMedir (app/layout.tsx) por delegación.
         window.dataLayer = window.dataLayer || [];
         window.dataLayer.push({ event: "whatsapp_click", wa_location: label });
       });
@@ -1597,9 +1595,7 @@
           decir("¡Listo! Ya estás en la lista de HOMEA. Revisa tu correo en las próximas campañas.");
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: "newsletter_signup", newsletter_location: origen });
-          if (typeof window.gtag === "function") {
-            window.gtag("event", "sign_up", { method: "newsletter", event_label: origen });
-          }
+          if (typeof window.homeaMedir === "function") window.homeaMedir("newsletter_signup", { label: origen });
         } else {
           boton.disabled = false;
           decir("No pudimos registrarte ahora. Intenta de nuevo en un momento.", true);

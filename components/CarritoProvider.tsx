@@ -31,6 +31,7 @@ import {
   obtenerCarrito,
   quitarDelCarrito,
 } from "@/app/acciones/carrito";
+import { medir } from "@/lib/medicion";
 import { CARRITO_VACIO, type Aviso, type Carrito, type LineaCarrito } from "@/lib/shopify/tipos";
 
 import { Contexto, type CarritoContexto } from "./CarritoContexto";
@@ -39,6 +40,25 @@ import PreCotizacionModal from "./PreCotizacionModal";
 
 /** Cuánto hay que sostener el cursor sobre "Mi proyecto" para que se abra el cajón (Carla: 0,5 s). */
 const HOVER_ABRIR_MS = 500;
+
+/**
+ * add_to_cart (AddToCart de Meta) solo si la pieza quedó de verdad en el carrito:
+ * se busca por SKU en la respuesta de Shopify, que es la que dice el precio.
+ */
+function medirAgregadas(carrito: Carrito, piezas: { sku: string; cantidad: number }[]) {
+  const lineas = piezas.flatMap((p) => {
+    const l = p.sku && carrito.lineas.find((x) => x.sku.toUpperCase() === p.sku.toUpperCase());
+    return l ? [{ l, cantidad: p.cantidad }] : [];
+  });
+  if (!lineas.length) return;
+  const uno = lineas.length === 1 ? lineas[0].l : null;
+  medir("add_to_cart", {
+    piezas: lineas.map(({ l, cantidad }) => ({ sku: l.sku, cantidad })),
+    valor: lineas.reduce((t, { l, cantidad }) => t + l.precioUnitario.monto * cantidad, 0),
+    moneda: lineas[0].l.precioUnitario.moneda,
+    ...(uno ? { sku: uno.sku, nombre: uno.nombre, marca: uno.marca } : {}),
+  });
+}
 
 /** Llave del carrito viejo en localStorage; se limpia una vez tras la migración. */
 const LLAVE_LEGADA = "homea:cart:v1";
@@ -124,7 +144,11 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
       const turno = ++secuencia.current;
       setAviso(undefined);
       setAbierto(true);
-      iniciar(async () => aplicar(turno, await agregarAlCarrito(vid, sku, cantidad, tono, incluidos)));
+      iniciar(async () => {
+        const r = await agregarAlCarrito(vid, sku, cantidad, tono, incluidos);
+        aplicar(turno, r);
+        medirAgregadas(r.carrito, [{ sku, cantidad }]);
+      });
     },
     [aplicar],
   );
@@ -142,7 +166,10 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
           if (!it.vid && !it.sku) continue;
           resultado = await agregarAlCarrito(it.vid, it.sku, 1);
         }
-        if (resultado) aplicar(turno, resultado);
+        if (resultado) {
+          aplicar(turno, resultado);
+          medirAgregadas(resultado.carrito, items.map((it) => ({ sku: it.sku, cantidad: 1 })));
+        }
       });
     },
     [aplicar],
