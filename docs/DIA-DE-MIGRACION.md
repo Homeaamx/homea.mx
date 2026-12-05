@@ -31,7 +31,30 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 3. **Variables de Vercel en Production** *(Carla, con guía)*: que existan `BANXICO_TOKEN`,
    `CRON_SECRET` y `SHOPIFY_STOREFRONT_API_TOKEN` (ver `PENDIENTES-CARRITO-SHOPIFY.md`).
    Opcional: `META_CAPI_TOKEN` (API de Conversiones de Meta).
-3b. **Compra de prueba real ANTES del día** *(juntos)*: el pago nunca se ha probado de punta a
+3b. **Compras en GA4, Google Ads y Meta** *(Carla, con guía; antes de la compra de prueba)*.
+   Hoy GA4 registra 0 compras porque el pago ocurre en Shopify.
+   - **Google:** app "Google & YouTube" de Shopify (instalada por Carla, 2026-12-04). En la app,
+     revisar que esté conectada a la propiedad GA4 de homea.mx (`G-RHTB1WW5ZN`) y a la cuenta
+     de Google Ads `10961935119`. En Google Ads → Conversiones, de las acciones que crea la app
+     solo la de **compra** va como principal; las demás (page view, add to cart, begin
+     checkout…) como secundarias, para que las campañas no optimicen por visitas. Si la app
+     manda `begin_checkout` a GA4, el sitio deja de mandarlo (contaría doble). **No activar
+     todavía la sincronización de productos:** el enlace de cada producto saldría al dominio
+     de Shopify y no a la ficha de www.homea.mx (PLAN Fase 4.6).
+   - **Meta (código propio):** `shopify-pixels/meta-compra.js` manda `Purchase` al mismo
+     Pixel `261643274699210`, con el SKU como en el sitio. **No instalar** la app de Facebook
+     & Instagram: contaría cada compra dos veces. Pasos en Shopify → **Configuración →
+     Eventos del cliente → Agregar píxel personalizado** (Settings → Customer events → Add
+     custom pixel):
+     1. Nombre: `Meta Purchase HOMEA`.
+     2. Privacidad del cliente → Permiso: **Requerido** → marcar solo **Marketing**.
+        Venta de datos: dejar la opción que Shopify trae por defecto.
+     3. En el recuadro de código, borrar lo que trae y pegar el archivo completo.
+     4. **Guardar** y luego **Conectar**.
+   - Se comprueba con la compra de prueba del paso 3c: en GA4 → Realtime aparece `purchase`, y
+     en el conjunto de datos de Meta aparece `Purchase` (Claude lo revisa por la API; tarda
+     unos 20 minutos).
+3c. **Compra de prueba real ANTES del día** *(juntos)*: el pago nunca se ha probado de punta a
    punta con dinero real, y es lo único que puede fallar el día por configuración de Shopify
    y no por código. En una máquina con `CHECKOUT_ABIERTO=1` y la contraseña de la tienda ya
    escrita en el navegador (`lib/flags.ts`): Mi proyecto → Pagar → pagar una pieza barata en
@@ -63,9 +86,19 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 10. **Agregar los dominios en Vercel** *(juntos, 1 día antes)*: Vercel → proyecto → Settings →
     Domains → agregar `www.homea.mx` y `homea.mx`. Va a decir "Invalid configuration" hasta el
     día del cambio, y ahí muestra los valores exactos de DNS. Anotarlos.
-11. **Elegir día y hora** *(Carla)*: entre semana, temprano por la mañana (la hora con menos
-    visitas sale de GA4, Claude la saca). Nunca en Hot Sale, Buen Fin o con una campaña
-    arrancando.
+11. **Elegir día y hora** *(Carla)*: entre semana, temprano por la mañana. Nunca en Hot Sale,
+    Buen Fin o con una campaña arrancando. Datos (sacados el 2026-12-04):
+    - **Hora:** en GA4 (90 días, www.homea.mx) las horas más bajas son de 3 a 7 h (unas 650
+      sesiones por hora en total, contra 1,900 a 2,000 de 11 a 17 h). Empezar a las **7:00**
+      deja la ventana tranquila y al equipo trabajando desde las 9.
+    - **Día:** martes a jueves. El fin de semana tiene la mitad de visitas, pero si algo falla
+      no hay soporte de GoDaddy/Shopify ni equipo para arreglarlo.
+    - **Diciembre:** en Search Console, diciembre 2025 fue el mes más bajo del año (84 clics
+      al día contra 110 de noviembre). Lo más bajo fue del 20 de diciembre al 4 de enero (36 a
+      80 al día). La gente regresó el 5 de enero (120 a 141). Migrar a mediados de diciembre
+      deja que Google vuelva a rastrear el sitio durante esas dos semanas quietas.
+    - Recomendado: **martes 15 o miércoles 16 de diciembre de 2026, 7:00**, con alguien que
+      vigile a diario hasta el 8 de enero, vacaciones incluidas.
 
 ## B. El día, en este orden
 
@@ -100,11 +133,14 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
    - `node scripts/verificar-redirects.mjs https://www.homea.mx`, más las 500 URLs de Search
      Console. Las URLs viejas deben dar 301 en un salto y conservar `gclid`.
    - Compra real de punta a punta con una pieza barata (después se reembolsa): Mi proyecto →
-     Pagar → `checkout.homea.mx` → pedido en Shopify.
+     Pagar → `checkout.homea.mx` → pedido en Shopify. La prueba grande ya se hizo en A3c; esta
+     solo confirma que el pago funciona en el dominio nuevo.
 7. **Comprobar la medición** *(Claude por la API; Carla mira las pantallas)*:
    - GA4 → Realtime: visitas con hostname `www.homea.mx` y eventos `page_view`, `view_item`,
      `whatsapp_click`, `begin_checkout`.
-   - Meta → Administrador de eventos → Probar eventos: PageView, ViewContent, AddToCart, Lead.
+   - Meta → Administrador de eventos → Probar eventos: PageView, ViewContent, AddToCart, Lead;
+     y `Purchase` de la compra del paso 6.
+   - GA4: el `purchase` de esa misma compra (app Google & YouTube).
    - Google Ads → Conversiones → **Whatsapp_Nuevo**: que siga sumando (tarda unas horas).
    - Clarity: que lleguen sesiones.
 8. **Search Console** *(Claude desde el Chrome de Carla)*:
@@ -129,8 +165,11 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 1. **Vigilancia diaria** *(Claude, por la API)*: Search Console (clics, impresiones, 404 y
    páginas excluidas contra la línea base), GA4 (sesiones, `whatsapp_click`, compras) y
    conversiones de Ads. Cualquier URL con tráfico que dé 404 se redirige ese mismo día.
-2. **Compras en GA4 y Meta** *(Claude escribe el código, se pega en Shopify → Configuración
-   → Eventos del cliente)*: que cada venta llegue como `purchase` / `Purchase`.
+2. **Compras en GA4 y Meta** *(Claude, por la API)*: comparar cada semana los pedidos de
+   Shopify con `purchase` en GA4 y `Purchase` en Meta (se instalaron en A3b). Opcional, cuando
+   exista `META_CAPI_TOKEN`: mandar también la compra desde el servidor (webhook de pedidos
+   de Shopify → Vercel → API de Conversiones) con el mismo `eventID`, para no perder las
+   compras de quien bloquea el Pixel.
 3. **Subir el TTL** de `@` y `www` a 1 hora cuando todo esté estable *(Carla)*.
 4. **OXATIS:** no cancelar antes de 2 a 6 semanas. Al cancelar, confirmar que ningún PDF ni
    imagen sigue saliendo de sus servidores.
