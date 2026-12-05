@@ -91,13 +91,19 @@ export default function PlpFiltro({ base, tipos }: Props) {
     // marcada arriba. Mismo recorrido que el riel de subcat.1 (tipos.js, nav
     // sticky descontado); si tipos.js aún no cargó, el scroll nativo sirve de red.
     let t: ReturnType<typeof setTimeout> | undefined;
-    const bajarAlCatalogo = (respiro = 260) => {
+    const bajarAlCatalogo = (respiro = 260, soloSiLlegada = false) => {
       const el = document.getElementById("catalogo");
       if (!el) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       clearTimeout(t);
       // Respiro breve para alcanzar a ver la tarjeta marcada antes de bajar.
       t = setTimeout(() => {
+        // Se vuelve a preguntar al cumplirse el respiro: al regresar de una
+        // ficha, el router de Next cambia la URL (y monta esta página) ANTES de
+        // que llegue el popstate que marca el "atrás", así que al llamar aún
+        // parecía una llegada nueva y bajaba al catálogo, pisando la altura que
+        // PreviewRouter restauró (Carla, 2026-12-04).
+        if (soloSiLlegada && window.__homeaPorHistorial?.()) return;
         if (window.__homeaScrollA && !reduce) window.__homeaScrollA(el, 8);
         else el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
       }, respiro);
@@ -105,7 +111,7 @@ export default function PlpFiltro({ base, tipos }: Props) {
     // Llegada con el filtro puesto: un respiro más largo para que la página
     // termine de pintar y se alcance a ver la tarjeta marcada antes de bajar.
     const alLlegar = () => {
-      if (leerF() && !window.__homeaPorHistorial?.()) bajarAlCatalogo(700);
+      if (leerF() && !window.__homeaPorHistorial?.()) bajarAlCatalogo(700, true);
     };
 
     const onClick = (e: MouseEvent) => {

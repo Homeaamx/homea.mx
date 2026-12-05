@@ -51,6 +51,8 @@ interface Props {
   onContinuar?: () => void;
   /** Salida a un ejecutivo en los avisos de pago (abre la pre-cotización). */
   onEjecutivo?: () => void;
+  /** Se avisa al pulsar el enlace al checkout (medición de begin_checkout). */
+  onPagar?: () => void;
   onCerrar: () => void;
 }
 
@@ -62,7 +64,7 @@ const Alerta = () => (
   </svg>
 );
 
-export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onCerrar }: Props) {
+export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
   const aviso = AVISOS[tipo];
   const principal = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
 
@@ -102,7 +104,7 @@ export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onCe
         {aviso.pie ? <p className="aviso-cierre-pie">{aviso.pie}</p> : null}
         <div className="aviso-cierre-acciones">
           {href ? (
-            <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={href} rel="noopener">
+            <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={href} rel="noopener" onClick={onPagar}>
               {aviso.boton} <span className="ar">→</span>
             </a>
           ) : (

@@ -51,7 +51,7 @@ Una landing page moderna con **dos objetivos simultáneos**:
 
 - **Front-end:** **Next.js (App Router)** con renderizado **SSR/SSG/ISR** (obligatorio por SEO). Diseñado aquí, partiendo del preview en `/preview`.
 - **Hosting:** **Vercel** (edge network, `next/image`, despliegue continuo).
-- **Ecommerce (backend):** **Shopify** vía **Storefront API (GraphQL)** — catálogo, inventario, carrito y **checkout hospedado en Shopify**. Tienda: `homeashop.mx` (queda `noindex`/password, no compite en búsqueda).
+- **Ecommerce (backend):** **Shopify** vía **Storefront API (GraphQL)** — catálogo, inventario, carrito y **checkout hospedado en Shopify**. Tienda: `homeashop.mx` hoy; **decisión Carla 2026-12-04: `homeashop.mx` no va a existir, la tienda se publica en homea.mx** (el checkout de Shopify irá en un subdominio de homea.mx, p. ej. `checkout.homea.mx`; ver PLAN-DE-FASES Fase 5).
 - **Diseño:** tokens del design system (`tokens.css`) → CSS/estilos del front-end (CSS Modules o Tailwind, por definir).
 - **Formularios/leads:** formulario propio en el front-end → **KOMMO** (API/webhook).
 - **Lead alto-ticket vs compra directa:** lógica en el front-end + tags/colecciones de Shopify → botones "Cotizar" (Fase 1) vs "Comprar" (Fase 2, controlado).

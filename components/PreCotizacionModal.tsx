@@ -18,6 +18,7 @@ import {
   type PartidaCotizacion,
 } from "@/lib/cotizacion";
 import type { Carrito } from "@/lib/shopify/tipos";
+import { medir } from "@/lib/medicion";
 import { whatsappHref } from "@/lib/whatsapp";
 
 import PreCotizacion from "./PreCotizacion";
@@ -58,11 +59,11 @@ interface Guardada {
   huella: string;
 }
 
-/** Evento de conversión (GA4 / Google Ads), igual que los enlaces data-track de v2.js. */
+/** Evento de conversión (GA4 y Meta vía medir), igual que los enlaces data-track. */
 function medirWhatsapp(label: string) {
-  const w = window as unknown as { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[] };
-  w.gtag?.("event", "whatsapp_click", { event_category: "lead", event_label: label, transport_type: "beacon" });
+  const w = window as unknown as { dataLayer?: unknown[] };
   (w.dataLayer = w.dataLayer || []).push({ event: "whatsapp_click", wa_location: label });
+  medir("whatsapp_click", { label });
 }
 
 export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
@@ -142,6 +143,7 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
     }).catch(() => {});
     const w = window as unknown as { dataLayer?: unknown[] };
     (w.dataLayer = w.dataLayer || []).push({ event: "newsletter_signup", newsletter_location: "newsletter-pre-cotizacion" });
+    medir("newsletter_signup", { label: "newsletter-pre-cotizacion" });
   }
 
   /** El navegador hace el PDF (Imprimir → Guardar como PDF) con el folio como nombre de archivo. */

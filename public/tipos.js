@@ -66,7 +66,17 @@
     var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
     if (nav && (nav.type === "back_forward" || nav.type === "reload")) { historialHasta = Date.now() + 2500; }
   })();
-  window.addEventListener("popstate", function () { historialHasta = Date.now() + 2500; });
+  /* En captura: en el propio window, los oyentes de captura corren antes que
+     el del router de Next, que al regresar cambia la URL y monta la página de
+     regreso antes de que un oyente normal se entere del "atrás" (2026-12-04). */
+  window.addEventListener("popstate", function () { historialHasta = Date.now() + 2500; }, true);
+  try {
+    if (window.navigation && window.navigation.addEventListener) {
+      window.navigation.addEventListener("navigate", function (e) {
+        if (e.navigationType === "traverse") { historialHasta = Date.now() + 2500; }
+      });
+    }
+  } catch (e) {}
   window.addEventListener("pageshow", function (e) { if (e.persisted) { historialHasta = Date.now() + 2500; } });
   function porHistorial() { return Date.now() < historialHasta; }
   window.__homeaPorHistorial = porHistorial;
@@ -233,13 +243,16 @@
     ultimoStrip = s;
     ultimoTipo = slug;
     if (!slug) return;
-    if (modo !== "deep") { revelar(slug, 0); return; }
+    /* El aviso de URL del "atrás" puede llegar antes que el popstate: para
+       cuando esto corre ya se sabe, y entonces no se baja (2026-12-04). */
+    if (modo !== "deep" || porHistorial()) { revelar(slug, 0); return; }
 
     var banda = s.closest(".subcat-band") || s;
     /* Un respiro antes de movernos: el router de Next sube al inicio al navegar
        y nuestra animación se pisaría con ese salto. */
     setTimeout(function () {
       if (strip() !== s) return; // la página cambió otra vez mientras esperábamos
+      if (porHistorial()) { revelar(slug, 0); return; }
       var r = banda.getBoundingClientRect();
       var enCuadro = r.top >= navH() - 1 && r.bottom <= window.innerHeight + 1;
       if (!enCuadro) { bajarA(banda, DUR, 12); }

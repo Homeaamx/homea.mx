@@ -10,6 +10,7 @@
 
 import { NextResponse, type NextRequest } from "next/server";
 
+import marcasJson from "@/data/marcas.json";
 import mapa from "@/data/redirects/oxatis-map.json";
 
 const { destinos, rutas, claves } = mapa as unknown as {
@@ -17,6 +18,10 @@ const { destinos, rutas, claves } = mapa as unknown as {
   rutas: Record<string, number>;
   claves: [string, number][];
 };
+
+/** Parámetros de atribución que sobreviven al 301: Google Ads (gclid, gbraid,
+ *  wbraid, gad_*), utm_*, Meta (fbclid), Microsoft (msclkid) y el enlazador _gl. */
+const RASTREO = /^(gclid|gclsrc|gbraid|wbraid|dclid|gad_[a-z_]+|utm_[a-z_]+|fbclid|msclkid|_gl)$/i;
 
 /** Misma normalización que scripts/build-oxatis-map.py (norm_ruta). */
 function normalizar(pathname: string, params: URLSearchParams): string {
@@ -57,6 +62,45 @@ function porPalabraClave(ruta: string): string | undefined {
   return mejor?.destino;
 }
 
+/** Slugs de /marcas/<slug>, los más largos primero ("ge-profile" antes que "ge"). */
+const MARCAS = (marcasJson as unknown as { marcas: { slug: string }[] }).marcas
+  .map((m) => m.slug)
+  .sort((a, b) => b.length - a.length);
+
+/** La marca que aparece en un nombre (slug de ficha o nombre de PDF): primero con
+ *  guiones ("-pitt-cooking-"); si no, pegada ("iomabe", "gasmabelavadora") solo
+ *  para marcas de 4+ letras, para no confundir siglas cortas. */
+function marcaEn(nombre: string): string | undefined {
+  const conGuiones = "-" + nombre.replace(/[^a-z0-9]+/g, "-") + "-";
+  const pegado = nombre.replace(/[^a-z0-9]+/g, "");
+  return (
+    MARCAS.find((m) => conGuiones.includes("-" + m + "-")) ??
+    Object.keys(ALIAS).find((a) => conGuiones.includes("-" + a + "-"))?.replace(/.+/, (a) => ALIAS[a]) ??
+    MARCAS.find((m) => m.replace(/-/g, "").length >= 4 && pegado.includes(m.replace(/-/g, "")))
+  );
+}
+
+/** Cómo aparece la marca en los nombres de OXATIS cuando no coincide con su slug. */
+const ALIAS: Record<string, string> = { kele: "kele-master-sinks", profile: "ge-profile" };
+
+/** Respaldo para URLs de OXATIS posteriores al inventario de junio (Search
+ *  Console sep–dic 2026, Carla 2026-12-04): landings de promoción → /ofertas
+ *  (su regla para promociones), búsquedas → inicio, PDFs y fichas → la página de
+ *  su marca cuando el nombre la trae. Lo que no encaja sigue en 404. */
+function respaldo(ruta: string): string | undefined {
+  if (ruta.startsWith("/pbcpplayer.asp")) return "/ofertas";
+  if (ruta.startsWith("/pbsearch.asp")) return "/";
+  if (ruta.startsWith("/files/") && ruta.endsWith(".pdf")) {
+    const m = marcaEn(ruta.slice(ruta.lastIndexOf("/") + 1, -4));
+    return m ? `/marcas/${m}` : undefined;
+  }
+  if (/-c\d+x\d+$/.test(ruta) || ruta.startsWith("/es/product/")) {
+    const m = marcaEn(ruta.replace(/^\/(es\/product\/)?/, "").replace(/-c\d+x\d+$/, ""));
+    return m ? `/marcas/${m}` : undefined;
+  }
+  return undefined;
+}
+
 /** Marca del mapa para una línea que HOMEA ya no vende (scripts/build-redirects.mjs). */
 const BAJA = "410";
 
@@ -95,12 +139,18 @@ export function proxy(request: NextRequest) {
   let destino = ruta in rutas ? destinos[rutas[ruta]] : undefined;
   if (!destino && (/-c\d+x\d+$/.test(ruta) || ruta.startsWith("/es/product/")))
     destino = porPalabraClave(ruta);
+  if (!destino) destino = respaldo(ruta);
   if (!destino) return NextResponse.next(); // → 404 normal del sitio
   if (destino === BAJA) return lineaDadaDeBaja();
 
   // URL limpia: se descarta el query viejo (?PGFLngID=2, ?ID=…); el destino trae
-  // su propio ?f= cuando aplica.
+  // su propio ?f= cuando aplica. Lo que NO se descarta son los parámetros de
+  // campaña: sin el gclid, Google Ads y GA4 pierden la atribución del clic
+  // pagado que cae en una URL vieja (Carla, 2026-12-04).
   const url = destino.startsWith("http") ? new URL(destino) : new URL(destino, request.url);
+  for (const [k, v] of searchParams) {
+    if (RASTREO.test(k) && !url.searchParams.has(k)) url.searchParams.append(k, v);
+  }
   return NextResponse.redirect(url, 301);
 }
 
