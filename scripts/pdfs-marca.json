@@ -44,6 +44,19 @@
       }
     },
     {
+      "slug": "smeg-enseres-menores",
+      "marca": "smeg",
+      "nombre": "Smeg",
+      "titulo": "Enseres menores · lista de precios",
+      "vigencia": "nov 2026",
+      "src": "SMEG/NOV 26/LISTA_PRECIOS_ENSERES_SMEG_2026_NOVIEMBRE.pdf",
+      "archivo": "lista-precios-smeg-enseres-menores-nov-2026.pdf",
+      "op": {
+        "stamp": "tr",
+        "fraccion": 0.18
+      }
+    },
+    {
       "slug": "supra",
       "marca": "supra",
       "nombre": "Supra",

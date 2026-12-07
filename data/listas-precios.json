@@ -67,7 +67,8 @@
       { "slug": "frigidaire-electrolux", "titulo": "Lista de precios", "vigencia": "jul 2023", "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/lista-precios-frigidaire-electrolux-2023.pdf", "legacy": ["/Files/119914/232245308137700.pdf"], "estado": "listo", "archivo": "shopify/lista-precios-frigidaire-electrolux-2023.pdf" }
     ] },
     { "marca": "Smeg", "documentos": [
-      { "slug": "smeg", "titulo": "Lista de precios", "vigencia": "sep 2026", "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/lista-precios-smeg-sep-2026.pdf?v=1790123875", "legacy": [], "estado": "listo" }
+      { "slug": "smeg", "titulo": "Lista de precios", "vigencia": "sep 2026", "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/lista-precios-smeg-sep-2026.pdf?v=1790123875", "legacy": [], "estado": "listo" },
+      { "slug": "smeg-enseres-menores", "titulo": "Enseres menores · lista de precios", "vigencia": "nov 2026", "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/lista-precios-smeg-enseres-menores-nov-2026.pdf?v=1796687597", "legacy": [], "estado": "listo" }
     ] },
     { "marca": "The Galley", "documentos": [
       { "slug": "the-galley", "titulo": "Lista de precios", "vigencia": "2026", "url": "https://cdn.shopify.com/s/files/1/0688/0788/4860/files/lista-precios-the-galley-2026.pdf?v=1790123874", "legacy": [], "estado": "listo" }

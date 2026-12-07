@@ -691,6 +691,10 @@
       "texto": "Ver catálogo oficial",
       "url": "/listas-de-precios/smeg.pdf"
     },
+    "cta2": {
+      "texto": "Enseres menores",
+      "url": "/listas-de-precios/smeg-enseres-menores.pdf"
+    },
     "imagen": {
       "espejo": false
     }
