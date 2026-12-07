@@ -8,7 +8,7 @@
 // InitiateCheckout y Lead desde app/layout.tsx. Lo único que ocurre fuera del sitio
 // es el pago, que vive en Shopify; este código cierra ese hueco con el mismo Pixel.
 // No se instala la app de Facebook & Instagram: mandaría otro Purchase y contaría doble.
-// GA4 y Google Ads reciben la compra por la app "Google & YouTube" (Carla, 2026-12-04).
+// GA4 y Google Ads reciben la compra por shopify-pixels/google-compra.js.
 //
 // content_ids = SKU, igual que en el sitio, para que Meta junte la visita a la ficha
 // con la compra. eventID = id del pedido: si un día se manda también por la API de

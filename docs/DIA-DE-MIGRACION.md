@@ -33,14 +33,17 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
    Opcional: `META_CAPI_TOKEN` (API de Conversiones de Meta).
 3b. **Compras en GA4, Google Ads y Meta** *(Carla, con guía; antes de la compra de prueba)*.
    Hoy GA4 registra 0 compras porque el pago ocurre en Shopify.
-   - **Google:** app "Google & YouTube" de Shopify (instalada por Carla, 2026-12-04). En la app,
-     revisar que esté conectada a la propiedad GA4 de homea.mx (`G-RHTB1WW5ZN`) y a la cuenta
-     de Google Ads `10961935119`. En Google Ads → Conversiones, de las acciones que crea la app
-     solo la de **compra** va como principal; las demás (page view, add to cart, begin
-     checkout…) como secundarias, para que las campañas no optimicen por visitas. Si la app
-     manda `begin_checkout` a GA4, el sitio deja de mandarlo (contaría doble). **No activar
-     todavía la sincronización de productos:** el enlace de cada producto saldría al dominio
-     de Shopify y no a la ficha de www.homea.mx (PLAN Fase 4.6).
+   - **Google (código propio, 2026-12-07):** `shopify-pixels/google-compra.js` manda
+     `purchase` a GA4 (`G-RHTB1WW5ZN`) con el mismo visitante y sesión que traía del sitio
+     (lee `_ga`), número de pedido, valor, IVA, envío y SKU. Probado en navegador con el envío
+     bloqueado. Se pega igual que el de Meta (pasos abajo), con nombre `Google Purchase HOMEA`
+     y permiso **Analítica**. Luego, en **Google Ads → Objetivos → Conversiones → Nueva acción
+     de conversión → Importar → Propiedades de Google Analytics 4 → Web → `purchase`** →
+     Importar, y dejarla como **principal**: así Ads cuenta las ventas sin otra etiqueta.
+     La app "Google & YouTube" se instaló el 2026-12-04, pero nunca se conectó a una cuenta de
+     Google (su píxel sale gris, desconectado): no manda nada y se puede desinstalar. No se
+     usa porque pide Merchant Center con el dominio de la tienda de Shopify, y sus productos
+     enlazarían a Shopify y no a las fichas de www.homea.mx (PLAN Fase 4.6).
    - **Meta (código propio):** `shopify-pixels/meta-compra.js` manda `Purchase` al mismo
      Pixel `261643274699210`, con el SKU como en el sitio. **No instalar** la app de Facebook
      & Instagram: contaría cada compra dos veces. Pasos en Shopify → **Configuración →
@@ -140,7 +143,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
      `whatsapp_click`, `begin_checkout`.
    - Meta → Administrador de eventos → Probar eventos: PageView, ViewContent, AddToCart, Lead;
      y `Purchase` de la compra del paso 6.
-   - GA4: el `purchase` de esa misma compra (app Google & YouTube).
+   - GA4: el `purchase` de esa misma compra (píxel `Google Purchase HOMEA`), en la misma
+     sesión que la visita a www.homea.mx.
    - Google Ads → Conversiones → **Whatsapp_Nuevo**: que siga sumando (tarda unas horas).
    - Clarity: que lleguen sesiones.
 8. **Search Console** *(Claude desde el Chrome de Carla)*:
