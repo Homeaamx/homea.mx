@@ -54,9 +54,32 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
         Venta de datos: dejar la opción que Shopify trae por defecto.
      3. En el recuadro de código, borrar lo que trae y pegar el archivo completo.
      4. **Guardar** y luego **Conectar**.
+   - **Meta desde el servidor (API de Conversiones, 2026-12-07):** respaldo del Pixel para las
+     compras que se pierden por bloqueadores, Safari o iOS. Al pulsar "Pagar", el sitio anota en
+     el carrito si el visitante aceptó publicidad y sus cookies de Meta
+     (`app/acciones/medicionPago.ts`). Shopify avisa de cada pedido a
+     `/api/shopify/pedidos`, que manda `Purchase` a Meta con el mismo `eventID`
+     (`pedido-<número>`): Meta la cuenta una sola vez. Solo pedidos del sitio con publicidad
+     aceptada, nunca borradores del equipo ni punto de venta. Probado en local con pedidos
+     firmados (sin firma → 401, sin consentimiento → se ignora, válido → se envía) y la
+     anotación del carrito contra Shopify. Falta, *(Carla)*:
+     1. ✅ `META_CAPI_TOKEN` en Vercel (Secret, Production + Preview), 2026-12-07.
+     2. **Volver a pegar `shopify-pixels/meta-compra.js`** en el píxel `Meta Purchase HOMEA`
+        (cambió el `eventID` para que coincida con el del servidor): abrir el píxel → borrar
+        el código → pegar → Guardar.
+     3. Shopify → **Configuración → Notificaciones → Webhooks** (abajo) → **Crear webhook**:
+        Evento **Creación de pedido**, Formato **JSON**, URL
+        `https://homeawebsite.vercel.app/api/shopify/pedidos` (el día del cambio se edita a
+        `https://www.homea.mx/api/shopify/pedidos`), versión de la API la más reciente →
+        Guardar.
+     4. En esa misma sección, Shopify enseña la frase "Tus webhooks se firmarán con …":
+        copiar esa clave a Vercel como `SHOPIFY_WEBHOOK_SECRET` (tipo Secret, Production +
+        Preview) y volver a publicar.
+     El código tiene que estar en `main` (producción) para que la URL responda.
    - Se comprueba con la compra de prueba del paso 3c: en GA4 → Realtime aparece `purchase`, y
-     en el conjunto de datos de Meta aparece `Purchase` (Claude lo revisa por la API; tarda
-     unos 20 minutos).
+     en el conjunto de datos de Meta aparece `Purchase` recibido por navegador **y** servidor
+     (Claude lo revisa por la API; tarda unos 20 minutos). Para verlo al instante: Meta →
+     Probar eventos → copiar el código → Vercel `META_TEST_EVENT_CODE` → al terminar, borrarlo.
 3c. **Compra de prueba real ANTES del día** *(juntos)*: el pago nunca se ha probado de punta a
    punta con dinero real, y es lo único que puede fallar el día por configuración de Shopify
    y no por código. En una máquina con `CHECKOUT_ABIERTO=1` y la contraseña de la tienda ya
@@ -112,6 +135,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
    4. Hacerlo **dominio principal** en Shopify. Desde ese momento el checkout sale en
       `checkout.homea.mx` y `homeashop.mx` redirige ahí sola.
 2. **Variables de Vercel (Production)** *(Claude, Carla aprueba)*:
+   - Webhook de pedidos en Shopify (A3b): cambiar la URL a
+     `https://www.homea.mx/api/shopify/pedidos`.
    - `NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN` = `0fmwh5-sv.myshopify.com`. Hoy dice `homeashop.mx`
      y por ahí habla el sitio con Shopify (catálogo, carrito, aviso de cookies y el mapa de
      redirects del build): hay que cambiarlo **antes** de soltar homeashop.mx. También en
@@ -170,10 +195,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
    páginas excluidas contra la línea base), GA4 (sesiones, `whatsapp_click`, compras) y
    conversiones de Ads. Cualquier URL con tráfico que dé 404 se redirige ese mismo día.
 2. **Compras en GA4 y Meta** *(Claude, por la API)*: comparar cada semana los pedidos de
-   Shopify con `purchase` en GA4 y `Purchase` en Meta (se instalaron en A3b). Opcional, cuando
-   exista `META_CAPI_TOKEN`: mandar también la compra desde el servidor (webhook de pedidos
-   de Shopify → Vercel → API de Conversiones) con el mismo `eventID`, para no perder las
-   compras de quien bloquea el Pixel.
+   Shopify con `purchase` en GA4 y `Purchase` en Meta (navegador + servidor, A3b). Los envíos
+   del servidor quedan en los logs de Vercel como `[pedidos] pedido-… → Meta 200 …`.
 3. **Subir el TTL** de `@` y `www` a 1 hora cuando todo esté estable *(Carla)*.
 4. **OXATIS:** no cancelar antes de 2 a 6 semanas. Al cancelar, confirmar que ningún PDF ni
    imagen sigue saliendo de sus servidores.

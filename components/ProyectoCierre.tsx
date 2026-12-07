@@ -25,6 +25,8 @@ import { formatearDinero } from "@/lib/shopify/tipos";
 import { SITE_URL } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
+import { prepararPago } from "@/app/acciones/medicionPago";
+
 import AvisoCierre, { type TipoAviso } from "./AvisoCierre";
 import ConNegritas from "./ConNegritas";
 import { useCarrito } from "./CarritoContexto";
@@ -256,13 +258,16 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
                   ctx?.abrirCotizacion();
                 }
           }
-          onPagar={() =>
+          onPagar={() => {
             medir("begin_checkout", {
               piezas: carrito.lineas.map((l) => ({ sku: l.sku, cantidad: l.cantidad })),
               valor: carrito.subtotal.monto,
               moneda: carrito.subtotal.moneda,
-            })
-          }
+            });
+            // Deja en el carrito el consentimiento y las cookies de Meta para que
+            // la compra llegue también desde el servidor (app/api/shopify/pedidos).
+            return prepararPago(window.homeaConsent?.actual() ?? null);
+          }}
           onCerrar={() => setConfirmar(null)}
         />
       ) : null}

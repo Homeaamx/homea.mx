@@ -9,6 +9,7 @@ import "server-only";
 
 import { ErrorShopify, shopifyFetch } from "./cliente";
 import {
+  ACTUALIZAR_ATRIBUTOS,
   ACTUALIZAR_LINEAS,
   AGREGAR_LINEAS,
   CONSULTA_CARRITO,
@@ -123,4 +124,16 @@ export async function quitarLinea(idCarrito: string, idLinea: string): Promise<C
     ...SIN_CACHE,
   });
   return aCarrito(revisarErrores(datos.cartLinesRemove));
+}
+
+/**
+ * Atributos del carrito completo, que Shopify copia al pedido (`note_attributes`).
+ * Reemplaza los que hubiera: hoy el carrito solo usa atributos por línea.
+ */
+export async function anotarAtributosCarrito(idCarrito: string, atributos: Atributo[]): Promise<void> {
+  const datos = await shopifyFetch<{
+    cartAttributesUpdate: { userErrors?: { message: string }[] | null };
+  }>(ACTUALIZAR_ATRIBUTOS, { variables: { id: idCarrito, atributos }, ...SIN_CACHE });
+  const errores = datos.cartAttributesUpdate.userErrors;
+  if (errores?.length) throw new ErrorShopify("consulta", errores.map((e) => e.message).join(" · "));
 }

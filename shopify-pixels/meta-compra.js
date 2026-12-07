@@ -11,8 +11,10 @@
 // GA4 y Google Ads reciben la compra por shopify-pixels/google-compra.js.
 //
 // content_ids = SKU, igual que en el sitio, para que Meta junte la visita a la ficha
-// con la compra. eventID = id del pedido: si un día se manda también por la API de
-// Conversiones (servidor), Meta lo reconoce como el mismo evento y no lo duplica.
+// con la compra. eventID = "pedido-<número de pedido>", el mismo que manda el
+// servidor por la API de Conversiones (lib/metaCapi.ts, webhook de pedidos): Meta
+// los reconoce como la misma compra y la cuenta una vez. Shopify da aquí el id como
+// "gid://shopify/OrderIdentity/123" y en el webhook como 123: se toma solo el número.
 // El ID del Pixel es público (sale en el código de cualquier página): no es secreto.
 
 !function (f, b, e, v, n, t, s) {
@@ -71,6 +73,6 @@ analytics.subscribe("checkout_completed", function (event) {
       }),
       num_items: lineas.reduce(function (n, l) { return n + (l.quantity || 0); }, 0),
     },
-    { eventID: "pedido-" + ((c.order && c.order.id) || c.token || event.id) }
+    { eventID: "pedido-" + String((c.order && c.order.id) || c.token || event.id).split("/").pop() }
   );
 });

@@ -9,7 +9,7 @@
 // Se monta en <body> con un portal: el cajón lateral tiene transform y un
 // position: fixed adentro quedaría atrapado en él.
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 
 import ConNegritas from "./ConNegritas";
@@ -51,8 +51,10 @@ interface Props {
   onContinuar?: () => void;
   /** Salida a un ejecutivo en los avisos de pago (abre la pre-cotización). */
   onEjecutivo?: () => void;
-  /** Se avisa al pulsar el enlace al checkout (medición de begin_checkout). */
-  onPagar?: () => void;
+  /** Se avisa al pulsar el enlace al checkout (medición de begin_checkout). Si
+   *  devuelve una promesa (anotar el carrito para medir la compra), el enlace la
+   *  espera como máximo ESPERA_PAGO_MS antes de ir al checkout. */
+  onPagar?: () => void | Promise<unknown>;
   onCerrar: () => void;
 }
 
@@ -63,6 +65,18 @@ const Alerta = () => (
     <circle cx="12" cy="17.6" r="1.05" fill="currentColor" />
   </svg>
 );
+
+/** Tope de espera antes del checkout: medir nunca debe frenar un pago. */
+const ESPERA_PAGO_MS = 1500;
+
+function irAlPago(e: MouseEvent<HTMLAnchorElement>, href: string, onPagar?: () => void | Promise<unknown>) {
+  const pendiente = onPagar?.();
+  // Ctrl/⌘-clic o clic medio: pestaña nueva; el navegador sigue solo.
+  if (!pendiente || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  const tope = new Promise((listo) => setTimeout(listo, ESPERA_PAGO_MS));
+  void Promise.race([pendiente.catch(() => undefined), tope]).then(() => window.location.assign(href));
+}
 
 export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
   const aviso = AVISOS[tipo];
@@ -104,7 +118,7 @@ export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPa
         {aviso.pie ? <p className="aviso-cierre-pie">{aviso.pie}</p> : null}
         <div className="aviso-cierre-acciones">
           {href ? (
-            <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={href} rel="noopener" onClick={onPagar}>
+            <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={href} rel="noopener" onClick={(e) => irAlPago(e, href, onPagar)}>
               {aviso.boton} <span className="ar">→</span>
             </a>
           ) : (

@@ -99,6 +99,18 @@ export const ACTUALIZAR_LINEAS = /* GraphQL */ `
   }
 `;
 
+/** Atributos del carrito (no de la línea): pasan al pedido como `note_attributes`.
+ *  Los usa la medición de la compra (app/acciones/medicionPago.ts). Sin el
+ *  fragmento completo: solo interesa que no haya errores. */
+export const ACTUALIZAR_ATRIBUTOS = /* GraphQL */ `
+  mutation ActualizarAtributos($id: ID!, $atributos: [AttributeInput!]!) {
+    cartAttributesUpdate(cartId: $id, attributes: $atributos) {
+      cart { id }
+      userErrors { field message code }
+    }
+  }
+`;
+
 export const QUITAR_LINEAS = /* GraphQL */ `
   ${FRAGMENTO_CARRITO}
   mutation QuitarLineas($id: ID!, $ids: [ID!]!) @inContext(country: MX, language: ES) {
