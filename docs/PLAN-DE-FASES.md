@@ -374,7 +374,7 @@ existe en ninguna herramienta.
 >   proveedor y claves SAE.
 > - [x] ⚠️ **Prioridad: `catalogo-shopify/05-CRUCE-COCINAS-RESTO.xlsx` trae la lista de Mabe que el propio
 >   archivo marca como COSTO.** Ya está publicada. Conviene sacarla antes, sin esperar a la carga.
-> - [ ] **Borrar el archivo no basta:** sigue en el historial de git, y en un repo público eso se puede leer. **Además hay un fork público, `JP-GutierrezC/homea.mx` (2026-09-19), que también los trae** y no se limpia desde aquí.
+> - [x] **2026-12-08: historial purgado** (`git filter-repo`: fuera todo `*.xlsx`/`*.xls`, `catalogo-shopify/import/` y el nombre de una clienta; push forzado de `main`, `test` y tags v0.4.0/v0.9.0; respaldo previo en OneDrive `PAGINA NUEVA 2026/RESPALDOS/repo-homea-antes-de-purgar-historial-2026-12-08.bundle`). **Falta (Carla):** pedir a GitHub Support que borre los commits viejos en caché y las refs de los PR 1–4 (primer commit afectado `92291dcd7d625f0c430a668f21bfb31e583bcdcd`), y que JP borre su fork. Antes: **Además hay un fork público, `JP-GutierrezC/homea.mx` (2026-09-19), que también los trae** y no se limpia desde aquí.
 >   Opciones: volver el repo **privado** (Vercel sigue desplegando igual) o purgar el historial (`git filter-repo`,
 >   reescribe todos los commits). Lo decide Carla.
 > - [ ] Regla desde ya: **ningún Excel con costos, márgenes o listas de distribuidor entra al repo.** Trabajarlos en
