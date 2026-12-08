@@ -42,6 +42,7 @@ respaldar() {
     --exclude='.DS_Store' \
     --exclude='.next-check/' \
     --exclude='.env*.local' \
+    --exclude='.env.shopify' \
     "$SRC" "$DST" 2> "$LOG"
   codigo=$?
   # 24 = algún archivo desapareció mientras se copiaba (p. ej. un temporal de una
