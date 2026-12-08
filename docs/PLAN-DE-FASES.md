@@ -368,13 +368,13 @@ existe en ninguna herramienta.
 > `Homeaamx/homea.mx` es **público**: cualquier costo, margen o lista de distribuidor que viva en la carpeta
 > se puede descargar.
 >
-> - [ ] **Al terminar la carga de productos a Shopify, eliminar los Excel de trabajo del catálogo**:
+> - [x] **2026-12-08: fuera de la carpeta.** Se movieron a OneDrive `PAGINA NUEVA 2026/CATALOGO SHOPIFY (sacado del repo 2026-12-08)/` (copias verificadas byte a byte) y `.gitignore` ya bloquea `*.xlsx`, `*.xls`, `catalogo-shopify/import/` y `.carga/`. Eran:
 >   `catalogo-shopify/01-DIAGNOSTICO-CATALOGO.xlsx` … `08-ARTEXA-REFERENCIA.xlsx`,
 >   `catalogo-shopify/import/*.xlsx` y los CSV de import con precios. Traen precios de lista SAE, precios de
 >   proveedor y claves SAE.
-> - [ ] ⚠️ **Prioridad: `catalogo-shopify/05-CRUCE-COCINAS-RESTO.xlsx` trae la lista de Mabe que el propio
+> - [x] ⚠️ **Prioridad: `catalogo-shopify/05-CRUCE-COCINAS-RESTO.xlsx` trae la lista de Mabe que el propio
 >   archivo marca como COSTO.** Ya está publicada. Conviene sacarla antes, sin esperar a la carga.
-> - [ ] **Borrar el archivo no basta:** sigue en el historial de git, y en un repo público eso se puede leer.
+> - [ ] **Borrar el archivo no basta:** sigue en el historial de git, y en un repo público eso se puede leer. **Además hay un fork público, `JP-GutierrezC/homea.mx` (2026-09-19), que también los trae** y no se limpia desde aquí.
 >   Opciones: volver el repo **privado** (Vercel sigue desplegando igual) o purgar el historial (`git filter-repo`,
 >   reescribe todos los commits). Lo decide Carla.
 > - [ ] Regla desde ya: **ningún Excel con costos, márgenes o listas de distribuidor entra al repo.** Trabajarlos en

@@ -48,3 +48,12 @@ data/redirects/oxatis-map.json
 
 # respaldos que deja Cowork al editar la taxonomía (no se versionan)
 *.json.bak*
+
+# Datos sensibles: el repo es PÚBLICO (2026-12-08). Ningún Excel entra al repo
+# (listas de proveedor, costos, cruces, maestros); viven en OneDrive. Tampoco la
+# carpeta de trabajo de las cargas por marca.
+*.xlsx
+*.xls
+*.xlsm
+catalogo-shopify/import/
+.carga/

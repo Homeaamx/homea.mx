@@ -35,7 +35,9 @@ OXATIS_URLS = ROOT / "seo-data" / "urls-oxatis.txt"
 # Ruta local vía MAESTRO_XLSX (el resultado, oxatis-auto.json, sí se versiona).
 MAESTRO = Path(
     os.environ.get("MAESTRO_XLSX")
-    or ROOT / "catalogo-shopify" / "06-MAESTRO-SHOPIFY.xlsx"
+    or Path.home()
+    / "Library/CloudStorage/OneDrive-Homea 2/HOMEA/PAGINA WEB/PAGINA NUEVA 2026"
+    / "CATALOGO SHOPIFY (sacado del repo 2026-12-08)/06-MAESTRO-SHOPIFY.xlsx"
 )
 
 RE_FICHA = re.compile(r"-c\d+x\d+$")

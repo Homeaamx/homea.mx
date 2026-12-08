@@ -17,7 +17,10 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const DIR_IMPORT = join(ROOT, "catalogo-shopify", "import");
+// Los CSV de import ya no viven en el repo (es público; 2026-12-08): están en OneDrive,
+// "PAGINA NUEVA 2026/CATALOGO SHOPIFY (sacado del repo 2026-12-08)/import". Pasar la
+// carpeta con IMPORT_DIR=… node scripts/build-search-index.mjs
+const DIR_IMPORT = process.env.IMPORT_DIR || join(ROOT, "catalogo-shopify", "import");
 const DIR_PACKSHOTS = join(ROOT, "public", "assets", "photos");
 const SALIDA = join(ROOT, "data", "catalogo-index.json");
 

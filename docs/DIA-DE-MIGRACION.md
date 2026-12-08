@@ -24,8 +24,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 
 ## A. Antes del día (1 a 2 semanas)
 
-1. **Repo sin información delicada** *(Claude)*: borrar los Excel de `catalogo-shopify/` y
-   decidir qué hacer con el historial de git (PLAN Fase 4 y 5). El repo es público.
+1. **Repo sin información delicada** *(Claude)*: ✅ Excel de `catalogo-shopify/` fuera de la carpeta
+   (2026-12-08, en OneDrive). Falta el historial de git y el fork público de JP (PLAN Fase 4 y 5).
 2. **Cerrar la fuga de precios de promociones.homea.mx** *(Claude)*: sacar
    `PRECIOS_CLAUDE_2026.xlsx`, `prices.json`, `*_rows.json` y los `.py` del deploy (PLAN Fase 5).
 3. **Variables de Vercel en Production** *(Carla, con guía)*: que existan `BANXICO_TOKEN`,
