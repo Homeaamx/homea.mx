@@ -206,3 +206,11 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 7. **Cuentas de cliente** (PLAN Fase 7): el inicio de sesión sigue en la cuenta hospedada de
    Shopify (`shopify.com/68807884860/account`) y al salir regresa al dominio principal
    (`checkout.homea.mx`, que el tema manda a www). Opcional: dominio propio `cuenta.homea.mx`.
+8. **Google Merchant Center + feed de Shopping, 1 semana después del corte** *(Carla, 2026-12-08)*.
+   No antes: Google revisa cada producto entrando a su página en www.homea.mx y comprueba
+   precio y compra, y hasta el corte el dominio es OXATIS y la tienda tiene contraseña.
+   *(Carla)* crear la cuenta, verificar y reclamar `homea.mx` (ya verificado en Search
+   Console), vincular Google Ads y GA4, envíos y devoluciones. *(Claude)* feed propio desde el
+   sitio (no la app Google & YouTube): enlaces a `www.homea.mx/producto/…`, precio con IVA,
+   marca, MPN, fotos y disponibilidad; solo piezas comprables (MXN, sin "solo cotizar").
+   Luego la revisión de Google (3 a 7 días) y la campaña de Shopping/PMax. Detalle: PLAN Fase 4.6.

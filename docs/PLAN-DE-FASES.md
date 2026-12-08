@@ -624,6 +624,8 @@ sirvió de piloto del patrón (5 fichas + import en borrador).
 - [ ] **Lista de cotización (wishlist → vendedor)** ⭐ (idea original, sustituida por el borrador de arriba): el usuario arma su lista de productos y la envía directo al vendedor en **formato de cotización simplificado** — solo **modelo + título + imagen principal** por partida (versión sencilla del formato SAE). Flujo: wishlist (localStorage, ya en fase 1 en `preview/wishlist.js`) → route `/api/cotizacion` en Vercel genera el documento (XLSX/PDF con folio y fecha) → URL del documento → se comparte **automáticamente por WhatsApp al ejecutivo** junto con la lista en texto. 100% front-end + serverless: **no toca Shopify** (su carrito/checkout sigue intacto para MXN bajo ticket). Opcional: el mismo envío crea el lead en **KOMMO** vía webhook.
 
 ### 4.6 Google Shopping — Merchant Center + feed + campaña ⭐ NUEVO
+> 📅 **Cuándo (Carla, 2026-12-08): 1 semana después del corte de migración**, no antes (Google revisa cada producto en www.homea.mx; hasta el corte es OXATIS y la tienda tiene contraseña). Feed **propio** desde el sitio, no la app Google & YouTube. Pasos y reparto: `DIA-DE-MIGRACION.md` §D.8.
+
 *Anuncios de Shopping (las fichas con foto/precio del buscador) con **conexión directa al ecommerce**. Depende de catálogo con datos+imágenes (4.1/4.2) y del tracking de la Fase 3.5. Puede arrancar con un **set curado de productos prioritarios** antes de tener los 25k.*
 
 **a) Infraestructura**
