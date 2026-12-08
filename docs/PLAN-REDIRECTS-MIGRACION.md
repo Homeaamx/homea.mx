@@ -240,3 +240,23 @@ y **"Ver catálogo"** (→ `guias.html`) de la home aterrizaban en 404.
 scripts de datos (`#hero-data`), así que los botones del hero ya enlazan a rutas limpias
 sin pasar por el 308. Las Guías usan rutas **sin `/` final** (`/guias`, `/guias/cocina-y-bar`),
 igual que el resto del sitio: canónicos, sitemap y breadcrumbs ya no apuntan a un redirect.
+
+## 10. Marcas dadas de baja con 410: clics guardados para reactivarlas
+
+Cuando una marca se quita del sitio, sus URLs viejas de OXATIS responden **410** (entrada
+`"410"` en `data/redirects/oxatis-manual.json`). Aquí se guardan esas URLs con sus clics, para que,
+si la marca vuelve, se cambie el `"410"` por su página o su PDF nuevo (301) y no se pierda lo
+que ya traía de Google.
+
+| Marca | URL vieja (OXATIS) | Clics GSC | Periodo | Hoy | Si se reactiva |
+|---|---|---|---|---|---|
+| **Firplak** (lavaderos, económica; quitada 2026-10-22, Carla decidió el 410 el 2026-12-08) | `/Files/119914/LISTA_PRECIOS_LAVADEROS_FIRPLAK_2026_02.pdf` | 3 | sep–dic 2026 | 410 | 301 a `/listas-de-precios/firplak.pdf` (o a `/marcas/firplak`) |
+
+Firplak no aparece en el inventario de OXATIS (`seo-data/urls-oxatis.txt`) ni en la línea base de
+GSC de junio (`seo-data/gsc-export-2026-06-04/`): ninguna ficha ni categoría suya trae clics.
+`/marcas/firplak` hoy va con 301 a `/productos/banos` (`next.config.js`, `marcasEliminadas`). Para
+reactivarla: quitar esa línea de `next.config.js`, volver a poner la marca en `data/marcas.json`
+(y su PDF en `data/listas-precios.json`) y cambiar el `"410"` de arriba por el destino nuevo.
+
+Las fichas PDF de ASKO (`203374229929746.pdf`, cafetera CM8456S, 12 clics; `203444127926166.pdf`,
+secadora T411VDW, 3 clics; sep–dic 2026) también responden 410 desde el 2026-12-08.

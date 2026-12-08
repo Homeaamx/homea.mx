@@ -181,7 +181,7 @@ revisarlo antes de cargar precios (tarea en el plan, Fase 4.5).
 | AXOR | GRUPO 90 | AXOR | 1403 | Tenía página; se quitó de todo el sitio el 2026-09-22 (Carla) |
 | DUPLASH | GRUPO 90 | — | 0 |  |
 | ELKAY | ARTEXA | ELKAY | 4 | Tenía página (SHOPIFY, 10%); se quitó de todo el sitio el 2026-10-06 (Carla): no se publicará. `/marcas/elkay` redirige (301) a `/productos/cocina-y-bar/tarjas-y-griferia` |
-| FIRPLAK | ENVITEB | — | 0 | Tenía página (SOLO PDF, sin lista); se quitó de todo el sitio el 2026-10-22 (Carla). `/marcas/firplak` → `/productos/banos` (301) |
+| FIRPLAK | ENVITEB | — | 0 | Tenía página (SOLO PDF, sin lista); se quitó de todo el sitio el 2026-10-22 (Carla). `/marcas/firplak` → `/productos/banos` (301). Su lista vieja de OXATIS responde 410; sus clics, para reactivarla, en `PLAN-REDIRECTS-MIGRACION.md` §10 |
 | FONTANA | LECROM | FONTA | 29 | Tenía página (SOLO PDF, sin lista); se quitó de todo el sitio el 2026-10-22 (Carla). `/marcas/fontana` → `/productos/exterior` (301) |
 | FORTUM | — | — | — | No venía en el Excel; se retiró su lista de precios el 2026-09-21 (la URL vieja redirige a Baños) |
 | FOSTER | LECROM | FOSTE | 9 | Tenía página (SOLO PDF, sin lista); se quitó de todo el sitio el 2026-10-22 (Carla). `/marcas/foster` → `/productos/cocina-y-bar` (301) |
