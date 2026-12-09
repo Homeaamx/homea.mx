@@ -353,7 +353,12 @@ export interface CotizacionFinal {
 function notaConLiga(nota: string, liga: string, partidas: PartidaCotizacion[]): string {
   return [
     nota,
-    `Documento: ${liga}`,
+    // La liga sola en su renglón, con aire arriba y abajo, para copiarla y pegarla
+    // en WhatsApp sin arrastrar texto (Carla, 2026-12-09).
+    "",
+    "Liga para el cliente (copiar y pegar):",
+    "",
+    liga,
     "",
     "Tiempos de entrega para la cotización final (escribe después de los dos puntos):",
     ...partidas.map((p) => `Entrega ${p.sku}: `),

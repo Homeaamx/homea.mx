@@ -251,8 +251,8 @@ Cláusula de flete y demás condiciones comerciales: `lib/condicionesComerciales
 
 Mientras se negocia, el vendedor modifica el borrador en Shopify (piezas,
 cantidades, descuentos, flete, entregas) y le pone la etiqueta
-**`cotizacion-revision`**. La misma liga del documento ("Documento: …/c/<ref>" en la
-nota del borrador) muestra entonces el borrador vivo como **Cotización**, con la
+**`cotizacion-revision`**. La misma liga del documento (en la nota del borrador,
+bajo "Liga para el cliente (copiar y pegar):", sola en su renglón) muestra entonces el borrador vivo como **Cotización**, con la
 fecha del último cambio ("Actualizada"), **sin datos bancarios** y con el aviso de
 que sigue en revisión. El vendedor manda esa liga por WhatsApp; cada vez que vuelve a
 modificar el borrador, el cliente ve los cambios en la misma liga (se le avisa que
@@ -272,7 +272,7 @@ dos, manda la final). Sin ninguna de las dos, la liga es la pre-cotización cong
 
 El vendedor ajusta el borrador en Shopify (cantidades, descuentos, flete) y le pone
 la etiqueta **`cotizacion-final`**. La liga del documento, que queda en la nota del
-borrador ("Documento: …/c/<ref>"), deja de ser la pre-cotización congelada y pasa a
+borrador (bajo "Liga para el cliente", sola en su renglón), deja de ser la pre-cotización congelada y pasa a
 ser la **Cotización**: lee el borrador vivo, en pesos sin IVA + IVA de Shopify, con
 el flete, mismo folio (#D…) y los **datos para transferencia**. "Imprimir o guardar
 PDF" la descarga como "Cotización HOMEA D14". El cliente transfiere → el vendedor:
