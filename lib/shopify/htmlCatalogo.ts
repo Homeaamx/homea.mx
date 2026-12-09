@@ -650,6 +650,8 @@ const ORDEN_FILTROS = [
   "funcionamiento",
   "tecnologia",
   "material",
+  // Calibre del acero de las tarjas (Carla, 2026-12-09): justo después de Material.
+  "calibre",
   "altura",
   "altura_ada",
   "altitud",
@@ -1160,6 +1162,7 @@ const NOMBRES_FILTRO: Record<string, string> = {
   color: "Color",
   acabado: "Acabado",
   material: "Material",
+  calibre: "Calibre",
   puerta: "Puerta",
   capacidad: "Capacidad",
   zonas: "Zonas de temperatura",

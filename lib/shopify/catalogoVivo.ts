@@ -43,6 +43,8 @@ export const CLAVES_FILTRO = [
   "altitud",
   // Viking (Carla, 2026-11-17): "Latón cepillado" en las piezas que también se venden con ese herraje.
   "herraje",
+  // Tarjas de acero inoxidable (Carla, 2026-12-09): 16 · 18 · 20 · 22 · 24; granito, cuarzo y cerámica sin valor.
+  "calibre",
 ] as const;
 
 const IDENTIFICADORES = [
