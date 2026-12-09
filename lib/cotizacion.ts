@@ -25,17 +25,18 @@ export interface PartidaRef {
 }
 
 export interface DatosCliente {
+  /** Nombre(s), sin apellidos (Carla, 2026-12-08: "Nombre completo" = Nombre + Apellido). */
   nombre: string;
+  apellido: string;
   telefono: string;
   ciudad: string;
   cp: string;
-  /** Opcional. */
   correo: string;
   /** Nombre del proyecto ("Casa Juriquilla", "Torre 80 departamentos"). */
   proyecto: string;
 }
 
-export const DATOS_VACIOS: DatosCliente = { nombre: "", telefono: "", ciudad: "", cp: "", correo: "", proyecto: "" };
+export const DATOS_VACIOS: DatosCliente = { nombre: "", apellido: "", telefono: "", ciudad: "", cp: "", correo: "", proyecto: "" };
 
 /**
  * Proveedores de correo que más usan los clientes. Un dominio a 1 o 2 letras de
@@ -99,16 +100,20 @@ function digitosTelefono(t: string): string {
 /**
  * Errores de los datos del cliente de la pre-cotización (Carla, 2026-11-05: un
  * teléfono completo y un correo real antes de avanzar). Devuelve un mensaje por
- * campo con problema; vacío = todo bien. Nombre y teléfono son obligatorios; los
- * opcionales solo se revisan si traen algo.
+ * campo con problema; vacío = todo bien. Desde 2026-12-08 (Carla) TODOS los
+ * campos son obligatorios: la pre-cotización pasa al CRM y a pedidos, y el
+ * ejecutivo necesita ciudad y CP para cotizar el flete y el correo para el cliente.
  */
 export function erroresDeDatos(d: DatosCliente): Partial<Record<keyof DatosCliente, string>> {
   const e: Partial<Record<keyof DatosCliente, string>> = {};
 
+  const soloLetras = (t: string) => (t.match(/\p{L}/gu) ?? []).length >= 2 && !/[\d@_#$%*=<>{}[\]\\|/]/.test(t);
   const nombre = d.nombre.trim();
   if (!nombre) e.nombre = "Escribe tu nombre.";
-  else if ((nombre.match(/\p{L}/gu) ?? []).length < 3 || /[\d@_#$%*=<>{}[\]\\|/]/.test(nombre))
-    e.nombre = "Escribe tu nombre completo, solo con letras.";
+  else if (!soloLetras(nombre)) e.nombre = "Escribe tu nombre, solo con letras.";
+  const apellido = (d.apellido ?? "").trim();
+  if (!apellido) e.apellido = "Escribe tu apellido.";
+  else if (!soloLetras(apellido)) e.apellido = "Escribe tu apellido, solo con letras.";
 
   const tel = d.telefono.trim();
   const digitos = digitosTelefono(tel);
@@ -119,7 +124,8 @@ export function erroresDeDatos(d: DatosCliente): Partial<Record<keyof DatosClien
     e.telefono = "Revisa tu teléfono: parece incompleto o de prueba.";
 
   const correo = d.correo.trim().toLowerCase();
-  if (correo) {
+  if (!correo) e.correo = "Escribe tu correo.";
+  else {
     const [local = "", dominio = "", ...resto] = correo.split("@");
     const forma =
       !resto.length &&
@@ -135,10 +141,16 @@ export function erroresDeDatos(d: DatosCliente): Partial<Record<keyof DatosClien
   }
 
   const cp = d.cp.trim();
-  if (cp && !/^\d{5}$/.test(cp)) e.cp = "El código postal lleva 5 dígitos.";
+  if (!cp) e.cp = "Escribe tu código postal.";
+  else if (!/^\d{5}$/.test(cp)) e.cp = "El código postal lleva 5 dígitos.";
 
   const ciudad = d.ciudad.trim();
-  if (ciudad && ((ciudad.match(/\p{L}/gu) ?? []).length < 2 || /\d/.test(ciudad))) e.ciudad = "Escribe el nombre de tu ciudad.";
+  if (!ciudad) e.ciudad = "Escribe tu ciudad.";
+  else if ((ciudad.match(/\p{L}/gu) ?? []).length < 2 || /\d/.test(ciudad)) e.ciudad = "Escribe el nombre de tu ciudad.";
+
+  const proyecto = d.proyecto.trim();
+  if (!proyecto) e.proyecto = "Escribe el nombre de tu proyecto, por ejemplo Casa Juriquilla.";
+  else if ((proyecto.match(/[\p{L}\d]/gu) ?? []).length < 3) e.proyecto = "Escribe un nombre de proyecto un poco más largo.";
 
   return e;
 }
@@ -165,6 +177,8 @@ export interface PartidaCotizacion {
   tono?: string;
   /** No está publicada en Shopify: precio del índice local, por confirmar. */
   preliminar?: boolean;
+  /** Tiempo de entrega que el vendedor escribió en la nota del borrador (solo la cotización final). */
+  entrega?: string;
 }
 
 export interface TotalesMoneda {
@@ -207,8 +221,8 @@ export function monedaDeCotizacion(partidas: PartidaCotizacion[]): "MXN" | "USD"
   return set.has("USD") ? "USD" : "MXN";
 }
 
-/** Días que la cotización preliminar se considera vigente: 2 semanas desde su emisión (Carla, 2026-10-13). */
-export const VIGENCIA_DIAS = 14;
+/** Días que la pre-cotización se considera vigente: 1 día desde su emisión (Carla, 2026-12-08; antes 14). */
+export const VIGENCIA_DIAS = 1;
 
 // SKU tal como viene del catálogo (2026-11-18): además de letras, números y guiones,
 // espacios ("7100 CR" Commodore, "EA 62B" Eclipse), "/" (Kraus, rejillas Eclipse),
@@ -309,7 +323,9 @@ export function fechaVigencia(desde = new Date()): Date {
  * página /cotizacion. Sencillo a propósito (Carla, 2026-10-12): el saludo y el
  * link; las piezas, los datos del cliente y los totales ya van en el documento.
  */
-export function mensajeCotizacion(url: string): string {
+export function mensajeCotizacion(url: string, pedido = false): string {
+  // Pedido (Carla, 2026-12-08): el cliente ya quiere comprar y pide el total con flete.
+  if (pedido) return `¡Hola! Quiero comprar los siguientes equipos. Por favor cotícenme el flete y envíenme la liga de pago con el total: ${url}`;
   return `¡Hola! Estoy interesado en una cotización formal con los siguientes equipos: ${url}`;
 }
 
@@ -319,6 +335,7 @@ export function queryCotizacion(partidas: PartidaRef[], datos?: Partial<DatosCli
   q.set("p", serializarPartidas(partidas));
   const campos: [keyof DatosCliente, string][] = [
     ["nombre", "n"],
+    ["apellido", "a"],
     ["telefono", "t"],
     ["ciudad", "c"],
     ["cp", "z"],
@@ -337,6 +354,7 @@ export function datosDeQuery(get: (clave: string) => string | null | undefined):
   const limpio = (v: string | null | undefined) => (v ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
   return {
     nombre: limpio(get("n")),
+    apellido: limpio(get("a")),
     telefono: limpio(get("t")),
     ciudad: limpio(get("c")),
     cp: limpio(get("z")).slice(0, 10),
@@ -344,3 +362,7 @@ export function datosDeQuery(get: (clave: string) => string | null | undefined):
     proyecto: limpio(get("y")),
   };
 }
+
+/** "Nombre Apellido" para el vendedor, el CRM y el correo (Carla, 2026-12-08). */
+export const nombreCompleto = (d: Pick<DatosCliente, "nombre" | "apellido">) =>
+  [d.nombre, d.apellido ?? ""].map((x) => x.trim()).filter(Boolean).join(" ");

@@ -20,8 +20,12 @@ export interface CarritoContexto {
   cargado: boolean;
   abrir: () => void;
   cerrar: () => void;
-  /** Cierra el cajón y abre la pre-cotización al centro de la página. */
-  abrirCotizacion: () => void;
+  /**
+   * Cierra el cajón y abre la pre-cotización al centro de la página. Con
+   * "pedido", el cliente ya quiere comprar y pide el total con flete incluido
+   * (Carla, 2026-12-08): el borrador y el WhatsApp lo dicen.
+   */
+  abrirCotizacion: (modo?: "pedido") => void;
   cambiar: (linea: LineaCarrito, cantidad: number) => void;
   quitar: (linea: LineaCarrito) => void;
 }

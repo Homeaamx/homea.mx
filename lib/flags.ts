@@ -24,11 +24,16 @@ export const PLP_READY = false;
  * COMPRA_DIRECTA_ACTIVA — ¿"Mi proyecto" puede cerrarse en el checkout de Shopify?
  *
  * La regla de qué se compra y qué se cotiza vive en `lib/reglas/reglaMarca.ts`
- * (marca + monto + stock, data/reglas-compra.json). Ponerlo en `false` apaga la
- * compra directa en TODO el sitio: cada proyecto sale como cotización por
- * WhatsApp, que es el modelo de venta de la casa para ticket alto.
+ * (marca + monto + stock, data/reglas-compra.json). En `false`, `decidirCompra`
+ * manda TODA pieza a cotización (motivo "pausa") en todo el sitio: ficha,
+ * tarjetas y carrito; cada proyecto sale como pre-cotización a un ejecutivo.
+ *
+ * `false` desde 2026-12-08 (Carla): aún no hay medidas de embalaje para calcular
+ * el envío, que varía por pieza, bodega y destino, también en lo que está en
+ * stock. La regla se conserva intacta: al tener el embalaje de ciertos productos
+ * se vuelve a `true` y se ajustan los mensajes de pago (AvisoCierre, notas).
  */
-export const COMPRA_DIRECTA_ACTIVA = true;
+export const COMPRA_DIRECTA_ACTIVA = false;
 
 /**
  * CHECKOUT_ABIERTO — ¿la tienda `homeashop.mx` ya NO tiene contraseña?

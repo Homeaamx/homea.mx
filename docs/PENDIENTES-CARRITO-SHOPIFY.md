@@ -183,3 +183,93 @@ curl -s -o /dev/null -w "%{http_code}\n" localhost:3000/api/cron/tipo-cambio  # 
 En el navegador: agregar al carrito, cambiar cantidad, quitar, **recargar** (el carrito
 persiste por cookie `homea_carrito`, no por `localStorage`) y abrir el cajón desde el
 ícono de bolsa del nav en escritorio y en móvil.
+
+---
+
+## 8. Flete en la compra en línea (Carla, 2026-12-08)
+
+El checkout de Shopify **no puede calcular el flete de HOMEA**: depende de si la pieza sale
+de nuestra bodega o de la del proveedor, del destino, de la marca y de los cuidados del
+equipo. Además, en el plan Basic no hay tarifas calculadas por fletera. Por eso el flete
+lo cotiza un ejecutivo, y el cliente elige al pulsar **Pagar** (`components/AvisoCierre.tsx`):
+
+| | A · Pagar ahora | B · Total con flete incluido |
+|---|---|---|
+| Cliente | Lee «Al dar clic en "Pagar" acepto las siguientes condiciones:» (viñetas: entrega, flete por pagar, recoger sin costo) y da clic en **Pagar** (sin casilla desde 2026-12-08 tarde) | Pulsa "Prefiero recibir el total con flete incluido" |
+| Shopify | Pedido pagado con el atributo **Flete = Por cotizar · el cliente aceptó cubrirlo antes de la entrega** (`app/acciones/medicionPago.ts`) y el envío "Envío a domicilio · flete por cotizar" ($0) | Pedido **borrador** con etiquetas `pre-cotizacion-web` + **`pedido-flete-por-cotizar`** y la nota "PEDIDO desde homea.mx…" |
+| Ejecutivo | Pedido → Editar → Agregar artículo personalizado "Flete a domicilio" (con IVA) → Actualizar → **Enviar factura** por el saldo; o lo deja en $0 si no aplica | Borrador → Agregar envío (tarifa personalizada) → **Enviar factura** con el total |
+
+**Hecho en Shopify (2026-12-08):** la única tarifa ("Estándar", $0, zona mal llamada
+"Querétaro" que cubre todo México) quedó como **"Envío a domicilio · flete por cotizar"**
+(zona "México") con su descripción, y se agregó **"Recoger en bodega Querétaro · sin
+costo"** ($0) como tarifa, no como "Retiro local": así la dirección de la bodega no sale
+en el checkout (se manda al cliente cuando su pedido esté listo). La "Entrega local"
+gratis que ya existía conviene limitarla a los CP de Querétaro y San Miguel de Allende.
+
+**Pendiente en Shopify (Carla):**
+1. **Entrega local:** Configuración → Envío y entrega → Entrega local → limitar por
+   códigos postales a Querétaro y San Miguel de Allende (hoy sale "GRATIS" sin saber a
+   qué zona). NO activar "Retiro local": publicaría la dirección de la bodega.
+2. **Aviso al ejecutivo con Shopify Flow** (gratis en cualquier plan de pago):
+   - Flujo 1 · disparador *Pedido creado* → condición: algún atributo personalizado con
+     clave `Flete` → acciones: *Agregar etiquetas* `flete-por-cotizar` + *Enviar correo
+     interno* al ejecutivo encargado.
+   - Flujo 2 · disparador *Pedido preliminar creado* → condición: etiquetas contiene
+     `pedido-flete-por-cotizar` → *Enviar correo interno*.
+   - Además: Configuración → Notificaciones → Notificaciones al personal → agregar el
+     correo del ejecutivo para "Nuevo pedido".
+3. **Plantilla del correo "Factura de pedido preliminar"** (Configuración →
+   Notificaciones): es la que recibe el cliente con la liga de pago; se puede poner con
+   logo, colores y las condiciones de HOMEA.
+
+Cláusula de flete y demás condiciones comerciales: `lib/condicionesComerciales.ts`
+(van al pie de la pre-cotización y en hoja aparte en el PDF).
+
+4. **"Gratis" en el checkout:** Shopify escribe "Gratis" junto a toda tarifa de $0, así
+   que "flete por cotizar" se lee como envío gratis. Propuesta: cambiar ese texto por
+   "$0 hoy" (Tienda online → Temas → ⋯ → Editar contenido predeterminado del tema →
+   Checkout). Pendiente de que Carla lo apruebe.
+5. **IVA del flete:** la tienda tiene apagado "cobrar impuestos sobre el envío"
+   (`taxShipping: false`): el flete que agrega el vendedor no lleva IVA. Activarlo en
+   Configuración → Impuestos y aranceles, o capturar el flete ya con IVA.
+
+### Dónde agrega el vendedor el flete
+
+- **Pre-cotización / pedido B (borrador #D…), forma recomendada:** en la sección
+  Productos → **Agregar artículo personalizado** → nombre que empiece con "Flete"
+  ("Flete a Monterrey"), precio sin IVA, cantidad 1, **con impuestos** y sin envío
+  físico. Así lleva IVA (la tienda no cobra impuesto sobre el envío) y la cotización
+  final lo pone en el renglón de flete, no como producto. También sirve "Agregar
+  envío o entrega" en la sección Pago, cuando Shopify lo muestra, pero sin IVA.
+- **Pedido ya pagado (A):** el pedido → **Editar** → **Agregar artículo
+  personalizado** "Flete a …" → guardar → **Enviar factura** por el saldo pendiente.
+
+### Cotización final con transferencia (2026-12-08)
+
+El vendedor ajusta el borrador en Shopify (cantidades, descuentos, flete) y le pone
+la etiqueta **`cotizacion-final`**. La liga del documento, que queda en la nota del
+borrador ("Documento: …/c/<ref>"), deja de ser la pre-cotización congelada y pasa a
+ser la **Cotización**: lee el borrador vivo, en pesos sin IVA + IVA de Shopify, con
+el flete, mismo folio (#D…) y los **datos para transferencia**. "Imprimir o guardar
+PDF" la descarga como "Cotización HOMEA D14". El cliente transfiere → el vendedor:
+**Cobrar pago → Marcar como pagado** (sin comisión de Shopify). Quitar la etiqueta
+regresa a la pre-cotización.
+
+Datos bancarios: variable de entorno **`HOMEA_DATOS_BANCARIOS`** (nunca en el repo),
+en `.env.local` y en Vercel (Production y Preview). Una línea por dato "Etiqueta:
+valor"; "# Título" abre una cuenta; "|" también separa líneas:
+
+```
+HOMEA_DATOS_BANCARIOS="# Pesos (MXN)|Banco: …|Beneficiario: …|Cuenta: …|CLABE: …|# Dólares (USD)|Banco: …|Cuenta: …|SWIFT: …"
+```
+
+Sin la variable, la cotización final dice "Tu ejecutivo te comparte los datos
+bancarios".
+
+**Tiempo de entrega por pieza:** al crear el borrador, su nota trae un renglón
+`Entrega <modelo>:` por pieza. El vendedor escribe después de los dos puntos ("4 a 6
+semanas") y sale en la cotización final debajo de la pieza, como "Entrega estimada:
+…". `Entrega: …` sin modelo vale para todas las que no tengan el suyo
+(`entregasDeNota` en `lib/cotizacionServidor.ts`). Código: `lib/cotizacionServidor.ts` (`leerPreCotizacion`,
+`ETIQUETA_COTIZACION_FINAL`), `lib/datosBancarios.ts`, `components/PreCotizacion.tsx`.
+Los borradores anteriores al 2026-12-08 (hasta #D13) no traen la liga en la nota.

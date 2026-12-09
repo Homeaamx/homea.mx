@@ -14,6 +14,7 @@ import {
   erroresDeDatos,
   folioDe,
   mensajeCotizacion,
+  nombreCompleto,
   type DatosCliente,
   type PartidaCotizacion,
 } from "@/lib/cotizacion";
@@ -26,6 +27,12 @@ import { mensajeListado, partidasDe } from "./ProyectoCierre";
 
 interface Props {
   carrito: Carrito;
+  /**
+   * El cliente eligió "Prefiero recibir el total con flete incluido" en el aviso
+   * de pago (Carla, 2026-12-08): ya quiere comprar. El borrador lleva la etiqueta
+   * `pedido-flete-por-cotizar` y el ejecutivo le manda la liga de pago con el flete.
+   */
+  pedido?: boolean;
   onCerrar: () => void;
 }
 
@@ -66,7 +73,7 @@ function medirWhatsapp(label: string) {
   medir("whatsapp_click", { label });
 }
 
-export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
+export default function PreCotizacionModal({ carrito, pedido = false, onCerrar }: Props) {
   const [datos, setDatos] = useState<DatosCliente>(DATOS_VACIOS);
   const [guardada, setGuardada] = useState<Guardada | null>(null);
   const [ocupado, setOcupado] = useState(false);
@@ -80,9 +87,9 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
   const huella = JSON.stringify({ p, datos });
   const vigente = guardada && guardada.huella === huella ? guardada : null;
   const fechaIso = useMemo(() => new Date().toISOString(), []);
-  // Nombre y teléfono son obligatorios; los opcionales pueden quedar vacíos
-  // (Carla, 2026-10-10). Desde 2026-11-05 además se revisa la forma: teléfono de
-  // 10 dígitos, correo real, CP de 5 dígitos (lib/cotizacion.ts → erroresDeDatos).
+  // Todos los campos son obligatorios (Carla, 2026-12-08: la pre-cotización pasa
+  // al CRM y a pedidos). Además se revisa la forma: teléfono de 10 dígitos, correo
+  // real, CP de 5 dígitos (lib/cotizacion.ts → erroresDeDatos).
   // Cada error se enseña en rojo bajo su campo al salir de él o al intentar
   // descargar o enviar; mientras haya alguno, no se avanza.
   const errores = useMemo(() => erroresDeDatos(datos), [datos]);
@@ -96,7 +103,7 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
   function revisar(): boolean {
     if (listo) return true;
     setIntento(true);
-    const primero = (["nombre", "telefono", "ciudad", "cp", "correo"] as const).find((k) => errores[k]);
+    const primero = (["nombre", "apellido", "telefono", "ciudad", "cp", "correo", "proyecto"] as const).find((k) => errores[k]);
     if (primero) document.querySelector<HTMLInputElement>(`.pc-modal input[data-campo="${primero}"]`)?.focus();
     return false;
   }
@@ -114,7 +121,7 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
       const r = await fetch("/api/cotizacion", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ p, datos, ref: guardada?.ref }),
+        body: JSON.stringify({ p, datos, ref: guardada?.ref, ...(pedido ? { pedido: true } : {}) }),
       });
       const j = (await r.json()) as Partial<Guardada> & { ok?: boolean };
       if (!j.ok || !j.ref || !j.folio || !j.url || !j.fechaIso || !j.partidas) return null;
@@ -139,7 +146,7 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       keepalive: true,
-      body: JSON.stringify({ correo, nombre: datos.nombre.trim(), ciudad: datos.ciudad.trim(), consiente: true, origen: "pre-cotizacion" }),
+      body: JSON.stringify({ correo, nombre: nombreCompleto(datos), ciudad: datos.ciudad.trim(), consiente: true, origen: "pre-cotizacion" }),
     }).catch(() => {});
     const w = window as unknown as { dataLayer?: unknown[] };
     (w.dataLayer = w.dataLayer || []).push({ event: "newsletter_signup", newsletter_location: "newsletter-pre-cotizacion" });
@@ -156,7 +163,8 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
     // Un cuadro para que el documento ya pinte el folio definitivo antes de imprimir.
     await new Promise((r) => setTimeout(r, 60));
     const titulo = document.title;
-    document.title = `Pre-cotizacion HOMEA ${folio}`;
+    // Sin "#" en el nombre del archivo: algunos sistemas lo cortan ahí.
+    document.title = `Pre-cotizacion HOMEA ${folio.replace(/^#/, "")}`;
     window.print();
     document.title = titulo;
   }
@@ -172,7 +180,7 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
     suscribir();
     const g = await guardar();
     // Respaldo: la liga sin guardar de siempre, para que el lead nunca se pierda.
-    const destino = g ? whatsappHref(mensajeCotizacion(g.url)) : mensajeListado(carrito, datos);
+    const destino = g ? whatsappHref(mensajeCotizacion(g.url, pedido)) : mensajeListado(carrito, datos);
     if (ventana) ventana.location.href = destino;
     else window.location.href = destino;
   }
@@ -199,14 +207,16 @@ export default function PreCotizacionModal({ carrito, onCerrar }: Props) {
 
         <footer className="pc-acciones">
           <p className="pc-acciones-t">
-            Llena tus datos, descarga tu pre-cotización y envíala por WhatsApp. ¡Así de fácil!
+            {pedido
+              ? "Llena tus datos y envíalos por WhatsApp: un ejecutivo te cotiza el flete y te manda la liga de pago con el total."
+              : "Llena tus datos, descarga tu pre-cotización y envíala por WhatsApp. ¡Así de fácil!"}
           </p>
           {/* Solo cuando el cliente intenta descargar o enviar sin sus datos, y en
               rojo (Carla, 2026-11-06); antes salía siempre como instrucción. */}
           {!listo && intento ? (
             <p className="pc-hint is-error" role="alert">
-              {!datos.nombre.trim() || !datos.telefono.trim()
-                ? "Llena los campos obligatorios (nombre y teléfono) para descargar o enviar."
+              {(["nombre", "apellido", "telefono", "ciudad", "cp", "correo", "proyecto"] as const).some((k) => !datos[k].trim())
+                ? "Llena todos los campos para descargar o enviar tu pre-cotización."
                 : "Corrige los campos marcados en rojo para descargar o enviar tu pre-cotización."}
             </p>
           ) : null}

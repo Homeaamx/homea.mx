@@ -70,7 +70,8 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
   const [aviso, setAviso] = useState<Aviso | undefined>();
   const [abierto, setAbierto] = useState(false);
   // Pre-cotización abierta al centro (cierra el cajón): Carla, 2026-10-08.
-  const [cotizando, setCotizando] = useState(false);
+  /** false = cerrada; "cotizacion" o "pedido" (total con flete incluido, 2026-12-08). */
+  const [cotizando, setCotizando] = useState<false | "cotizacion" | "pedido">(false);
   const [pendiente, iniciar] = useTransition();
   // Pieza con dos gases (Blaze): antes de agregarla se pregunta cuál (Carla, 2026-11-12).
   const [eligeGas, setEligeGas] = useState<{
@@ -326,7 +327,7 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
 
   /* ---------- Bloqueo del scroll ---------- */
   useEffect(() => {
-    document.documentElement.classList.toggle("wl-lock", abierto || cotizando);
+    document.documentElement.classList.toggle("wl-lock", abierto || Boolean(cotizando));
     return () => document.documentElement.classList.remove("wl-lock");
   }, [abierto, cotizando]);
 
@@ -367,9 +368,9 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
       cargado,
       abrir: () => setAbierto(true),
       cerrar: () => setAbierto(false),
-      abrirCotizacion: () => {
+      abrirCotizacion: (modo) => {
         setAbierto(false);
-        setCotizando(true);
+        setCotizando(modo ?? "cotizacion");
       },
       cambiar,
       quitar,
@@ -393,7 +394,7 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
                 onQuitar={quitar}
               />
               {cotizando ? (
-                <PreCotizacionModal carrito={carritoVista} onCerrar={() => setCotizando(false)} />
+                <PreCotizacionModal carrito={carritoVista} pedido={cotizando === "pedido"} onCerrar={() => setCotizando(false)} />
               ) : null}
               {eligeGas ? (
                 <div className="pc-overlay gas-overlay" role="dialog" aria-modal="true" aria-labelledby="gas-titulo" onClick={() => setEligeGas(null)}>

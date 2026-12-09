@@ -229,9 +229,14 @@ export function aCarrito(raw: CarritoRaw, { simulado = false } = {}): Carrito {
 
   const subtotal = aDinero(raw.cost.subtotalAmount);
   // Shopify solo calcula el impuesto con dirección; mientras, se estima el 16 %.
-  const iva = raw.cost.totalTaxAmount
-    ? aDinero(raw.cost.totalTaxAmount)
-    : { monto: centavos(subtotal.monto * IVA), moneda: subtotal.moneda };
+  // Ojo (2026-12-08): sin dirección Shopify ya no omite el campo, lo manda en
+  // "0.0"; tomarlo tal cual dejaba el "Total · IVA incl." SIN IVA y el ahorro
+  // inflado. Solo se usa el de Shopify cuando trae un monto real.
+  const ivaShopify = raw.cost.totalTaxAmount ? aDinero(raw.cost.totalTaxAmount) : null;
+  const iva =
+    ivaShopify && ivaShopify.monto > 0
+      ? ivaShopify
+      : { monto: centavos(subtotal.monto * IVA), moneda: subtotal.moneda };
 
   const ahorro = ahorroDe(raw);
   const subtotalLista = { monto: centavos(subtotal.monto + ahorro.monto), moneda: subtotal.moneda };

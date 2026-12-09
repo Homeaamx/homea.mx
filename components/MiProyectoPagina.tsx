@@ -13,6 +13,7 @@
 import { useCarrito } from "./CarritoContexto";
 import { ICONO_PEDIDO, ICONO_STOCK, topeAlcanzado } from "./CarritoDrawer";
 import ProyectoCierre from "./ProyectoCierre";
+import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
 import { formatearDinero, type LineaCarrito } from "@/lib/shopify/tipos";
 
 /** Importe de la línea: precio público con IVA × cantidad, en la moneda de lista. */
@@ -51,8 +52,9 @@ export default function MiProyectoPagina() {
             Tu <i>proyecto</i>.
           </h1>
           <p className="sub">
-            Reúne aquí todas las piezas de tu proyecto. Las disponibles para compra en línea se pagan directo; si
-            alguna se cotiza, el proyecto completo se envía a un ejecutivo con tu pre-cotización.
+            {COMPRA_DIRECTA_ACTIVA
+              ? "Reúne aquí todas las piezas de tu proyecto. Las disponibles para compra en línea se pagan directo; si alguna se cotiza, el proyecto completo se envía a un ejecutivo con tu pre-cotización."
+              : "Reúne aquí todas las piezas de tu proyecto y envíalo a un ejecutivo con tu pre-cotización: te confirma tiempos de entrega, costo de envío y, si hay piezas en dólares, el tipo de cambio."}
           </p>
         </div>
       </header>
@@ -195,7 +197,9 @@ export default function MiProyectoPagina() {
                     )}
                   </h3>
                   <p className="sel-aside-sub">
-                    {seCotiza
+                    {seCotiza && !COMPRA_DIRECTA_ACTIVA
+                      ? "Tu proyecto completo se envía a un ejecutivo de ventas con tu pre-cotización para confirmarte el total."
+                      : seCotiza
                       ? "Una o más piezas deben revisarse detenidamente, así que el proyecto completo se envía a un ejecutivo de ventas con tu pre-cotización."
                       : tcVencido
                         ? "Tus piezas en dólares necesitan el tipo de cambio de hoy. Un ejecutivo te lo confirma para que puedas completar tu compra."

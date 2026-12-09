@@ -3,13 +3,38 @@
 > Fuente: `OneDrive …/PAGINA WEB/PAGINA NUEVA 2026/REGLAS DE COMPRA POR MARCA_CLAUDE.xlsx` (hojas INSTRUCCIONES, MARCAS y PARÁMETROS; Carla, 2026-10-06, confirmado 2026-10-08).
 > Código: `lib/reglas/reglaMarca.ts` (la regla), `lib/shopify/normalizar.ts` (se evalúa por línea con datos de Shopify), `components/ProyectoCierre.tsx` (comentarios y botón). Datos: `data/reglas-compra.json`.
 
+## 0. EN PAUSA: todo se cotiza (Carla, 2026-12-08)
+
+Mientras no haya medidas de embalaje para calcular el envío (que varía por pieza,
+bodega de salida y destino, también en lo que está en stock), **la compra en línea
+está apagada**: `COMPRA_DIRECTA_ACTIVA = false` en `lib/flags.ts` y `decidirCompra`
+devuelve "cotizar" con motivo `pausa` para toda pieza. Ficha, tarjetas y carrito
+mandan todo a pre-cotización. Las reglas de abajo **se conservan** para reactivarlas
+(volver la bandera a `true`) cuando haya embalaje de ciertos productos; entonces se
+ajustan los mensajes de pago.
+
+Mensaje único mientras dure la pausa (cubre tiempos de entrega variables, costo de
+envío variable y tipo de cambio si hay dólares):
+
+| Dónde | Texto |
+|-------|-------|
+| Ficha (nota bajo el botón) | "Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino[, y el tipo de cambio vigente]." |
+| Mi proyecto (nota bajo los totales) | "Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación. [Las **piezas en dólares** están calculadas con el **tipo de cambio al <fecha>**, que puede cambiar al día de tu pago.] Tu listado se enviará a **un ejecutivo de ventas** para confirmarte el total." |
+| Botón | "Enviar listado a un ejecutivo" |
+| Aviso "Antes de continuar" | "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:" · **Tiempo de entrega:** varía según cada pieza y su disponibilidad. · **Costo de envío:** varía según el equipo y el destino; incluido en Querétaro y San Miguel de Allende; recoger sin costo en la bodega de Querétaro. · [**Tipo de cambio:** las piezas en dólares se cobran en pesos al tipo de cambio vigente el día de tu pago.] → "Continuar con pre-cotización" |
+| Pre-cotización (al pie de los totales) | "Tu ejecutivo te confirmará los tiempos de entrega estimados y el costo de envío a tu domicilio, que varían por pieza y destino[, y el tipo de cambio vigente para las piezas en dólares]." |
+
+Lo que va entre [ ] solo sale si hay piezas en dólares.
+
+**Límite de monto: $50,000 MXN con IVA** por pieza desde 2026-12-08 (antes $100,000).
+
 ## 1. La regla, en orden (el primero que aplica gana)
 
 | # | Regla | Resultado | Quién lo decide |
 |---|-------|-----------|-----------------|
 | 1 | La pieza está **en stock / oferta** (inventario físico, `filtros.disponibilidad = En stock`) | **Se compra en línea**, siempre, sin importar marca ni monto | Shopify (metafield) |
 | 2 | La marca está en la lista **"Solo cotizar"** | **Se cotiza** | Columna *REGLA DE LA MARCA* del Excel → `soloCotizar` en el JSON |
-| 3 | El precio de venta unitario pasa del **monto límite: $100,000 MXN con IVA** (hoja PARÁMETROS) | **Se cotiza** | `limiteMxnConIva` en el JSON |
+| 3 | El precio de venta unitario pasa del **monto límite: $50,000 MXN con IVA** (hoja PARÁMETROS; $100,000 hasta 2026-12-08) | **Se cotiza** | `limiteMxnConIva` en el JSON |
 | 4 | Todo lo demás | **Se compra en línea** | — |
 
 Reglas de conjunto:

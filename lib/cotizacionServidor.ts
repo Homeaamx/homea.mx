@@ -21,7 +21,8 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { productoPorSku } from "@/lib/catalogo";
-import type { DatosCliente, PartidaCotizacion, PartidaRef } from "@/lib/cotizacion";
+import { DATOS_VACIOS, nombreCompleto, type DatosCliente, type PartidaCotizacion, type PartidaRef } from "@/lib/cotizacion";
+import { origenPublico } from "@/lib/origen";
 import { adminFetch } from "@/lib/shopify/admin";
 import { productoVivoPorSku } from "@/lib/shopify/catalogoVivo";
 import { lineaSpec, nombreYSerie } from "@/lib/shopify/htmlCatalogo";
@@ -106,8 +107,12 @@ export function gidDe(ref: string): string | null {
   return `${PREFIJO_GID}${numero}`;
 }
 
-/** "#D12" → "HW-D12": el folio del documento es el número del borrador en Shopify. */
-export const folioDeBorrador = (nombre: string) => `HW-${nombre.replace(/^#/, "")}`;
+/**
+ * El folio del documento ES el número del borrador, tal como sale en Shopify
+ * (Pedidos → Borradores): "#D12" (Carla, 2026-12-08; antes "HW-D12", que obligaba
+ * al vendedor a traducirlo para encontrarlo).
+ */
+export const folioDeBorrador = (nombre: string) => `#${nombre.replace(/^#/, "")}`;
 
 /* ---------- Borrador ------------------------------------------------------ */
 
@@ -154,7 +159,34 @@ const LEER = /* GraphQL */ `
       name
       createdAt
       status
+      tags
+      updatedAt
+      note2
       metafield(namespace: "homea", key: "cotizacion") { value }
+      subtotalPriceSet { shopMoney { amount } }
+      totalTaxSet { shopMoney { amount } }
+      totalPriceSet { shopMoney { amount } }
+      shippingLine { title originalPriceSet { shopMoney { amount } } discountedPriceSet { shopMoney { amount } } }
+      lineItems(first: 100) {
+        nodes {
+          sku
+          title
+          quantity
+          variant { id }
+          originalUnitPriceSet { shopMoney { amount } }
+          discountedTotalSet { shopMoney { amount } }
+          image { url }
+        }
+      }
+    }
+  }
+`;
+
+const NOTA = /* GraphQL */ `
+  mutation notaPreCotizacion($id: ID!, $input: DraftOrderInput!) {
+    draftOrderUpdate(id: $id, input: $input) {
+      draftOrder { id }
+      userErrors { field message }
     }
   }
 `;
@@ -163,7 +195,19 @@ const CORREO = /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i;
 const n2 = (x: number) =>
   new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(x);
 
-function entradaBorrador(partidas: PartidaArmada[], datos: DatosCliente, fechaIso: string) {
+/** Etiquetas del borrador: toda pre-cotización web, y además el pedido con flete por cotizar (Flow avisa con ella). */
+export const ETIQUETA_PRECOTIZACION = "pre-cotizacion-web";
+export const ETIQUETA_PEDIDO_FLETE = "pedido-flete-por-cotizar";
+/**
+ * Cotización final (Carla, 2026-12-08): el vendedor ajusta el borrador en Shopify
+ * (precios, descuentos, flete), le pone esta etiqueta y la misma liga /c/<ref>
+ * deja de ser la pre-cotización congelada: lee el borrador VIVO, se titula
+ * "Cotización" y lleva los datos bancarios para pagar por transferencia (sin
+ * comisión de Shopify; el vendedor luego lo marca como pagado).
+ */
+export const ETIQUETA_COTIZACION_FINAL = "cotizacion-final";
+
+function entradaBorrador(partidas: PartidaArmada[], datos: DatosCliente, fechaIso: string, pedido = false) {
   const documento: DocumentoGuardado = {
     v: 1,
     fechaIso,
@@ -171,7 +215,7 @@ function entradaBorrador(partidas: PartidaArmada[], datos: DatosCliente, fechaIs
     partidas: partidas.map(({ variantId: _v, ...p }) => p),
   };
   const contacto = [
-    datos.nombre,
+    nombreCompleto(datos),
     `Tel. ${datos.telefono}`,
     [datos.ciudad, datos.cp].filter(Boolean).join(" "),
     datos.correo,
@@ -180,17 +224,20 @@ function entradaBorrador(partidas: PartidaArmada[], datos: DatosCliente, fechaIs
     // El vendedor lo ve en el admin tal cual; el teléfono no va en `phone` porque
     // Shopify rechaza los que no estén en formato internacional.
     note: [
-      "Pre-cotización enviada desde homea.mx.",
+      pedido
+        ? "PEDIDO desde homea.mx: el cliente quiere comprar. Cotizar el flete, agregarlo al borrador y enviarle la factura (liga de pago)."
+        : "Pre-cotización enviada desde homea.mx.",
       contacto.join(" · "),
       datos.proyecto ? `Proyecto: ${datos.proyecto}` : "",
     ]
       .filter(Boolean)
       .join("\n"),
-    tags: ["pre-cotizacion-web"],
+    tags: pedido ? [ETIQUETA_PRECOTIZACION, ETIQUETA_PEDIDO_FLETE] : [ETIQUETA_PRECOTIZACION],
     ...(CORREO.test(datos.correo) ? { email: datos.correo } : {}),
     visibleToCustomer: false,
     customAttributes: [
       { key: "Nombre", value: datos.nombre },
+      { key: "Apellido", value: datos.apellido },
       { key: "Teléfono", value: datos.telefono },
       { key: "Ciudad", value: datos.ciudad },
       { key: "CP", value: datos.cp },
@@ -228,6 +275,7 @@ export async function guardarPreCotizacion(
   refs: PartidaRef[],
   datos: DatosCliente,
   refAnterior?: string,
+  pedido = false,
 ): Promise<PreCotizacionCreada | null> {
   const partidas = (await Promise.all(refs.map((r) => armarPartida(r.sku, r.cantidad, r.tono)))).filter(
     (x): x is PartidaArmada => x !== null,
@@ -235,7 +283,7 @@ export async function guardarPreCotizacion(
   if (!partidas.length) return null;
 
   const fechaIso = new Date().toISOString();
-  const input = entradaBorrador(partidas, datos, fechaIso);
+  const input = entradaBorrador(partidas, datos, fechaIso, pedido);
   const anterior = refAnterior ? gidDe(refAnterior) : null;
 
   let borrador: Borrador | null = null;
@@ -260,29 +308,181 @@ export async function guardarPreCotizacion(
   }
   if (!borrador) return null;
 
+  const ref = refDe(borrador.id);
+  // La liga del documento queda en la nota del borrador: es la que el vendedor
+  // abre para descargar la cotización final. Va en una segunda llamada porque la
+  // liga depende del id, que no existe hasta crear el borrador (y al actualizarlo
+  // la nota se reescribe).
+  const liga = `${await origenPublico()}/c/${ref}`;
+  await adminFetch(NOTA, { id: borrador.id, input: { note: notaConLiga(input.note, liga, partidas) } }, 8000);
+
   return {
-    ref: refDe(borrador.id),
+    ref,
     folio: folioDeBorrador(borrador.name),
     fechaIso,
     partidas: partidas.map(({ variantId: _v, ...p }) => p),
   };
 }
 
-/** El documento guardado de /c/<ref>, o null si la liga no es válida o el borrador ya no existe. */
+/** Lo que el vendedor dejó en el borrador, en pesos y sin IVA, para la cotización final. */
+export interface CotizacionFinal {
+  partidas: PartidaCotizacion[];
+  flete: { titulo: string; monto: number } | null;
+  subtotal: number;
+  ahorro: number;
+  iva: number;
+  total: number;
+}
+
+/**
+ * Nota del borrador: lo del cliente, la liga del documento y un renglón
+ * "Entrega <modelo>:" por pieza para que el vendedor escriba el tiempo de entrega
+ * (cada marca y bodega tarda distinto). Lo que escriba ahí sale en la cotización
+ * final debajo de la pieza; "Entrega: …" sin modelo vale para todas.
+ */
+function notaConLiga(nota: string, liga: string, partidas: PartidaCotizacion[]): string {
+  return [
+    nota,
+    `Documento: ${liga}`,
+    "",
+    "Tiempos de entrega para la cotización final (escribe después de los dos puntos):",
+    ...partidas.map((p) => `Entrega ${p.sku}: `),
+  ].join("\n");
+}
+
+/** "Entrega HM8020NN1: 3 semanas" → { HM8020NN1: "3 semanas" }; "Entrega: …" → clave "*". */
+export function entregasDeNota(nota: string | null | undefined): Record<string, string> {
+  const fuera: Record<string, string> = {};
+  for (const linea of (nota ?? "").split(/\r?\n/)) {
+    const m = /^\s*entrega(?:\s+(\S[^:]*?))?\s*:\s*(.*?)\s*$/i.exec(linea);
+    if (!m || !m[2]) continue;
+    fuera[m[1] ? m[1].trim().toUpperCase() : "*"] = m[2];
+  }
+  return fuera;
+}
+
+/** Artículo personalizado del vendedor que es flete ("Flete a Monterrey"): va al renglón de flete, no a las partidas. */
+const esFlete = (l: { title: string; variant: { id: string } | null }) => !l.variant && /^\s*flete\b/i.test(l.title);
+
+type Monto = { shopMoney: { amount: string } };
+type BorradorLeido = {
+  id: string;
+  name: string;
+  tags: string[];
+  updatedAt: string;
+  note2: string | null;
+  metafield: { value: string } | null;
+  subtotalPriceSet: Monto;
+  totalTaxSet: Monto;
+  totalPriceSet: Monto;
+  shippingLine: { title: string; originalPriceSet: Monto; discountedPriceSet: Monto } | null;
+  lineItems: {
+    nodes: {
+      sku: string | null;
+      title: string;
+      quantity: number;
+      variant: { id: string } | null;
+      originalUnitPriceSet: Monto;
+      discountedTotalSet: Monto;
+      image: { url: string } | null;
+    }[];
+  };
+};
+
+const monto = (m: Monto | null | undefined) => Number.parseFloat(m?.shopMoney.amount ?? "0") || 0;
+
+/**
+ * Partidas del borrador vivo. Precio de lista en pesos: el precio del borrador
+ * más el descuento web que traía la pre-cotización (misma proporción), para que
+ * el cliente siga viendo su ahorro; lo que el vendedor descuente en Shopify se
+ * suma al descuento. Las piezas que el vendedor agregó salen con su título.
+ */
+function partidasFinales(b: BorradorLeido, guardadas: PartidaCotizacion[]): PartidaCotizacion[] {
+  const entregas = entregasDeNota(b.note2);
+  return b.lineItems.nodes
+    .filter((l) => l.quantity > 0 && !esFlete(l))
+    .map((l) => {
+      const previa = guardadas.find((p) => l.sku && p.sku.toUpperCase() === l.sku.toUpperCase());
+      const precio = monto(l.originalUnitPriceSet);
+      const proporcion = previa && previa.lista > 0 ? previa.descuento / previa.lista : 0;
+      const lista = proporcion > 0 && proporcion < 1 ? c2(precio / (1 - proporcion)) : precio;
+      const unitario = c2(monto(l.discountedTotalSet) / l.quantity);
+      const base: PartidaCotizacion = previa
+        ? { ...previa, preliminar: undefined }
+        : {
+            sku: l.sku || "—",
+            cantidad: l.quantity,
+            marca: "",
+            nombre: l.title,
+            serie: null,
+            descripcion: "",
+            imagen: l.image?.url ?? null,
+            ficha: null,
+            moneda: "MXN",
+            lista: 0,
+            descuento: 0,
+            enStock: false,
+          };
+      const entrega = (l.sku && entregas[l.sku.trim().toUpperCase()]) || entregas["*"];
+      return {
+        ...base,
+        cantidad: l.quantity,
+        moneda: "MXN",
+        lista,
+        descuento: c2(Math.max(0, lista - unitario)),
+        ...(entrega ? { entrega } : {}),
+      };
+    });
+}
+
+function cotizacionFinal(b: BorradorLeido, guardadas: PartidaCotizacion[]): CotizacionFinal {
+  const partidas = partidasFinales(b, guardadas);
+  const subtotal = c2(partidas.reduce((s, p) => s + p.lista * p.cantidad, 0));
+  // El flete puede venir como envío del borrador ("Agregar envío o entrega") o como
+  // artículo personalizado "Flete a …" (este sí lleva IVA: la tienda no cobra
+  // impuesto sobre el envío). Se suman en un solo renglón.
+  const articulos = b.lineItems.nodes.filter(esFlete);
+  const fleteArticulos = c2(articulos.reduce((s, l) => s + monto(l.discountedTotalSet), 0));
+  const fleteEnvio = b.shippingLine ? monto(b.shippingLine.discountedPriceSet ?? b.shippingLine.originalPriceSet) : 0;
+  const titulo = articulos[0]?.title.trim() || b.shippingLine?.title || "Flete";
+  const flete = articulos.length || b.shippingLine ? { titulo, monto: c2(fleteArticulos + fleteEnvio) } : null;
+  return {
+    partidas,
+    flete,
+    subtotal,
+    // subtotalPrice de Shopify ya trae descuentos por pieza y del pedido (y el flete si es artículo).
+    ahorro: c2(subtotal - (monto(b.subtotalPriceSet) - fleteArticulos)),
+    iva: monto(b.totalTaxSet),
+    total: monto(b.totalPriceSet),
+  };
+}
+
+/**
+ * El documento de /c/<ref>, o null si la liga no es válida o el borrador ya no
+ * existe. Con la etiqueta `cotizacion-final` trae además `final`: el borrador
+ * vivo, tal como lo dejó el vendedor, y la fecha de su último cambio.
+ */
 export async function leerPreCotizacion(
   ref: string,
-): Promise<(DocumentoGuardado & { folio: string }) | null> {
+): Promise<(DocumentoGuardado & { folio: string; final: CotizacionFinal | null }) | null> {
   const gid = gidDe(ref);
   if (!gid) return null;
-  const r = await adminFetch<{
-    draftOrder: { id: string; name: string; metafield: { value: string } | null } | null;
-  }>(LEER, { id: gid }, 8000);
-  const valor = r?.draftOrder?.metafield?.value;
-  if (!r?.draftOrder || !valor) return null;
+  const r = await adminFetch<{ draftOrder: BorradorLeido | null }>(LEER, { id: gid }, 8000);
+  const b = r?.draftOrder;
+  const valor = b?.metafield?.value;
+  if (!b || !valor) return null;
   try {
     const doc = JSON.parse(valor) as DocumentoGuardado;
     if (doc.v !== 1 || !Array.isArray(doc.partidas)) return null;
-    return { ...doc, folio: folioDeBorrador(r.draftOrder.name) };
+    const final = b.tags.includes(ETIQUETA_COTIZACION_FINAL) ? cotizacionFinal(b, doc.partidas) : null;
+    return {
+      ...doc,
+      fechaIso: final ? b.updatedAt : doc.fechaIso,
+      // Las guardadas antes del 2026-12-08 no traen apellido.
+      datos: { ...DATOS_VACIOS, ...doc.datos },
+      folio: folioDeBorrador(b.name),
+      final,
+    };
   } catch {
     return null;
   }

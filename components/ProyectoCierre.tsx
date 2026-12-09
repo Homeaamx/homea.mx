@@ -26,6 +26,7 @@ import { SITE_URL } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
 import { prepararPago } from "@/app/acciones/medicionPago";
+import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
 
 import AvisoCierre, { type TipoAviso } from "./AvisoCierre";
 import ConNegritas from "./ConNegritas";
@@ -97,6 +98,16 @@ function textoBloqueo(carrito: Carrito): string | null {
  */
 export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
+  if (carrito.modo === "cotizacion" && !COMPRA_DIRECTA_ACTIVA) {
+    // Compra en línea en pausa (Carla, 2026-12-08): un solo mensaje para todo.
+    return [
+      `Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación.${
+        hayDolares(carrito)
+          ? ` Las **piezas en dólares** están calculadas con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "del día"}**, que puede cambiar al día de tu pago.`
+          : ""
+      } Tu listado se enviará a **un ejecutivo de ventas** para confirmarte el total.`,
+    ];
+  }
   if (carrito.modo === "cotizacion") {
     return [
       `Totales con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "al día"}**, tu listado se enviará a **un ejecutivo de ventas** para confirmar montos y **tiempos estimados de entrega**.`,
@@ -245,6 +256,7 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
       {confirmar ? (
         <AvisoCierre
           tipo={confirmar}
+          dolares={dolares}
           href={confirmar === "cotizacion" || confirmar === "tc-vencido" ? undefined : (carrito.checkoutUrl ?? undefined)}
           onContinuar={() => {
             setConfirmar(null);
@@ -254,8 +266,10 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
             confirmar === "cotizacion" || confirmar === "tc-vencido"
               ? undefined
               : () => {
+                  // Opción B del flete (2026-12-08): el total con flete incluido lo
+                  // arma el ejecutivo a partir de la pre-cotización, como pedido.
                   setConfirmar(null);
-                  ctx?.abrirCotizacion();
+                  ctx?.abrirCotizacion("pedido");
                 }
           }
           onPagar={() => {
@@ -266,7 +280,8 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
             });
             // Deja en el carrito el consentimiento y las cookies de Meta para que
             // la compra llegue también desde el servidor (app/api/shopify/pedidos).
-            return prepararPago(window.homeaConsent?.actual() ?? null);
+            // Dar clic en "Pagar" en el aviso es aceptar el flete por pagar (AvisoCierre): queda anotado en el pedido.
+            return prepararPago(window.homeaConsent?.actual() ?? null, true);
           }}
           onCerrar={() => setConfirmar(null)}
         />

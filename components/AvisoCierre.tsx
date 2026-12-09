@@ -12,23 +12,39 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 
+import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
+
 import ConNegritas from "./ConNegritas";
 
 export type TipoAviso = "pago-usd" | "pago" | "cotizacion" | "tc-vencido";
 
+/**
+ * Pago en línea (Carla, 2026-12-08, segunda versión): el aviso es breve, empieza
+ * con «Al dar clic en "Pagar" acepto las siguientes condiciones:» y las despliega
+ * en viñetas. Dar clic en Pagar ES la aceptación (sin casilla); queda anotada en
+ * el pedido (atributo "Flete", app/acciones/medicionPago.ts). Todo lo que se
+ * puede pagar en línea lleva el flete por pagar: el checkout de Shopify no puede
+ * calcularlo (depende de la bodega de salida, el destino, la marca y el equipo).
+ * La opción B ("total con flete incluido") pasa por la pre-cotización.
+ */
+const INTRO_PAGO = "Al dar clic en «Pagar», acepto las siguientes condiciones:";
+const FLETE = [
+  "**Flete por pagar:** fuera de **Querétaro y San Miguel de Allende**, un ejecutivo me cotiza el flete y me lo envía para pago **antes de la entrega**.",
+  "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
+];
+const ENTREGA = "**Tiempo de entrega estimado:** lo confirma un ejecutivo de ventas.";
+
 /** Textos de Carla, con redacción pulida (2026-11-04); lo que va entre **…** sale en negritas (2026-11-05). */
-const AVISOS: Record<TipoAviso, { texto: string; pie?: string; boton: string }> = {
+const AVISOS: Record<TipoAviso, { texto: string; vinetas?: string[]; pie?: string; boton: string }> = {
   "pago-usd": {
-    texto:
-      "Uno o más de tus productos tienen **precio en dólares**. Te recomendamos **contactar a un ejecutivo** para que te proporcione la información completa de tu producto, los **tiempos de entrega estimados** y **el tipo de cambio vigente**, y así evitar cualquier imprevisto.",
-    pie: "Si estás de acuerdo, haz clic en «Continuar con pago».",
-    boton: "Continuar con pago",
+    texto: INTRO_PAGO,
+    vinetas: ["**Precio en dólares:** se cobra en pesos al **tipo de cambio del día**.", ENTREGA, ...FLETE],
+    boton: "Pagar",
   },
   pago: {
-    texto:
-      "Antes de continuar con tu compra, te recomendamos **contactar a un ejecutivo de ventas** para que te proporcione un **tiempo de entrega estimado** más preciso y así evitar cualquier imprevisto.",
-    pie: "Si deseas continuar con tu compra, haz clic en «Continuar con pago».",
-    boton: "Continuar con pago",
+    texto: INTRO_PAGO,
+    vinetas: [ENTREGA, ...FLETE],
+    boton: "Pagar",
   },
   // Pagar con el tipo de cambio de un día anterior (Carla, 2026-11-05): no se paga, va al ejecutivo.
   "tc-vencido": {
@@ -43,13 +59,35 @@ const AVISOS: Record<TipoAviso, { texto: string; pie?: string; boton: string }> 
   },
 };
 
+/**
+ * Mensaje único mientras la compra en línea está en pausa (Carla, 2026-12-08):
+ * todo va a pre-cotización, también lo que está en stock. Cubre lo que varía:
+ * tiempo de entrega, costo de envío y, si hay piezas en dólares, tipo de cambio.
+ */
+function avisoEnPausa(dolares: boolean) {
+  return {
+    texto: "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:",
+    vinetas: [
+      "**Tiempo de entrega:** varía según cada pieza y su disponibilidad.",
+      "**Costo de envío:** varía según el equipo y el destino. Está incluido en **Querétaro y San Miguel de Allende**, y puedes **recoger sin costo** en nuestra bodega de Querétaro.",
+      ...(dolares
+        ? ["**Tipo de cambio:** las piezas con precio en dólares se cobran en pesos al **tipo de cambio vigente** el día de tu pago."]
+        : []),
+    ],
+    pie: "A continuación, llena tus datos y enviaremos tu pre-cotización.",
+    boton: "Continuar con pre-cotización",
+  };
+}
+
 interface Props {
   tipo: TipoAviso;
+  /** ¿El proyecto trae piezas en dólares? Agrega la viñeta del tipo de cambio en el aviso de pausa. */
+  dolares?: boolean;
   /** Destino del botón principal cuando es un enlace (checkout de Shopify). */
   href?: string;
   /** Acción del botón principal cuando no es enlace (abrir la pre-cotización). */
   onContinuar?: () => void;
-  /** Salida a un ejecutivo en los avisos de pago (abre la pre-cotización). */
+  /** Opción B en los avisos de pago: pedir el total con flete incluido (abre la pre-cotización como pedido). */
   onEjecutivo?: () => void;
   /** Se avisa al pulsar el enlace al checkout (medición de begin_checkout). Si
    *  devuelve una promesa (anotar el carrito para medir la compra), el enlace la
@@ -78,9 +116,11 @@ function irAlPago(e: MouseEvent<HTMLAnchorElement>, href: string, onPagar?: () =
   void Promise.race([pendiente.catch(() => undefined), tope]).then(() => window.location.assign(href));
 }
 
-export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
-  const aviso = AVISOS[tipo];
+export default function AvisoCierre({ tipo, dolares = false, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
+  const aviso = tipo === "cotizacion" && !COMPRA_DIRECTA_ACTIVA ? avisoEnPausa(dolares) : AVISOS[tipo];
   const principal = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
+  // Solo los avisos de pago llevan el flete (y la opción B del total con flete).
+  const conFlete = tipo === "pago" || tipo === "pago-usd";
 
   useEffect(() => {
     principal.current?.focus();
@@ -112,9 +152,20 @@ export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPa
           <Alerta />
           <h2 id="aviso-cierre-titulo">Antes de continuar</h2>
         </div>
-        <p id="aviso-cierre-texto" className="aviso-cierre-texto">
-          <ConNegritas texto={aviso.texto} />
-        </p>
+        <div id="aviso-cierre-texto" className="aviso-cierre-texto">
+          <p>
+            <ConNegritas texto={aviso.texto} />
+          </p>
+          {aviso.vinetas ? (
+            <ul className="aviso-cierre-vinetas">
+              {aviso.vinetas.map((v) => (
+                <li key={v}>
+                  <ConNegritas texto={v} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
         {aviso.pie ? <p className="aviso-cierre-pie">{aviso.pie}</p> : null}
         <div className="aviso-cierre-acciones">
           {href ? (
@@ -129,7 +180,7 @@ export default function AvisoCierre({ tipo, href, onContinuar, onEjecutivo, onPa
           <div className="aviso-cierre-otras">
             {onEjecutivo ? (
               <button type="button" className="cart-aviso-link" onClick={onEjecutivo}>
-                Prefiero hablar con un ejecutivo
+                {conFlete ? "Prefiero recibir el total con flete incluido" : "Prefiero hablar con un ejecutivo"}
               </button>
             ) : null}
             <button type="button" className="cart-aviso-link" onClick={onCerrar}>

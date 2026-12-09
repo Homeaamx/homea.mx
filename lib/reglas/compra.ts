@@ -2,7 +2,7 @@
 //
 // Regla vigente (Carla, 2026-10-06), en lib/reglas/reglaMarca.ts: por pieza,
 // (1) en stock → se compra; (2) marca "solo cotizar" → se cotiza; (3) más de
-// $100,000 MXN con IVA → se cotiza; (4) lo demás → se compra. TODA pieza entra
+// $50,000 MXN con IVA (antes $100,000; Carla 2026-12-08) → se cotiza; (4) lo demás → se compra. TODA pieza entra
 // al proyecto; es al cerrar cuando se decide: si todas se compran, el proyecto
 // va al checkout de Shopify; si alguna se cotiza, el proyecto completo se manda
 // al vendedor por WhatsApp (PLAN-DE-FASES §4.5, "carrito mixto").

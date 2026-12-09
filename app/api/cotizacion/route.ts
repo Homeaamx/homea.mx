@@ -50,7 +50,7 @@ export async function POST(request: Request) {
   const d = (cuerpo.datos ?? {}) as Record<string, unknown>;
   const campo = (k: string) => (typeof d[k] === "string" ? (d[k] as string) : "");
   const datos = datosDeQuery((k) =>
-    ({ n: campo("nombre"), t: campo("telefono"), c: campo("ciudad"), z: campo("cp"), e: campo("correo"), y: campo("proyecto") })[k],
+    ({ n: campo("nombre"), a: campo("apellido"), t: campo("telefono"), c: campo("ciudad"), z: campo("cp"), e: campo("correo"), y: campo("proyecto") })[k],
   );
   if (!refs.length || !datos.nombre || !datos.telefono) {
     return NextResponse.json({ ok: false, motivo: "incompleta" }, { status: 400 });
@@ -63,7 +63,7 @@ export async function POST(request: Request) {
   }
 
   const anterior = typeof cuerpo.ref === "string" ? cuerpo.ref.slice(0, 40) : undefined;
-  const hecha = await guardarPreCotizacion(refs, datos, anterior);
+  const hecha = await guardarPreCotizacion(refs, datos, anterior, cuerpo.pedido === true);
   if (!hecha) return NextResponse.json({ ok: false, motivo: "shopify" }, { status: 502 });
 
   const url = `${new URL(request.url).origin}/c/${hecha.ref}`;

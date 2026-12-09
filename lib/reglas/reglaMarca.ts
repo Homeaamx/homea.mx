@@ -12,12 +12,13 @@
 // usa la regla vieja de moneda; migrarla es un pendiente del plan (§4.5).
 
 import reglas from "@/data/reglas-compra.json";
+import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
 
 export type Accion = "comprar" | "cotizar";
 
 export interface Decision {
   accion: Accion;
-  motivo: "stock" | "marca" | "pieza" | "monto" | "general";
+  motivo: "pausa" | "stock" | "marca" | "pieza" | "monto" | "general";
 }
 
 /** "Sub-Zero" / "sub-zero" / "SUB ZERO" → "subzero": vendor y slug se comparan así. */
@@ -37,7 +38,7 @@ export const LIMITE_MXN_CON_IVA = reglas.limiteMxnConIva;
 /**
  * ¿Es una pieza de monto alto? Precio unitario en pesos CON IVA mayor al límite
  * de data/reglas-compra.json: el mismo criterio que `decidirCompra` (Carla,
- * 2026-10-08: "$100,000 con IVA"). El cajón de "Mi proyecto" lo usa para
+ * 2026-10-08: "$100,000 con IVA"; $50,000 desde 2026-12-08). El cajón de "Mi proyecto" lo usa para
  * recomendar cotizarla con un ejecutivo aunque esté en stock y se pueda pagar.
  */
 export function montoAlto(precioMxnConIva: number): boolean {
@@ -59,6 +60,9 @@ export function decidirCompra({
   precioMxnConIva: number;
   enStock: boolean;
 }): Decision {
+  // Compra en línea en pausa (Carla, 2026-12-08): todo se cotiza, la regla de abajo
+  // se conserva para cuando se reactive (lib/flags.ts).
+  if (!COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "pausa" };
   if (enStock) return { accion: "comprar", motivo: "stock" };
   if (marcaSoloCotiza(vendor)) return { accion: "cotizar", motivo: "marca" };
   if (sku && SKUS_SOLO_COTIZAR.has(sku.toUpperCase())) return { accion: "cotizar", motivo: "pieza" };

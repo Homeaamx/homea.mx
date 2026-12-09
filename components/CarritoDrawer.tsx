@@ -19,6 +19,8 @@
 import type { Aviso, Carrito, LineaCarrito } from "@/lib/shopify/tipos";
 import { formatearDinero } from "@/lib/shopify/tipos";
 
+import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
+
 import ProyectoCierre from "./ProyectoCierre";
 
 /** Íconos de disponibilidad: las mismas figuras que las tarjetas del catálogo
@@ -103,8 +105,9 @@ export default function CarritoDrawer({
             <div className="wl-empty">
               <p>Tu proyecto está vacío.</p>
               <p className="wl-empty-sub">
-                Agrega piezas desde el catálogo. Las que cumplen la regla de compra se pagan en
-                línea; si alguna se cotiza, el proyecto completo va a un especialista por WhatsApp.
+                {COMPRA_DIRECTA_ACTIVA
+                  ? "Agrega piezas desde el catálogo. Las que cumplen la regla de compra se pagan en línea; si alguna se cotiza, el proyecto completo va a un especialista por WhatsApp."
+                  : "Agrega piezas desde el catálogo y envía tu proyecto a un ejecutivo: te confirma tiempos de entrega, costo de envío y el total."}
               </p>
             </div>
           ) : (

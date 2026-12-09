@@ -28,7 +28,15 @@ type ConsentimientoPago = { analitica?: boolean; publicidad?: boolean } | null;
 /** Las cookies de Meta tienen un formato fijo; lo demás se descarta. */
 const COOKIE_META = /^fb\.\d\.\d+\.[\w.-]{1,200}$/;
 
-export async function prepararPago(consentimiento: ConsentimientoPago): Promise<void> {
+/**
+ * Lo que el vendedor ve en el pedido (Detalles adicionales) cuando el cliente
+ * aceptó el flete por pagar al dar clic en "Pagar" (Carla, 2026-12-08). Sin guion bajo
+ * para que Shopify lo muestre; Flow lo usa para avisar al ejecutivo. (Un archivo
+ * "use server" solo puede exportar funciones: por eso no se exporta.)
+ */
+const ATRIBUTO_FLETE = { clave: "Flete", valor: "Por cotizar · el cliente aceptó cubrirlo antes de la entrega" } as const;
+
+export async function prepararPago(consentimiento: ConsentimientoPago, fleteAceptado = false): Promise<void> {
   try {
     const idCarrito = await leerIdCarrito();
     if (!idCarrito) return;
@@ -37,6 +45,7 @@ export async function prepararPago(consentimiento: ConsentimientoPago): Promise<
     const atributos: { key: string; value: string }[] = [
       { key: ATRIBUTOS_MEDICION.origen, value: "web" },
       { key: ATRIBUTOS_MEDICION.publicidad, value: publicidad ? "1" : "0" },
+      ...(fleteAceptado ? [{ key: ATRIBUTO_FLETE.clave, value: ATRIBUTO_FLETE.valor }] : []),
     ];
     if (publicidad) {
       const galletas = await cookies();
