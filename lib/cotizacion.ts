@@ -179,6 +179,12 @@ export interface PartidaCotizacion {
   preliminar?: boolean;
   /** Tiempo de entrega que el vendedor escribió en la nota del borrador (solo la cotización final). */
   entrega?: string;
+  /**
+   * Renglón de servicio, no de producto: el flete de la cotización final va como
+   * una partida más (Carla, 2026-12-09) para que el subtotal ya lo incluya y no se
+   * confundan los montos. Sin "En stock / Bajo pedido".
+   */
+  servicio?: boolean;
 }
 
 export interface TotalesMoneda {

@@ -238,9 +238,12 @@ Cláusula de flete y demás condiciones comerciales: `lib/condicionesComerciales
 - **Pre-cotización / pedido B (borrador #D…), forma recomendada:** en la sección
   Productos → **Agregar artículo personalizado** → nombre que empiece con "Flete"
   ("Flete a Monterrey"), precio sin IVA, cantidad 1, **con impuestos** y sin envío
-  físico. Así lleva IVA (la tienda no cobra impuesto sobre el envío) y la cotización
-  final lo pone en el renglón de flete, no como producto. También sirve "Agregar
-  envío o entrega" en la sección Pago, cuando Shopify lo muestra, pero sin IVA.
+  físico. Así lleva IVA (la tienda no cobra impuesto sobre el envío). En la
+  cotización (en revisión y final) el flete sale como **el último renglón de la
+  tabla** (modelo FLETE, "Envío a domicilio") y ya va sumado en el Subtotal, para que
+  Subtotal − Ahorro + IVA = Total se lea sin confusión (Carla, 2026-12-09). También
+  sirve "Agregar envío o entrega" en la sección Pago, cuando Shopify lo muestra,
+  pero sin IVA; sale en el mismo renglón.
 - **Pedido ya pagado (A):** el pedido → **Editar** → **Agregar artículo
   personalizado** "Flete a …" → guardar → **Enviar factura** por el saldo pendiente.
 

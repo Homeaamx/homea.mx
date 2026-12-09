@@ -332,10 +332,12 @@ export async function guardarPreCotizacion(
   };
 }
 
-/** Lo que el vendedor dejó en el borrador, en pesos y sin IVA, para la cotización final. */
+/**
+ * Lo que el vendedor dejó en el borrador, en pesos y sin IVA, para la cotización
+ * final. El flete viene como la última partida (`servicio`), ya sumado al subtotal.
+ */
 export interface CotizacionFinal {
   partidas: PartidaCotizacion[];
-  flete: { titulo: string; monto: number } | null;
   subtotal: number;
   ahorro: number;
   iva: number;
@@ -444,8 +446,8 @@ function partidasFinales(b: BorradorLeido, guardadas: PartidaCotizacion[]): Part
 }
 
 function cotizacionFinal(b: BorradorLeido, guardadas: PartidaCotizacion[]): CotizacionFinal {
-  const partidas = partidasFinales(b, guardadas);
-  const subtotal = c2(partidas.reduce((s, p) => s + p.lista * p.cantidad, 0));
+  const productos = partidasFinales(b, guardadas);
+  const subtotalProductos = c2(productos.reduce((s, p) => s + p.lista * p.cantidad, 0));
   // El flete puede venir como envío del borrador ("Agregar envío o entrega") o como
   // artículo personalizado "Flete a …" (este sí lleva IVA: la tienda no cobra
   // impuesto sobre el envío). Se suman en un solo renglón.
@@ -453,13 +455,31 @@ function cotizacionFinal(b: BorradorLeido, guardadas: PartidaCotizacion[]): Coti
   const fleteArticulos = c2(articulos.reduce((s, l) => s + monto(l.discountedTotalSet), 0));
   const fleteEnvio = b.shippingLine ? monto(b.shippingLine.discountedPriceSet ?? b.shippingLine.originalPriceSet) : 0;
   const titulo = articulos[0]?.title.trim() || b.shippingLine?.title || "Flete";
-  const flete = articulos.length || b.shippingLine ? { titulo, monto: c2(fleteArticulos + fleteEnvio) } : null;
+  // El flete es un renglón más de la tabla (Carla, 2026-12-09): así el subtotal ya
+  // lo trae y Subtotal − Ahorro + IVA = Total se lee sin un renglón aparte.
+  const flete: PartidaCotizacion | null =
+    articulos.length || b.shippingLine
+      ? {
+          sku: "FLETE",
+          cantidad: 1,
+          marca: "",
+          nombre: titulo.charAt(0).toUpperCase() + titulo.slice(1),
+          serie: null,
+          descripcion: "Envío a domicilio",
+          imagen: null,
+          ficha: null,
+          moneda: "MXN",
+          lista: c2(fleteArticulos + fleteEnvio),
+          descuento: 0,
+          enStock: false,
+          servicio: true,
+        }
+      : null;
   return {
-    partidas,
-    flete,
-    subtotal,
+    partidas: flete ? [...productos, flete] : productos,
+    subtotal: c2(subtotalProductos + (flete?.lista ?? 0)),
     // subtotalPrice de Shopify ya trae descuentos por pieza y del pedido (y el flete si es artículo).
-    ahorro: c2(subtotal - (monto(b.subtotalPriceSet) - fleteArticulos)),
+    ahorro: c2(subtotalProductos - (monto(b.subtotalPriceSet) - fleteArticulos)),
     iva: monto(b.totalTaxSet),
     total: monto(b.totalPriceSet),
   };

@@ -241,10 +241,12 @@ export default function PreCotizacion({
                   {p.serie ? ` · ${p.serie}` : ""}
                 </strong>
                 {p.descripcion ? <span>{p.descripcion}</span> : null}
-                <span className="pc-estado">
-                  {p.enStock ? "En stock" : "Bajo pedido"}
-                  {p.preliminar ? " · precio por confirmar" : ""}
-                </span>
+                {p.servicio ? null : (
+                  <span className="pc-estado">
+                    {p.enStock ? "En stock" : "Bajo pedido"}
+                    {p.preliminar ? " · precio por confirmar" : ""}
+                  </span>
+                )}
                 {p.entrega ? <span className="pc-entrega">Entrega estimada: {p.entrega}</span> : null}
                 </div>
               </td>
@@ -316,12 +318,6 @@ export default function PreCotizacion({
               <div className="cart-subtotal proy-ahorro">
                 <span>Ahorro</span>
                 <span className="figures es-precio">−{num(final.ahorro)} MXN</span>
-              </div>
-            ) : null}
-            {final.flete ? (
-              <div className="cart-subtotal">
-                <span>{final.flete.titulo}</span>
-                <span className="figures es-precio">{final.flete.monto > 0 ? `${num(final.flete.monto)} MXN` : "Sin costo"}</span>
               </div>
             ) : null}
             <div className="cart-subtotal">
