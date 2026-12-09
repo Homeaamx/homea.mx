@@ -247,6 +247,26 @@ Cláusula de flete y demás condiciones comerciales: `lib/condicionesComerciales
 - **Pedido ya pagado (A):** el pedido → **Editar** → **Agregar artículo
   personalizado** "Flete a …" → guardar → **Enviar factura** por el saldo pendiente.
 
+### Borradores hechos a mano o duplicados: la etiqueta crea la liga (2026-12-09)
+
+El vendedor puede trabajar solo en Shopify: crea el borrador a mano (o lo
+duplica), y al ponerle `cotizacion-revision` o `cotizacion-final` Shopify avisa al
+sitio (webhooks `draft_orders/create` y `draft_orders/update` →
+`/api/shopify/borradores`). En unos segundos la nota trae su "Liga para el cliente
+(copiar y pegar):" y un renglón "Entrega <modelo>:" por pieza (recargar la página
+del borrador). Si el borrador no viene de una pre-cotización web, o es una copia de
+otro (Duplicar copia la nota con la liga del original), el sitio le arma su propio
+documento con el cliente y las piezas del borrador y cambia la liga por la suya.
+Ningún paso pasa por el navegador: no se disparan medidores de anuncios.
+Código: `lib/cotizacionLiga.ts`, `app/api/shopify/borradores/route.ts`.
+
+Alta de la suscripción (una vez, ya hecha si `webhookSubscriptions` la lista): la
+app "HOMEA Sitio Web" por la Admin API, `webhookSubscriptionCreate` con
+`DRAFT_ORDERS_CREATE` y `DRAFT_ORDERS_UPDATE` a
+`https://<dominio de producción>/api/shopify/borradores`. Al cambiar homea.mx a
+Vercel, actualizar la URL (`webhookSubscriptionUpdate`). Las ligas usan el dominio
+de producción del proyecto en Vercel (`VERCEL_PROJECT_PRODUCTION_URL`).
+
 ### Cotización en revisión: mandar cada versión hasta que quede (2026-12-09)
 
 Mientras se negocia, el vendedor modifica el borrador en Shopify (piezas,
