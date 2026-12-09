@@ -244,6 +244,27 @@ Cláusula de flete y demás condiciones comerciales: `lib/condicionesComerciales
 - **Pedido ya pagado (A):** el pedido → **Editar** → **Agregar artículo
   personalizado** "Flete a …" → guardar → **Enviar factura** por el saldo pendiente.
 
+### Cotización en revisión: mandar cada versión hasta que quede (2026-12-09)
+
+Mientras se negocia, el vendedor modifica el borrador en Shopify (piezas,
+cantidades, descuentos, flete, entregas) y le pone la etiqueta
+**`cotizacion-revision`**. La misma liga del documento ("Documento: …/c/<ref>" en la
+nota del borrador) muestra entonces el borrador vivo como **Cotización**, con la
+fecha del último cambio ("Actualizada"), **sin datos bancarios** y con el aviso de
+que sigue en revisión. El vendedor manda esa liga por WhatsApp; cada vez que vuelve a
+modificar el borrador, el cliente ve los cambios en la misma liga (se le avisa que
+la vuelva a abrir). El botón de la página le abre WhatsApp con "Revisé mi
+cotización #D…".
+
+Cuando ya quedó: cambiar la etiqueta por **`cotizacion-final`** (si se quedan las
+dos, manda la final). Sin ninguna de las dos, la liga es la pre-cotización congelada.
+
+| Etiqueta del borrador | Qué ve el cliente en /c/<ref> |
+|---|---|
+| (ninguna) | Pre-cotización: lo que vio al enviarla, congelado |
+| `cotizacion-revision` | Cotización viva, sin datos para pagar |
+| `cotizacion-final` | Cotización viva + datos para transferencia |
+
 ### Cotización final con transferencia (2026-12-08)
 
 El vendedor ajusta el borrador en Shopify (cantidades, descuentos, flete) y le pone
@@ -260,7 +281,7 @@ en `.env.local` y en Vercel (Production y Preview). Una línea por dato "Etiquet
 valor"; "# Título" abre una cuenta; "|" también separa líneas:
 
 ```
-HOMEA_DATOS_BANCARIOS="# Pesos (MXN)|Banco: …|Beneficiario: …|Cuenta: …|CLABE: …|# Dólares (USD)|Banco: …|Cuenta: …|SWIFT: …"
+HOMEA_DATOS_BANCARIOS="Beneficiario: …|Banco: …|Sucursal: …|# Cuenta pesos|Cuenta pesos No.: …|CLABE bancaria No.: …|# Cuenta USD|…"
 ```
 
 Sin la variable, la cotización final dice "Tu ejecutivo te comparte los datos

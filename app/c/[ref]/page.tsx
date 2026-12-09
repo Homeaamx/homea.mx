@@ -19,6 +19,10 @@ import BotonImprimir from "../../cotizacion/BotonImprimir";
 // `cotizacion-final` al borrador, esta misma liga lee el borrador VIVO (precios,
 // descuentos y flete que dejó en Shopify), se titula "Cotización" y lleva los
 // datos bancarios para pagar por transferencia.
+//
+// En revisión (Carla, 2026-12-09): con la etiqueta `cotizacion-revision` la liga
+// también lee el borrador vivo, para mandarle al cliente cada versión mientras se
+// negocia, pero sin datos bancarios; el botón le pide sus cambios al ejecutivo.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -32,8 +36,13 @@ export default async function PreCotizacionGuardada(props: { params: Promise<{ r
   if (!doc) notFound();
 
   const url = `${await origenPublico()}/c/${ref}`;
+  const pagar = doc.final && !doc.enRevision;
   const wa = whatsappHref(
-    doc.final ? `¡Hola! Envío el comprobante de pago de mi cotización ${doc.folio}: ${url}` : mensajeCotizacion(url),
+    pagar
+      ? `¡Hola! Envío el comprobante de pago de mi cotización ${doc.folio}: ${url}`
+      : doc.enRevision
+        ? `¡Hola! Revisé mi cotización ${doc.folio}: ${url}`
+        : mensajeCotizacion(url),
   );
 
   return (
@@ -45,11 +54,17 @@ export default async function PreCotizacionGuardada(props: { params: Promise<{ r
           partidas={doc.partidas}
           datos={doc.datos}
           final={doc.final}
-          cuentas={doc.final ? cuentasBancarias() : []}
+          cuentas={pagar ? cuentasBancarias() : []}
+          enRevision={doc.enRevision}
         />
         <footer className="cot-acciones no-print">
           <a className="btn btn-primary" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-label="cotizacion_enviar">
-            {doc.final ? "Enviar comprobante de pago por WhatsApp" : "Enviar a un ejecutivo por WhatsApp"} <span className="ar">→</span>
+            {pagar
+              ? "Enviar comprobante de pago por WhatsApp"
+              : doc.enRevision
+                ? "Comentar con mi ejecutivo por WhatsApp"
+                : "Enviar a un ejecutivo por WhatsApp"}{" "}
+            <span className="ar">→</span>
           </a>
           <BotonImprimir titulo={`${doc.final ? "Cotización" : "Pre-cotización"} HOMEA ${doc.folio.replace("#", "")}`} />
         </footer>

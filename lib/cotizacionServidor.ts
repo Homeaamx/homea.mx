@@ -206,6 +206,14 @@ export const ETIQUETA_PEDIDO_FLETE = "pedido-flete-por-cotizar";
  * comisión de Shopify; el vendedor luego lo marca como pagado).
  */
 export const ETIQUETA_COTIZACION_FINAL = "cotizacion-final";
+/**
+ * Cotización en revisión (Carla, 2026-12-09): mientras se negocia, el vendedor
+ * modifica el borrador y se lo manda al cliente las veces que haga falta. Con esta
+ * etiqueta la liga /c/<ref> también lee el borrador VIVO (se titula "Cotización",
+ * con la fecha del último cambio), pero SIN datos bancarios: esos solo salen con
+ * `cotizacion-final`, cuando ya quedó. Si el borrador trae las dos, manda la final.
+ */
+export const ETIQUETA_COTIZACION_REVISION = "cotizacion-revision";
 
 function entradaBorrador(partidas: PartidaArmada[], datos: DatosCliente, fechaIso: string, pedido = false) {
   const documento: DocumentoGuardado = {
@@ -459,12 +467,13 @@ function cotizacionFinal(b: BorradorLeido, guardadas: PartidaCotizacion[]): Coti
 
 /**
  * El documento de /c/<ref>, o null si la liga no es válida o el borrador ya no
- * existe. Con la etiqueta `cotizacion-final` trae además `final`: el borrador
- * vivo, tal como lo dejó el vendedor, y la fecha de su último cambio.
+ * existe. Con la etiqueta `cotizacion-final` o `cotizacion-revision` trae además
+ * `final`: el borrador vivo, tal como lo dejó el vendedor, y la fecha de su último
+ * cambio. `enRevision` = vivo pero todavía sin datos para pagar.
  */
 export async function leerPreCotizacion(
   ref: string,
-): Promise<(DocumentoGuardado & { folio: string; final: CotizacionFinal | null }) | null> {
+): Promise<(DocumentoGuardado & { folio: string; final: CotizacionFinal | null; enRevision: boolean }) | null> {
   const gid = gidDe(ref);
   if (!gid) return null;
   const r = await adminFetch<{ draftOrder: BorradorLeido | null }>(LEER, { id: gid }, 8000);
@@ -474,7 +483,9 @@ export async function leerPreCotizacion(
   try {
     const doc = JSON.parse(valor) as DocumentoGuardado;
     if (doc.v !== 1 || !Array.isArray(doc.partidas)) return null;
-    const final = b.tags.includes(ETIQUETA_COTIZACION_FINAL) ? cotizacionFinal(b, doc.partidas) : null;
+    const esFinal = b.tags.includes(ETIQUETA_COTIZACION_FINAL);
+    const enRevision = !esFinal && b.tags.includes(ETIQUETA_COTIZACION_REVISION);
+    const final = esFinal || enRevision ? cotizacionFinal(b, doc.partidas) : null;
     return {
       ...doc,
       fechaIso: final ? b.updatedAt : doc.fechaIso,
@@ -482,6 +493,7 @@ export async function leerPreCotizacion(
       datos: { ...DATOS_VACIOS, ...doc.datos },
       folio: folioDeBorrador(b.name),
       final,
+      enRevision,
     };
   } catch {
     return null;

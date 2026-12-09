@@ -45,6 +45,11 @@ interface Props {
   final?: CotizacionFinal | null;
   /** Cuentas para transferencia, solo en la cotización final (lib/datosBancarios.ts). */
   cuentas?: CuentaBancaria[];
+  /**
+   * Cotización en revisión (etiqueta `cotizacion-revision`; Carla, 2026-12-09): el
+   * borrador vivo como `final`, pero todavía sin datos para pagar.
+   */
+  enRevision?: boolean;
 }
 
 const num = (n: number) =>
@@ -67,6 +72,7 @@ export default function PreCotizacion({
   onSalir,
   final = null,
   cuentas = [],
+  enRevision = false,
 }: Props) {
   const fecha = new Date(fechaIso);
   // En la cotización final manda el borrador vivo (en pesos); en la pre, lo que vio el cliente.
@@ -178,7 +184,7 @@ export default function PreCotizacion({
             <strong className="figures">{folio}</strong>
           </div>
           <div className="pc-caja">
-            <span className="pc-caja-t">Fecha de emisión</span>
+            <span className="pc-caja-t">{enRevision ? "Actualizada" : "Fecha de emisión"}</span>
             <span className="figures">{formatearFecha(fecha)}</span>
           </div>
         </div>
@@ -330,7 +336,12 @@ export default function PreCotizacion({
         </section>
       ) : null}
 
-      {final ? (
+      {enRevision ? (
+        <p className="pc-nota">
+          Cotización en revisión: si quieres ajustar algo (piezas, cantidades, entrega o flete), dile a tu ejecutivo y
+          verás los cambios en esta misma liga. Cuando quede, te compartimos los datos para tu pago.
+        </p>
+      ) : final ? (
         <section className="pc-banco" aria-labelledby="pc-banco-t">
           <h2 className="pc-h" id="pc-banco-t">Datos para transferencia</h2>
           {cuentas.length ? (
