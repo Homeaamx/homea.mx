@@ -5804,3 +5804,80 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
   .soon-card h2 { font-size: 26px; }
   .soon-card .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .14em; }
 }
+
+/* ===================== Ficha v3 (prueba, Carla 2026-12-10) =====================
+   En todas las fichas (lib/flags.ts → fichaV3, desde 2026-12-11).
+   1. "Consultar con un experto" junto a "Agregar a mi proyecto".
+   2. Menos aire entre las pestañas y lo que sigue.
+   3–4. Rieles de tarjetas chicas: 5 a la vista en escritorio, con flechas.
+   5. Preguntas frecuentes al final. */
+.sec.pdp-sec--v3 { padding-bottom: 8px; }
+/* La cantidad sube a la derecha del precio (Carla, 2026-12-10). */
+.pdp-precio-fila { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; margin-top: 22px; align-self: stretch; width: 100%; }
+.pdp-precio-fila > * { grid-column: 1; }
+.pdp-precio-fila > .pdp-qty { grid-column: 2; grid-row: 1; align-self: end; }
+/* Los dos botones a lo ancho de la columna, mitad y mitad, en un renglón. */
+.pdp-sec--v3 .pdp-cta { flex-wrap: nowrap !important; margin-top: 20px !important; }
+.pdp-sec--v3 .pdp-cta .cart-add,
+.pdp-sec--v3 .pdp-cta .pdp-experto { flex: 1 1 0; min-width: 0; justify-content: center; padding: 14px 10px; letter-spacing: .12em;
+  white-space: nowrap; text-align: center; }
+.pdp-experto { gap: 10px; }
+.pdp-experto-ic { width: 18px; height: 18px; flex: none; }
+/* Columna angosta (tablet horizontal): si no cabe, el texto baja a dos renglones. */
+@media (max-width: 1300px) {
+  .pdp-sec--v3 .pdp-cta .cart-add,
+  .pdp-sec--v3 .pdp-cta .pdp-experto { white-space: normal; line-height: 1.35; text-wrap: balance; }
+}
+@media (max-width: 640px) {
+  .pdp-precio-fila { grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
+  .pdp-precio-fila > .pdp-qty { grid-column: 1; grid-row: auto; justify-self: start; }
+  .pdp-sec--v3 .pdp-cta { flex-direction: column; }
+  .pdp-sec--v3 .pdp-cta .cart-add,
+  .pdp-sec--v3 .pdp-cta .pdp-experto { flex: none; width: 100%; white-space: nowrap; }
+}
+
+.pdp-riel-sec { padding: 56px 0 0; }
+.pdp-riel-sec .sec-head h2 { font-size: clamp(30px, 3.2vw, 44px); }
+.riel-ctl { display: flex; align-items: center; gap: 8px; flex: none; }
+.riel-ctl .arrow-link { margin-right: 20px; }
+/* Flechas negras con flecha blanca (Carla, 2026-12-10: "no se notan");
+   hover en oro champagne con flecha negra; al llegar al tope, negra a media luz. */
+.riel-btn { width: 44px; height: 44px; display: grid; place-items: center; padding: 0; background: var(--homea-black); color: #fff; border: 1px solid var(--homea-black); border-radius: 0; cursor: pointer; transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard), border-color var(--dur-fast) var(--ease-standard); }
+.riel-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
+.riel-btn:hover:not(:disabled) { background: var(--homea-gold); border-color: var(--homea-gold); color: var(--homea-black); }
+.riel-btn:focus-visible { outline: 1px solid var(--homea-gold); outline-offset: 2px; }
+.riel-btn:disabled { opacity: .35; cursor: default; }
+.riel-ctl.sin-flechas .riel-btn { display: none; }
+
+.pdp-riel {
+  --riel-gap: 20px; --riel-n: 5;
+  margin-top: 24px; display: grid; grid-auto-flow: column; gap: var(--riel-gap);
+  grid-auto-columns: calc((100% - (var(--riel-n) - 1) * var(--riel-gap)) / var(--riel-n));
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  /* Aire para que el lift (−4px) y la sombra de la tarjeta no se corten. */
+  padding: 8px 0 20px;
+}
+.pdp-riel::-webkit-scrollbar { display: none; }
+.pdp-riel > .pcard { scroll-snap-align: start; min-width: 0; }
+.pdp-riel .pcard .body { padding: 14px 14px 18px; gap: 6px; }
+.pdp-riel .pcard h3 { font-size: 14px; line-height: 1.35; }
+.pdp-riel .pcard-head .brand { font-size: 11px; }
+.pdp-riel .pcard-serie, .pdp-riel .pcard-sku { font-size: 10.5px; }
+.pdp-riel .pcard-tag { font-size: 9px; padding: 4px 6px; letter-spacing: .1em; white-space: nowrap; }
+.pdp-riel .pcard-acc { gap: 4px; }
+.pdp-riel .pcard-acc > * { width: 28px; height: 28px; }
+.pdp-riel .pcard-top { gap: 6px; }
+.pdp-riel .pcard-price .price-tag { font-size: 16px; }
+.pdp-riel .pcard-price .price-was { font-size: 12px; }
+.pdp-riel .pcard-desc { font-size: 11px; }
+@media (max-width: 1180px) { .pdp-riel { --riel-n: 4; } }
+@media (max-width: 900px) { .pdp-riel { --riel-n: 3; } }
+@media (max-width: 640px) {
+  .pdp-riel { --riel-gap: 12px; grid-auto-columns: 62%; }
+  .pdp-riel-sec .sec-head-row { flex-direction: row; align-items: flex-end; }
+  .riel-ctl .arrow-link { display: none; }
+}
+
+.pdp-faq-sec { padding: 56px 0 96px; }
+.pdp-faq-sec .sec-head h2 { font-size: clamp(30px, 3.2vw, 44px); }
+.pdp-faq-sec .faq { margin-top: 24px; max-width: 880px; }

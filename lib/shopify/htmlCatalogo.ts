@@ -24,6 +24,9 @@ import { accesoriosAElegir } from "@/lib/accesoriosIncluidos";
 import { TONOS_ESTANDAR, fondoVariante, type Tono } from "@/lib/coloresMarca";
 import { coloresDeModelo, muestraFiltroColor, type ColorHermano } from "@/lib/coloresModelo";
 import { IMAGEN_RESPALDO } from "@/lib/imagenRespaldo";
+import { fichaV3 } from "@/lib/flags";
+import { absUrl } from "@/lib/site";
+import { whatsappHref } from "@/lib/whatsapp";
 import { conVersion } from "@/lib/versionAsset";
 
 import { TIPOS_WEB, esAccesorio, tileDePieza, tipoDePieza, tipoWeb } from "./coleccionesWeb";
@@ -262,7 +265,12 @@ export function precioFichaHtml(precio: PrecioPublico, tc: TipoCambio): string {
  * el nombre de archivo (Line_Drawings de BSH). La tarjeta nunca muestra planos.
  */
 /** Lo que va en "Productos relacionados" de la ficha. */
-export type Relacionados = { modo: "sugerencias" | "similares"; productos: ProductoVivo[] };
+export type Relacionados = {
+  modo: "sugerencias" | "similares";
+  productos: ProductoVivo[];
+  /** Ficha v3: "También te puede interesar", el mismo tipo en otras marcas. */
+  otrasMarcas?: ProductoVivo[];
+};
 
 function imgRespaldo(p: ProductoVivo, extra = ""): string {
   return `<img class="is-respaldo"${extra} width="${IMAGEN_RESPALDO.ancho}" height="${IMAGEN_RESPALDO.alto}" decoding="async" src="${IMAGEN_RESPALDO.url}" alt="${esc(`${p.marca} ${p.sku}: imagen no disponible`)}">`;
@@ -1029,7 +1037,30 @@ export function incluyeAttr(p: ProductoVivo): string {
 
 /* ---------- Llamado a la acción ------------------------------------------ */
 
-export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPublico): string {
+/** Ícono de WhatsApp (el mismo del botón flotante, components/WhatsAppFloat.tsx). */
+const ICONO_WHATSAPP = `<svg class="pdp-experto-ic" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.04 4C9.5 4 4.2 9.3 4.2 15.84c0 2.08.54 4.06 1.58 5.84L4 28l6.5-1.7a11.8 11.8 0 0 0 5.54 1.4h.01c6.54 0 11.84-5.3 11.84-11.84C27.89 9.3 22.58 4 16.04 4zm0 21.6h-.01a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.86 1.01 1.03-3.76-.23-.39a9.78 9.78 0 0 1-1.5-5.2c0-5.43 4.42-9.85 9.86-9.85 2.63 0 5.1 1.03 6.96 2.89a9.78 9.78 0 0 1 2.88 6.97c0 5.43-4.42 9.85-9.85 9.85zm5.4-7.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.6-.92-2.2-.24-.58-.49-.5-.67-.5l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>`;
+
+/**
+ * "Consultar con un experto" (ficha v3, Carla 2026-12-10): va junto a "Agregar a
+ * mi proyecto" y abre WhatsApp con el modelo y el link de la ficha. El link se
+ * arma con www.homea.mx; mientras el sitio no esté publicado ahí, public/catalogo.js
+ * lo cambia al dominio desde el que se visita. Se mide como whatsapp_click.
+ */
+function botonExpertoHtml(p: ProductoVivo): string {
+  const mensaje = `Hola, quiero consultar con un experto sobre: ${p.titulo} ${p.marca} · Modelo ${p.sku} - ${absUrl(`/producto/${p.slug}`)}`;
+  return `<a class="btn btn-ghost pdp-experto" href="${esc(whatsappHref(mensaje))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_ficha_experto" data-wa-ficha>${ICONO_WHATSAPP}Consultar con un experto</a>`;
+}
+
+/** Selector de unidades de la ficha (− 1 +). */
+export function cantidadHtml(): string {
+  return `<div class="pdp-qty" role="group" aria-label="Unidades">
+          <button type="button" class="pdp-qty-btn" data-qty-menos aria-label="Una menos">−</button>
+          <input type="number" class="pdp-qty-num figures" data-cart-qty value="1" min="1" max="99" inputmode="numeric" aria-label="Unidades">
+          <button type="button" class="pdp-qty-btn" data-qty-mas aria-label="Una más">+</button>
+        </div>`;
+}
+
+export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPublico, experto = false): string {
   const numericId = p.variantId.split("/").pop() ?? "";
 
   // Modelo "Mi proyecto" (Carla, 2026-10-06): TODA pieza se agrega al proyecto.
@@ -1050,14 +1081,13 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
       "Este producto se cotiza con un ejecutivo: agrégalo a tu proyecto y envíalo por WhatsApp; te confirmamos tipo de cambio, descuento aplicado y tiempo de entrega.";
   }
 
-  const unidades = `<div class="pdp-qty" role="group" aria-label="Unidades">
-          <button type="button" class="pdp-qty-btn" data-qty-menos aria-label="Una menos">−</button>
-          <input type="number" class="pdp-qty-num figures" data-cart-qty value="1" min="1" max="99" inputmode="numeric" aria-label="Unidades">
-          <button type="button" class="pdp-qty-btn" data-qty-mas aria-label="Una más">+</button>
-        </div>`;
+  // Ficha v3 (Carla, 2026-12-10): la cantidad sube junto al precio y la fila
+  // queda solo para los dos botones.
+  const unidades = experto ? "" : cantidadHtml();
   return `<div class="pdp-cta" style="display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;align-items:stretch">
         ${unidades}
         ${agregar}
+        ${experto ? botonExpertoHtml(p) : ""}
       </div>
       ${p.gases.length > 1 ? `<p class="note pdp-gas-nota">Disponible en ${p.gases.map((g) => g.nombre.charAt(0).toLowerCase() + g.nombre.slice(1)).join(" o ")}: eliges el gas al agregarlo a tu proyecto.</p>` : ""}
       <p class="note">${nota}</p>`;
@@ -1323,6 +1353,88 @@ function pestanasHtml(p: ProductoVivo, spec: string): string {
       </div>`;
 }
 
+/* ---------- Ficha v3 (prueba, lib/flags.ts) -------------------------------- */
+
+const flechaRiel = (dir: "prev" | "next") =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="${dir === "prev" ? "15 4 7 12 15 20" : "9 4 17 12 9 20"}"/></svg>`;
+
+/**
+ * Riel de tarjetas de la ficha v3 (Carla, 2026-12-10): tarjetas más chicas, 5 a
+ * la vista en escritorio, y flechas para recorrer el resto (public/catalogo.js,
+ * `[data-riel]`). En celular se desliza con el dedo.
+ */
+function rielFichaHtml(o: {
+  eyebrow: string;
+  titulo: string;
+  enlace?: string;
+  productos: ProductoVivo[];
+  tc: TipoCambio;
+  colores: Map<string, ColorHermano[]>;
+  clase?: string;
+}): string {
+  if (!o.productos.length) return "";
+  return `<section class="sec pdp-riel-sec${o.clase ? ` ${o.clase}` : ""}"><div class="container">
+  <div class="sec-head-row">
+    <div class="sec-head">
+      <div class="eyebrow">${o.eyebrow}</div>
+      <span class="rule-gold"></span>
+      <h2>${o.titulo}</h2>
+    </div>
+    <div class="riel-ctl">${o.enlace ?? ""}<button type="button" class="riel-btn" data-riel-prev aria-label="Anteriores" disabled>${flechaRiel("prev")}</button><button type="button" class="riel-btn" data-riel-next aria-label="Siguientes">${flechaRiel("next")}</button></div>
+  </div>
+  <div class="pdp-riel" data-riel>
+${o.productos.map((r, i) => tarjetaHtml(r, o.tc, i, o.colores.get(r.sku))).join("\n")}
+  </div>
+</div></section>`;
+}
+
+/**
+ * Preguntas frecuentes de la ficha v3 (textos de Carla, 2026-12-10). Las mismas
+ * en todas las fichas, así que sin datos estructurados FAQPage aquí (esos viven
+ * en /preguntas-frecuentes).
+ */
+const WA_FAQ_FICHA = whatsappHref("¡Hola! Tengo una pregunta antes de comprar en HOMEA.");
+const FAQ_FICHA: [string, string][] = [
+  [
+    "¿El precio de la página es el mejor precio disponible?",
+    "Contamos con precios y promociones especiales que pueden variar según la marca, el modelo, el volumen de compra o las características del proyecto. Si vas a comprar varios equipos, contáctanos para solicitar una cotización.",
+  ],
+  [
+    "¿Puedo solicitar una cotización antes de comprar?",
+    "Sí. Nuestro equipo puede preparar una cotización personalizada, especialmente para cocinas completas, remodelaciones, desarrollos inmobiliarios y proyectos con varios electrodomésticos.",
+  ],
+  [
+    "¿Es seguro comprar en HOMEA en línea?",
+    `Sí. Somos distribuidores autorizados de marcas premium de electrodomésticos en México, con showroom en Querétaro y reseñas de nuestros clientes en Google. Los pagos se procesan en una plataforma segura con Visa, Mastercard y American Express. Aun así, siempre te recomendamos consultar con un ejecutivo para confirmar tiempos de entrega y evitar inconvenientes: escríbenos por <a href="${esc(WA_FAQ_FICHA)}" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_ficha_faq">WhatsApp al 446 144 6318</a> o llámanos al <a href="tel:+524422163552">442 216 3552</a>.`,
+  ],
+  [
+    "¿Cómo sé si un producto está disponible para entrega inmediata?",
+    "Algunos productos cuentan con inventario disponible y otros se manejan sobre pedido. Te recomendamos confirmar la disponibilidad antes de realizar tu compra si necesitas recibir el equipo en una fecha específica.",
+  ],
+  [
+    "¿HOMEA realiza envíos a todo México?",
+    "Sí. Realizamos entregas a diferentes destinos de México. El costo y el tiempo dependen del destino, las dimensiones y las características de los equipos.",
+  ],
+  [
+    "¿Cuánto tarda en llegar mi pedido?",
+    "Una vez que el vendedor lo confirma en la cotización o por WhatsApp, el tiempo de entrega varía por producto y marca. Si está en inventario, puede tardar de 3 a 5 días hábiles; si está bajo pedido, de 4 a 12 semanas o más, según la marca.",
+  ],
+];
+
+function faqFichaHtml(): string {
+  const preguntas = FAQ_FICHA.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${r}</p></details>`).join("\n");
+  return `<section class="sec pdp-faq-sec"><div class="container">
+  <div class="sec-head">
+    <div class="eyebrow">Antes de comprar</div>
+    <span class="rule-gold"></span>
+    <h2>Preguntas <b>frecuentes</b>.</h2>
+  </div>
+  <div class="faq">
+${preguntas}
+  </div>
+</div></section>`;
+}
+
 /**
  * Ficha de producto con el formato único del catálogo vivo. En Newsreader solo
  * van el título y la línea/serie: el gancho (`homea.lead`) ya no se pinta en la
@@ -1421,7 +1533,33 @@ export function fichaHtml(
   // Mismas tarjetas que en el catálogo, con sus círculos de color (2026-11-05). La
   // pieza de la ficha cuenta como hermana: su color también sale en los círculos.
   const coloresRelacionados = coloresDeRejilla([p, ...relacionados.productos]);
-  const relacionadosHtml = relacionados.productos.length
+  const v3 = fichaV3(p.sku);
+  const tituloRelacionados = sugerencias
+    ? "Sugerencias de <b>compra</b>."
+    : v3
+      ? `Más <b>${esc(p.tipo.toLowerCase())}</b> de ${esc(p.marca)}.`
+      : `Más <b>${esc(p.tipo.toLowerCase())}</b>.`;
+  const enlaceTipo = !sugerencias && tw ? `<a class="arrow-link" href="${tw.ruta}">Ver ${esc(p.tipo)} <span class="ln"></span><span class="ar">→</span></a>` : "";
+  const otrasMarcas = relacionados.otrasMarcas ?? [];
+  const relacionadosHtml = v3
+    ? rielFichaHtml({
+        eyebrow: "Productos relacionados",
+        titulo: tituloRelacionados,
+        enlace: enlaceTipo,
+        productos: relacionados.productos,
+        tc,
+        colores: coloresRelacionados,
+      }) +
+      rielFichaHtml({
+        eyebrow: "Compara opciones",
+        titulo: "También te puede <b>interesar</b>.",
+        productos: otrasMarcas,
+        tc,
+        colores: coloresDeRejilla(otrasMarcas),
+        clase: "is-otras-marcas",
+      }) +
+      faqFichaHtml()
+    : relacionados.productos.length
     ? `<section class="sec"><div class="container">
   <div class="sec-head-row">
     <div class="sec-head">
@@ -1445,7 +1583,7 @@ ${relacionados.productos.map((r, i) => tarjetaHtml(r, tc, i, coloresRelacionados
   // Ficha (mockup "Ficha de producto — primera pantalla", Carla 2026-10-30):
   // foto, modelo, precio y "Agregar a mi proyecto" caben en la primera pantalla;
   // la disponibilidad va junto al corazón y las pestañas, a todo lo ancho debajo.
-  return `<section class="sec tight pdp-sec--v2" style="padding-top:16px"><div class="container">
+  return `<section class="sec tight pdp-sec--v2${v3 ? " pdp-sec--v3" : ""}" style="padding-top:16px"><div class="container">
 <div class="crumbs" style="font-size:12.5px;color:var(--fg-muted);margin-bottom:16px">${migas}</div>
 
 <div class="pdp pdp--v2">
@@ -1460,10 +1598,10 @@ ${relacionados.productos.map((r, i) => tarjetaHtml(r, tc, i, coloresRelacionados
     <span class="rule-gold"></span>
     <div class="pdp-titulo"><h1>${tituloH1(p.titulo)}</h1></div>
     <p class="pdp-modelo">Modelo: <span class="figures">${esc(p.sku)}</span>${serie ? `<span class="pdp-modelo-sep" aria-hidden="true">|</span><span class="pdp-modelo-serie">${esc(serie)}</span>` : ""}</p>
-    ${precioYColorHtml(p, precio, tc)}
+    ${v3 ? `<div class="pdp-precio-fila">${precioYColorHtml(p, precio, tc)}${cantidadHtml()}</div>` : precioYColorHtml(p, precio, tc)}
     ${p.colores.length < 2 ? coloresModeloHtml(coloresModelo) : ""}
 
-    ${ctaHtml(p, decision, precio)}
+    ${ctaHtml(p, decision, precio, v3)}
   </div>
 </div>
 <div class="pdp-tabs-v2">${pestanasHtml(p, spec)}</div>

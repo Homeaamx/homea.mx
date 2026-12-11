@@ -34,7 +34,7 @@ import sugerenciasFabricante from "@/data/sugerencias-compra.json";
 import sugerenciasMarca from "@/data/sugerencias-marca.json";
 
 import type { ProductoVivo } from "./catalogoVivo";
-import { esAccesorio } from "./coleccionesWeb";
+import { esAccesorio, tipoDePieza } from "./coleccionesWeb";
 
 type ListasFabricante = { accesorios: string[]; limpieza: string[]; combinables: string[] };
 const FABRICANTE = sugerenciasFabricante as Record<string, ListasFabricante>;
@@ -240,7 +240,7 @@ export function otrosColores(sku: string): string[] {
  * Sugerencias de compra para `equipo` entre `candidatos` (accesorios y equipos
  * de colecciones relacionadas). Devuelve [] si no hay ninguna.
  */
-export function sugerenciasDeCompra(equipo: ProductoVivo, candidatos: ProductoVivo[]): ProductoVivo[] {
+export function sugerenciasDeCompra(equipo: ProductoVivo, candidatos: ProductoVivo[], tope?: number): ProductoVivo[] {
   const porSku = new Map(candidatos.map((c) => [c.sku, c]));
   const deMarca = MARCA[equipo.sku] ?? {};
   // 0. El mismo modelo en otros colores.
@@ -296,6 +296,8 @@ export function sugerenciasDeCompra(equipo: ProductoVivo, candidatos: ProductoVi
   if (esCampana && colores.length + propios.length > total) total = Math.min(12, Math.ceil((colores.length + propios.length) / 3) * 3);
   // Kits de color: una fila más para que quepan los kits y al menos tres sugerencias más.
   if (kits.length) total = Math.max(total, Math.min(12, Math.ceil((colores.length + kits.length + 3) / 3) * 3));
+  // En riel (ficha v3, lib/flags.ts) no hay filas que llenar: caben más.
+  if (tope) total = Math.max(total, tope);
   const resto = [...elegidos.entries()]
     .map(([sku, pts]) => ({ p: porSku.get(sku)!, pts }))
     // Más relevantes primero; con foto antes que sin foto.
@@ -303,4 +305,74 @@ export function sugerenciasDeCompra(equipo: ProductoVivo, candidatos: ProductoVi
     .slice(0, total - colores.length)
     .map((x) => x.p);
   return [...colores, ...resto];
+}
+
+/** Filtros que no dicen nada de qué tan parecido es un equipo a otro. */
+const FILTROS_SIN_PESO = new Set(["garantia", "promocion", "compatible", "accesorios_incluidos", "color", "acabado"]);
+
+/**
+ * "También te puede interesar" (ficha v3, Carla 2026-12-10): el mismo tipo de
+ * equipo en OTRAS marcas, para comparar. Cuenta, en este orden: el mismo tile del
+ * riel (empotrable con empotrable), el ancho del título, los filtros en común
+ * (combustible, quemadores, instalación…) y un precio parecido. Como mucho dos
+ * por marca, para que se vean varias; solo piezas con foto.
+ */
+/** Marca + título sin el gas: el mismo modelo en LP y en gas natural da la misma clave. */
+function claveGemelo(c: ProductoVivo): string {
+  const titulo = c.titulo
+    .toLowerCase()
+    .replace(/\b(a |de )?gas (lp|natural)\b|\b(lp|ng)\b/g, "")
+    .replace(/[—–·,]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  return `${c.marca.toLowerCase()}|${titulo}`;
+}
+
+export function similaresDeOtrasMarcas(equipo: ProductoVivo, candidatos: ProductoVivo[], max = 10): ProductoVivo[] {
+  const marca = equipo.marca.toLowerCase();
+  const tile = tipoDePieza(equipo).slug;
+  const aEq = ancho(equipo.titulo);
+  const puntos = (c: ProductoVivo): number => {
+    let pts = 0;
+    if (tile && tipoDePieza(c).slug === tile) pts += 40;
+    const aC = ancho(c.titulo);
+    if (aEq && aC) {
+      const d = Math.abs(aEq - aC);
+      pts += d === 0 ? 30 : d <= 2 ? 20 : d <= 6 ? 5 : -20;
+    }
+    for (const [clave, valores] of Object.entries(equipo.filtros)) {
+      if (FILTROS_SIN_PESO.has(clave)) continue;
+      const otros = c.filtros[clave];
+      if (otros?.some((v) => valores.includes(v))) pts += 6;
+    }
+    // Un precio al doble (o a la mitad) resta 15.
+    if (equipo.mxn > 0 && c.mxn > 0) pts -= 15 * Math.abs(Math.log2(c.mxn / equipo.mxn));
+    return pts;
+  };
+  const vistos = new Set<string>();
+  const ordenados = candidatos
+    .filter((c) => {
+      if (c.marca.toLowerCase() === marca || !c.imagenes.length || esAccesorio(c) !== esAccesorio(equipo)) return false;
+      if (vistos.has(c.sku)) return false;
+      vistos.add(c.sku);
+      return true;
+    })
+    .map((c) => ({ c, pts: puntos(c) }))
+    .sort((a, b) => b.pts - a.pts);
+  const porMarca = new Map<string, number>();
+  const elegidos: ProductoVivo[] = [];
+  // Gemelos (mismo modelo en LP y gas natural, o con el mismo título en otro
+  // color) cuentan una vez: se queda el de más puntos.
+  const gemelos = new Set<string>();
+  for (const { c } of ordenados) {
+    const n = porMarca.get(c.marca) ?? 0;
+    if (n >= 2) continue;
+    const clave = claveGemelo(c);
+    if (gemelos.has(clave)) continue;
+    gemelos.add(clave);
+    porMarca.set(c.marca, n + 1);
+    elegidos.push(c);
+    if (elegidos.length >= max) break;
+  }
+  return elegidos;
 }

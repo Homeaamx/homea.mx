@@ -18,7 +18,8 @@ import {
 import { esAccesorio, tileDePieza, tipoWeb } from "@/lib/shopify/coleccionesWeb";
 import { breadcrumbLd, type Miga } from "@/lib/jsonLd";
 import { fichaHtml, type Relacionados } from "@/lib/shopify/htmlCatalogo";
-import { coleccionesCandidatas, otrosColores, sugerenciasDeCompra, sugeridasAMano } from "@/lib/shopify/sugerencias";
+import { coleccionesCandidatas, otrosColores, similaresDeOtrasMarcas, sugerenciasDeCompra, sugeridasAMano } from "@/lib/shopify/sugerencias";
+import { fichaV3 } from "@/lib/flags";
 import { anotarFichaLenta, LIMITE_FICHA_MS } from "@/lib/shopify/fichasLentas";
 import { coloresDeModelo } from "@/lib/coloresModelo";
 import { contenidoDeFicha, jsonLdProducto } from "@/lib/shopify/pdpSlots";
@@ -168,14 +169,26 @@ async function relacionadosDe(p: ProductoVivo): Promise<Relacionados> {
     const extra = await Promise.all(faltan.map((s) => productoVivoPorSku(s)));
     candidatos.push(...extra.filter((x): x is ProductoVivo => !!x && x.sku.toUpperCase() !== p.sku.toUpperCase()));
   }
-  const sugeridos = sugerenciasDeCompra(p, candidatos);
-  if (sugeridos.length) return { modo: "sugerencias", productos: sugeridos };
+  // Ficha v3 (lib/flags.ts): sugerencias en riel (hasta 12) y similares de otras marcas.
+  const v3 = fichaV3(p.sku);
+  const otrasMarcas = v3 ? similaresDeOtrasMarcas(p, mismoTipo) : undefined;
+  const sugeridos = sugerenciasDeCompra(p, candidatos, v3 ? 12 : undefined);
+  if (sugeridos.length) return { modo: "sugerencias", productos: sugeridos, otrasMarcas };
   return {
     modo: "similares",
     // Similares = de la misma clase: equipos con equipos, accesorios con accesorios.
+    // En la ficha v3 solo de la misma marca: las otras van en "También te puede
+    // interesar" y no se repiten.
     productos: mismoTipo
-      .filter((r) => r.sku !== p.sku && r.imagenes.length && esAccesorio(r) === esAccesorio(p))
-      .slice(0, 3),
+      .filter(
+        (r) =>
+          r.sku !== p.sku &&
+          r.imagenes.length &&
+          esAccesorio(r) === esAccesorio(p) &&
+          (!v3 || r.marca.toLowerCase() === p.marca.toLowerCase()),
+      )
+      .slice(0, v3 ? 12 : 3),
+    otrasMarcas,
   };
 }
 

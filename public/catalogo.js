@@ -680,6 +680,27 @@
     var sobra = panel.getBoundingClientRect().bottom - cta.getBoundingClientRect().bottom;
     if (sobra > 0 && objetivo - sobra > 0) panel.style.minHeight = Math.round(objetivo - sobra) + "px";
   }
+  /* ---------- Ficha v3: estado de las flechas de los rieles ---------- */
+  function estadoRiel(riel) {
+    var ctl = riel.closest(".container").querySelector(".riel-ctl");
+    if (!ctl) return;
+    var max = riel.scrollWidth - riel.clientWidth;
+    var prev = ctl.querySelector("[data-riel-prev]");
+    var next = ctl.querySelector("[data-riel-next]");
+    if (prev) prev.disabled = riel.scrollLeft <= 2;
+    if (next) next.disabled = riel.scrollLeft >= max - 2;
+    /* Si todo cabe, sin flechas. */
+    ctl.classList.toggle("sin-flechas", max <= 2);
+  }
+  function estadoRieles() { document.querySelectorAll("[data-riel]").forEach(estadoRiel); }
+  document.addEventListener("scroll", function (e) {
+    if (e.target && e.target.matches && e.target.matches("[data-riel]")) estadoRiel(e.target);
+  }, true);
+  window.addEventListener("load", estadoRieles);
+  window.addEventListener("resize", estadoRieles);
+  window.addEventListener("homea:url", function () { setTimeout(estadoRieles, 0); });
+  if (document.readyState === "complete") setTimeout(estadoRieles, 0);
+
   window.addEventListener("load", function () { ajustarPanelFicha(); });
   window.addEventListener("resize", function () { ajustarPanelFicha(); });
   window.addEventListener("homea:url", function () { setTimeout(function () { ajustarPanelFicha(); }, 0); });
@@ -765,7 +786,9 @@
          contenedor reserva el alto más grande visto hasta ahora, así el
          documento no se acorta y el scroll no salta; el cuadro greige sí mide
          solo lo de la pestaña activa. */
-      if (window.innerWidth > 1080) {
+      /* Ficha v3 (Carla, 2026-12-10): sin reserva. Debajo vienen los rieles y el
+         pie, así que la página no salta, y el hueco bajo la pestaña corta se va. */
+      if (window.innerWidth > 1080 && !caja.closest(".pdp-sec--v3")) {
         var reservado = parseFloat(caja.style.minHeight) || 0;
         if (caja.offsetHeight > reservado) caja.style.minHeight = caja.offsetHeight + "px";
       }
@@ -781,6 +804,24 @@
         if (on) ajustarPanelFicha(pn);
       });
       return;
+    }
+
+    /* Ficha v3: flechas de los rieles de tarjetas (Sugerencias, También te puede interesar). */
+    var rb = t.closest("[data-riel-prev], [data-riel-next]");
+    if (rb) {
+      var riel = rb.closest(".container").querySelector("[data-riel]");
+      if (riel) {
+        var paso = riel.clientWidth;
+        riel.scrollBy({ left: rb.hasAttribute("data-riel-next") ? paso : -paso, behavior: "smooth" });
+      }
+      return;
+    }
+
+    /* Ficha v3: "Consultar con un experto" manda el link de la ficha del dominio
+       desde el que se visita (antes del cambio de dominio, www.homea.mx aún es OXATIS). */
+    var wa = t.closest("[data-wa-ficha]");
+    if (wa && location.hostname !== "www.homea.mx") {
+      wa.href = wa.href.split(encodeURIComponent("https://www.homea.mx")).join(encodeURIComponent(location.origin));
     }
 
     /* Galería de la ficha: miniatura → imagen principal. */

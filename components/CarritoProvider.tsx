@@ -212,7 +212,10 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
         // Tono de Standard Color (Alfresco): comentario de la línea del pedido.
         const tono = alta.getAttribute("data-cart-tono") ?? "";
         // Selector de unidades junto al botón (ficha): si no hay, una pieza.
-        const campo = alta.closest(".pdp-cta")?.querySelector<HTMLInputElement>("[data-cart-qty]");
+        // Ficha v3: el selector vive junto al precio, fuera de .pdp-cta.
+        const campo =
+          alta.closest(".pdp-cta")?.querySelector<HTMLInputElement>("[data-cart-qty]") ??
+          (alta.closest(".pdp-cta") ? alta.closest(".info")?.querySelector<HTMLInputElement>("[data-cart-qty]") : null);
         const cantidad = Math.min(99, Math.max(1, Number.parseInt(campo?.value ?? "1", 10) || 1));
         const gas = alta.getAttribute("data-cart-gas");
         if (gas) {

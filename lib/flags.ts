@@ -66,3 +66,16 @@ export const SKUS_PILOTO_COMPRABLES = [
   "RB282705",
   "VG295250CA",
 ] as const;
+
+/**
+ * FICHA_V3 — ficha nueva (Carla, 2026-12-10). Se probó en el Broil King 885714
+ * y el mismo día se llevó a todas las fichas:
+ *   1. Cantidad junto al precio; "Agregar a mi proyecto" y "Consultar con un
+ *      experto" (WhatsApp con el modelo y el link de la ficha) en un renglón.
+ *   2. Sin el hueco bajo las pestañas (no se reserva el alto de la más larga).
+ *   3. "Sugerencias de compra" en un riel de tarjetas chicas (5 en escritorio).
+ *   4. "También te puede interesar": modelos similares de otras marcas.
+ *   5. Seis preguntas frecuentes al final.
+ * Para volver a la ficha anterior, que `fichaV3` devuelva `false`.
+ */
+export const fichaV3 = (_sku: string): boolean => true;

@@ -90,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Filtro de tipo del riel de subcat.1 (?tipo=…) y su scroll lento. */}
         <Script src="/tipos.js?v=6" strategy="afterInteractive" />
         {/* Filtros, orden y galería del catálogo vivo de Shopify (lib/shopify/htmlCatalogo.ts). */}
-        <Script src="/catalogo.js?v=40" strategy="afterInteractive" />
+        <Script src="/catalogo.js?v=41" strategy="afterInteractive" />
         {/* Microsoft Clarity (mapas de calor y grabaciones de sesión), proyecto
             zmjg5zc8kh — Carla, 2026-12-01. Respeta el aviso de cookies: si el
             visitante eligió "Solo necesarias", Clarity sigue midiendo sin cookies
