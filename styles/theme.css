@@ -4514,12 +4514,15 @@ button.wl-wa { border: 0; cursor: pointer; }
 /* Cotización final: cuentas para transferencia (lib/datosBancarios.ts; Carla, 2026-12-08). */
 .pc-banco { margin-top: 24px; padding: 16px 18px; border: 1px solid var(--border); background: var(--homea-greige); break-inside: avoid; }
 .pc-banco .pc-h { margin-top: 0; }
-.pc-banco-cuentas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 14px 28px; }
-.pc-banco-cuenta { margin: 0; display: grid; gap: 3px; font-size: 12.5px; }
-.pc-banco-cuenta > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; }
+/* Una cuenta debajo de otra, con aire entre ellas, como el texto de Carla
+   (datos comunes → cuenta pesos → cuenta USD → cuentas extranjeras). Etiquetas
+   alineadas por cuenta: la columna mide lo que la etiqueta más larga. */
+.pc-banco-cuentas { display: grid; gap: 16px; }
+.pc-banco-cuenta { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 3px 18px; font-size: 12.5px; }
+.pc-banco-cuenta > div { display: contents; }
 .pc-banco-cuenta dt { color: var(--fg-muted); }
 .pc-banco-cuenta dd { margin: 0; color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
-.pc-banco-cuenta .pc-banco-tit { font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--fg); margin-bottom: 4px; }
+.pc-banco-cuenta .pc-banco-tit { grid-column: 1 / -1; font-family: var(--font-sans); font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--fg); margin-bottom: 2px; }
 .pc-banco-nota { margin: 12px 0 0; font-size: 12.5px; color: var(--fg-muted); }
 
 .pc-clausulas { margin-top: 28px; }
