@@ -714,6 +714,34 @@ sirvió de piloto del patrón (5 fichas + import en borrador).
 
 ---
 
+## 🔵 Fase 8 — Descuentos por tipo de cliente en las cotizaciones de Shopify (plan a futuro) ⭐ NUEVO (2026-12-14)
+*Pedido de Carla (2026-12-14): cuando los vendedores coticen en Shopify (borradores de pedido), que cada cotización lleve el descuento que le toca al cliente según la **Política de descuentos autorizados**, no solo el PLATA de la web. Es propuesta: nada se construye sin su visto bueno.*
+
+**Lo que hay hoy:** el vendedor ya cotiza con borradores de Shopify (etiquetas `cotizacion-revision` / `cotizacion-final`; el webhook `app/api/shopify/borradores` le escribe la liga y arma el documento). El precio de cada pieza en Shopify ya es el **PLATA** (precio = lista − PLATA, tachado = lista), así que hoy toda cotización sale como cliente final y cualquier otro descuento se escribe a mano, sin control.
+
+**Los niveles de la política** (columnas de `POLITICA DE DESCUENTOS AUTORIZADOS (Rev N).xlsx`): **PLATA** (cliente final, el de la web) · **ORO** (arquitectos, diseño de interiores) · **SELECT** (cocineros de poco volumen, arquitectos continuos) · **PLATINO** (volumen o recurrentes; se calcula como costo + X y necesita visto bueno de Dirección) · **BUEN FIN / temporada** (solo cuando aplica, con fechas). Cada marca tiene su % en cada columna.
+
+**Propuesta (4 piezas):**
+1. **La política vive en Shopify, no en el repo.** Un metaobjeto privado "Política de descuentos" con una entrada por marca: % PLATA, ORO, SELECT y temporada (con fecha de inicio y fin), número de revisión y casos especiales (sin descuento: Napoleon, Invisacook, The Galley; lista con precio propio: grupos Mabe y Whirlpool). **Sin costos ni márgenes** (el repo es público y el Admin lo ven todos los usuarios): Platino se queda fuera del automático. Con cada Rev nueva, un script local compara el Excel contra Shopify, enseña qué cambia y solo escribe con el OK de Carla (y pregunta si la Rev es de temporada, como pasó con la Rev 24).
+2. **Cada cliente trae su nivel.** Campo en el cliente de Shopify `homea.nivel` = Plata (por omisión) / Oro / Select / Platino, más una etiqueta para filtrarlos. Lo asigna Carla o Dirección, no el vendedor.
+3. **El borrador se calcula solo.** Al crear o editar un borrador con cliente, el webhook de borradores lee su nivel y escribe en cada renglón el descuento de su marca, **sobre el precio de lista**, con nombre visible ("ORO 15 % · Rev 25"). Como el precio base del renglón ya trae el PLATA, se aplica la diferencia: descuento extra = 1 − (1 − nivel) ÷ (1 − PLATA). El documento del cliente enseña lista, % total y precio final, igual que hoy.
+4. **Candado y temporadas.** Si el vendedor escribe un descuento mayor al de su nivel, el sistema no lo borra: marca el borrador (`descuento-por-autorizar`) y avisa, para que Carla o Dirección lo apruebe. Durante una temporada (Buen Fin) se usa el mayor entre el nivel del cliente y el de la temporada, salvo Platino. Si Carla lo pide, se puede revisar el margen mínimo (20 %) contra el costo por artículo que Shopify guarda en privado, solo como aviso.
+
+**Cómo se construye (por etapas):** (1) metaobjeto + carga de la Rev vigente + nivel en clientes · (2) el webhook **solo sugiere**: escribe en Notas el descuento que le tocaría a cada renglón y el vendedor lo aplica · (3) se vuelve automático con el candado · (4) temporadas con fechas. Extra: guardar en el borrador la diferencia cliente vs. ORO para el cálculo de comisiones de arquitectos (nota 3 de la política).
+
+**Alternativas descartadas:**
+- **Códigos de descuento por nivel** (ORO15…): un solo % para todas las marcas y fáciles de filtrar.
+- **Descuentos automáticos por segmento de clientes:** se aplican en el checkout, no a cada marca dentro del borrador.
+- **Catálogos B2B con lista de precios por empresa:** son de un plan superior a Basic (confirmar con Shopify antes de descartarlo del todo).
+
+**Decisiones pendientes (Carla):**
+- ¿Platino entra al sistema o se sigue cotizando a mano con visto bueno de Dirección?
+- ¿Quién asigna y cambia el nivel de cada cliente?
+- ¿Las temporadas como Buen Fin aplican solo a cotizaciones, o también a la web? Hoy la web se queda en PLATA.
+- ¿El vendedor puede bajar el descuento libremente y solo se frena lo que sube?
+
+---
+
 ## Mapeo de los 9 pasos originales de Carla
 
 | Paso original | Fase |
