@@ -1096,9 +1096,19 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
   const agregar = `<button class="btn btn-primary cart-add" type="button" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(numericId)}" data-cart-tono="" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${p.imagenes[0] ? esc(cdn(p.imagenes[0].url, 400)) : IMAGEN_RESPALDO.url}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>Agregar a Mi Proyecto</button>`;
   let nota: string;
   if (decision.accion === "comprar") {
-    nota = p.enStock
-      ? "En stock · se puede pagar en línea · IVA incluido · entrega coordinada con tu obra."
-      : "Bajo pedido · se puede pagar en línea · IVA incluido · un especialista confirma el tiempo de entrega.";
+    // Entrega y flete (Carla, 2026-12-14): en stock, sin costo solo en la ciudad de
+    // Querétaro y en San Miguel de Allende (a otro destino, costo de flete que el
+    // cliente acepta al pagar); bajo pedido del grupo Mabe, envío sin costo y el
+    // tiempo de entrega se da al concluir el pago.
+    if (p.enStock) {
+      nota =
+        "En stock · se puede pagar en línea · IVA incluido · envío sin costo en la ciudad de Querétaro y en San Miguel de Allende, Gto. (a otro destino se aplica un costo de flete). Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio.";
+    } else if (decision.motivo === "libre") {
+      nota =
+        "Bajo pedido · se puede pagar en línea · IVA incluido · envío sin costo. Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo.";
+    } else {
+      nota = "Bajo pedido · se puede pagar en línea · IVA incluido · un especialista confirma el tiempo de entrega.";
+    }
   } else if (decision.motivo === "pausa") {
     // Compra en línea en pausa (Carla, 2026-12-08): mensaje único para todo.
     nota = `Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;

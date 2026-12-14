@@ -34,7 +34,12 @@ const COOKIE_META = /^fb\.\d\.\d+\.[\w.-]{1,200}$/;
  * para que Shopify lo muestre; Flow lo usa para avisar al ejecutivo. (Un archivo
  * "use server" solo puede exportar funciones: por eso no se exporta.)
  */
-const ATRIBUTO_FLETE = { clave: "Flete", valor: "Por cotizar · el cliente aceptó cubrirlo antes de la entrega" } as const;
+// 2026-12-14: solo se anota si alguna pieza puede llevar flete (stock fuera de
+// Querétaro ciudad / San Miguel de Allende); lo bajo pedido del grupo Mabe va sin costo.
+const ATRIBUTO_FLETE = {
+  clave: "Flete",
+  valor: "Piezas en stock fuera de Querétaro ciudad y San Miguel de Allende: por cotizar · el cliente aceptó cubrirlo antes de la entrega",
+} as const;
 
 export async function prepararPago(consentimiento: ConsentimientoPago, fleteAceptado = false): Promise<void> {
   try {

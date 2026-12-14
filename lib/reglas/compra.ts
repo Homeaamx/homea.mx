@@ -16,17 +16,19 @@
 // Lo que ya NO existe: la excepción de los 5 Gaggenau del piloto (Gaggenau es
 // "solo cotizar") y el tag `comprable-online`.
 
-import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
 import { productoPorSku } from "@/lib/catalogo";
 import type { Carrito } from "@/lib/shopify/tipos";
 import { whatsappHref } from "@/lib/whatsapp";
 
 /**
- * Última palabra del servidor sobre el proyecto: con la compra en línea apagada
- * todo se cotiza, y un proyecto que se cotiza viaja SIN checkoutUrl.
+ * Última palabra del servidor sobre el proyecto: si una sola pieza se cotiza
+ * (por la pausa general, la marca, la pieza o el monto), todo se cotiza, y un
+ * proyecto que se cotiza viaja SIN checkoutUrl. Con la compra en línea en pausa
+ * solo pasan las marcas de `compraLibre` (grupo Mabe, Carla 2026-12-14).
  */
 export function cerrarProyecto(carrito: Carrito): Carrito {
-  const modo = COMPRA_DIRECTA_ACTIVA ? carrito.modo : "cotizacion";
+  const seCotiza = carrito.modo === "cotizacion" || carrito.lineas.some((l) => l.decision.accion === "cotizar");
+  const modo = seCotiza ? "cotizacion" : "checkout";
   return {
     ...carrito,
     modo,

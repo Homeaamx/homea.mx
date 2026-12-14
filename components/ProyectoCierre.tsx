@@ -26,9 +26,9 @@ import { SITE_URL } from "@/lib/site";
 import { whatsappHref } from "@/lib/whatsapp";
 
 import { prepararPago } from "@/app/acciones/medicionPago";
-import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
+import { proyectoEnPausa } from "@/lib/reglas/pausa";
 
-import AvisoCierre, { type TipoAviso } from "./AvisoCierre";
+import AvisoCierre, { type EntregaProyecto, type TipoAviso } from "./AvisoCierre";
 import ConNegritas from "./ConNegritas";
 import { useCarrito } from "./CarritoContexto";
 
@@ -96,9 +96,18 @@ function textoBloqueo(carrito: Carrito): string | null {
  *   · algo se cotiza (marca / monto)    → Enviar listado a un ejecutivo + totales al
  *                                         TC del día, el listado va a un ejecutivo.
  */
+/** Qué piezas trae el proyecto para el aviso de entrega y flete (Carla, 2026-12-14). */
+export function entregaDelProyecto(carrito: Carrito): EntregaProyecto {
+  return {
+    stock: carrito.lineas.some((l) => l.enStock),
+    bajoPedidoSinCosto: carrito.lineas.some((l) => !l.enStock && l.decision.motivo === "libre"),
+    bajoPedidoOtra: carrito.lineas.some((l) => !l.enStock && l.decision.motivo !== "libre"),
+  };
+}
+
 export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
-  if (carrito.modo === "cotizacion" && !COMPRA_DIRECTA_ACTIVA) {
+  if (proyectoEnPausa(carrito)) {
     // Compra en línea en pausa (Carla, 2026-12-08): un solo mensaje para todo.
     return [
       `Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación.${
@@ -128,6 +137,12 @@ export function notasDelProyecto(carrito: Carrito): string[] {
       `${carrito.tipoCambioDia ? `**Tipo de cambio al ${carrito.tipoCambioDia}.** ` : ""}Las **piezas en dólares** se cobran en pesos al **tipo de cambio del día**, se recomienda **cotizar con un ejecutivo**.`,
     ];
   }
+  // Bajo pedido con envío sin costo (grupo Mabe, Carla 2026-12-14).
+  if (carrito.lineas.some((l) => !l.enStock && l.decision.motivo === "libre")) {
+    return [
+      "Se te proporcionará un **tiempo estimado de entrega** una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable **contactar a un ejecutivo**.",
+    ];
+  }
   return ["Tu **tiempo estimado de entrega** puede variar de acuerdo a los productos seleccionados."];
 }
 
@@ -147,6 +162,7 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
   const seCotiza = carrito.modo === "cotizacion";
   const puedePagar = !seCotiza && Boolean(carrito.checkoutUrl) && !carrito.bloqueo && !vacio;
   const notas = vacio ? [] : notasDelProyecto(carrito);
+  const entrega = entregaDelProyecto(carrito);
 
   if (vacio) return null;
 
@@ -257,6 +273,8 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
         <AvisoCierre
           tipo={confirmar}
           dolares={dolares}
+          pausa={proyectoEnPausa(carrito)}
+          entrega={entrega}
           href={confirmar === "cotizacion" || confirmar === "tc-vencido" ? undefined : (carrito.checkoutUrl ?? undefined)}
           onContinuar={() => {
             setConfirmar(null);
@@ -269,7 +287,10 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
                   // Opción B del flete (2026-12-08): el total con flete incluido lo
                   // arma el ejecutivo a partir de la pre-cotización, como pedido.
                   setConfirmar(null);
-                  ctx?.abrirCotizacion("pedido");
+                  // Solo piezas bajo pedido con envío sin costo: no hay flete que
+                  // cotizar, el ejecutivo le da antes el tiempo de entrega.
+                  if (entrega.stock || entrega.bajoPedidoOtra) ctx?.abrirCotizacion("pedido");
+                  else ctx?.abrirCotizacion();
                 }
           }
           onPagar={() => {
@@ -280,8 +301,9 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
             });
             // Deja en el carrito el consentimiento y las cookies de Meta para que
             // la compra llegue también desde el servidor (app/api/shopify/pedidos).
-            // Dar clic en "Pagar" en el aviso es aceptar el flete por pagar (AvisoCierre): queda anotado en el pedido.
-            return prepararPago(window.homeaConsent?.actual() ?? null, true);
+            // Dar clic en "Pagar" en el aviso es aceptar el flete por pagar (AvisoCierre): queda anotado en el pedido
+            // solo si alguna pieza puede llevarlo (stock fuera de Qro/SMA o bajo pedido de otra marca).
+            return prepararPago(window.homeaConsent?.actual() ?? null, entrega.stock || entrega.bajoPedidoOtra);
           }}
           onCerrar={() => setConfirmar(null)}
         />

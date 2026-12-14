@@ -196,7 +196,7 @@ lo cotiza un ejecutivo, y el cliente elige al pulsar **Pagar** (`components/Avis
 | | A · Pagar ahora | B · Total con flete incluido |
 |---|---|---|
 | Cliente | Lee «Al dar clic en "Pagar" acepto las siguientes condiciones:» (viñetas: entrega, flete por pagar, recoger sin costo) y da clic en **Pagar** (sin casilla desde 2026-12-08 tarde) | Pulsa "Prefiero recibir el total con flete incluido" |
-| Shopify | Pedido pagado con el atributo **Flete = Por cotizar · el cliente aceptó cubrirlo antes de la entrega** (`app/acciones/medicionPago.ts`) y el envío "Envío a domicilio · flete por cotizar" ($0) | Pedido **borrador** con etiquetas `pre-cotizacion-web` + **`pedido-flete-por-cotizar`** y la nota "PEDIDO desde homea.mx…" |
+| Shopify | Pedido pagado con el atributo **Flete = Por cotizar · el cliente aceptó cubrirlo antes de la entrega** (`app/acciones/medicionPago.ts`) y el envío "Envío a domicilio" ($0; antes "Estándar", renombrado 2026-12-14). Desde 2026-12-14 el atributo solo va si el proyecto trae piezas en stock (lo bajo pedido del grupo Mabe va sin costo) | Pedido **borrador** con etiquetas `pre-cotizacion-web` + **`pedido-flete-por-cotizar`** y la nota "PEDIDO desde homea.mx…" |
 | Ejecutivo | Pedido → Editar → Agregar artículo personalizado "Flete a domicilio" (con IVA) → Actualizar → **Enviar factura** por el saldo; o lo deja en $0 si no aplica | Borrador → Agregar envío (tarifa personalizada) → **Enviar factura** con el total |
 
 **Hecho en Shopify (2026-12-08):** la única tarifa ("Estándar", $0, zona mal llamada
@@ -205,6 +205,18 @@ lo cotiza un ejecutivo, y el cliente elige al pulsar **Pagar** (`components/Avis
 costo"** ($0) como tarifa, no como "Retiro local": así la dirección de la bodega no sale
 en el checkout (se manda al cliente cuando su pedido esté listo). La "Entrega local"
 gratis que ya existía conviene limitarla a los CP de Querétaro y San Miguel de Allende.
+
+**Corrección en Shopify (2026-12-14, al abrir el pago del grupo Mabe):** la tienda usa
+**envíos por mercado** (market-driven shipping), así que el perfil de envío de arriba
+**no llega al checkout**: ni "Envío a domicilio · flete por cotizar" ni "Recoger en bodega
+Querétaro" se mostraban. Lo que el checkout enseñaba era la opción del mercado "México"
+**"Estándar · Se proporciona número de seguimiento"** ($0). Esa opción se renombró a
+**"Envío a domicilio"** con la descripción "Sin costo en piezas bajo pedido. Piezas en
+stock: sin costo en la ciudad de Querétaro y en San Miguel de Allende; a otro destino, un
+ejecutivo te cotiza el flete antes de la entrega." (`marketUpdate` → `delivery.shipping`).
+La tarifa del perfil también se renombró igual, por si un día se apaga el envío por
+mercado. **Recoger en bodega no aparece en el checkout** (la ubicación HOMEA no tiene
+retiro local y el mercado no tiene esa opción): pendiente decidir si se agrega.
 
 **Pendiente en Shopify (Carla):**
 1. **Entrega local:** Configuración → Envío y entrega → Entrega local → limitar por

@@ -7,6 +7,11 @@
 //   3. Precio de venta con IVA mayor al límite → se cotiza.
 //   4. Lo demás → se compra.
 //
+// Antes de todo: las marcas de `compraLibre` (grupo Mabe, Carla 2026-12-14) se
+// pagan en línea siempre, aunque la compra general esté en pausa
+// (COMPRA_DIRECTA_ACTIVA = false) y sin el tope de monto. El flete lo acepta el
+// cliente al pagar (components/AvisoCierre.tsx).
+//
 // Es una función pura para poder usarla igual al pintar la ficha (servidor) que
 // en la acción del carrito. La acción del carrito (lib/reglas/compra.ts) todavía
 // usa la regla vieja de moneda; migrarla es un pendiente del plan (§4.5).
@@ -18,7 +23,7 @@ export type Accion = "comprar" | "cotizar";
 
 export interface Decision {
   accion: Accion;
-  motivo: "pausa" | "stock" | "marca" | "pieza" | "monto" | "general";
+  motivo: "pausa" | "libre" | "stock" | "marca" | "pieza" | "monto" | "general";
 }
 
 /** "Sub-Zero" / "sub-zero" / "SUB ZERO" → "subzero": vendor y slug se comparan así. */
@@ -30,6 +35,12 @@ const norm = (s: string) =>
     .replace(/[^a-z0-9]/g, "");
 
 const SOLO_COTIZAR = new Set(reglas.soloCotizar.map(norm));
+/**
+ * Marcas que se pagan en línea aunque la compra general esté en pausa y sin el
+ * tope de monto (Carla, 2026-12-14: Monogram, Café, GE Profile, IO Mabe y Mabe,
+ * "todo se puede comprar, incluso Monogram y Café").
+ */
+const COMPRA_LIBRE = new Set(reglas.compraLibre.map(norm));
 /** Piezas que se cotizan aunque su marca se compre en línea (Elica Builders: mínimo 20 piezas). */
 const SKUS_SOLO_COTIZAR = new Set(reglas.skusSoloCotizar.map((s) => s.toUpperCase()));
 
@@ -49,6 +60,10 @@ export function marcaSoloCotiza(vendor: string): boolean {
   return SOLO_COTIZAR.has(norm(vendor));
 }
 
+export function marcaCompraLibre(vendor: string): boolean {
+  return COMPRA_LIBRE.has(norm(vendor));
+}
+
 export function decidirCompra({
   vendor,
   sku,
@@ -60,7 +75,9 @@ export function decidirCompra({
   precioMxnConIva: number;
   enStock: boolean;
 }): Decision {
-  // Compra en línea en pausa (Carla, 2026-12-08): todo se cotiza, la regla de abajo
+  // Grupo Mabe (Carla, 2026-12-14): se paga en línea, con o sin stock y sin tope de monto.
+  if (marcaCompraLibre(vendor)) return { accion: "comprar", motivo: enStock ? "stock" : "libre" };
+  // Compra en línea en pausa (Carla, 2026-12-08): todo lo demás se cotiza, la regla de abajo
   // se conserva para cuando se reactive (lib/flags.ts).
   if (!COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "pausa" };
   if (enStock) return { accion: "comprar", motivo: "stock" };

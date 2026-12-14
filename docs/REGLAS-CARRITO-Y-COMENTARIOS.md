@@ -13,6 +13,29 @@ mandan todo a pre-cotización. Las reglas de abajo **se conservan** para reactiv
 (volver la bandera a `true`) cuando haya embalaje de ciertos productos; entonces se
 ajustan los mensajes de pago.
 
+### 0.1 Excepción: grupo Mabe se paga en línea (Carla, 2026-12-14)
+
+**Monogram, Café, GE Profile, IO Mabe y Mabe** se pagan en línea aunque la compra
+general siga en pausa: todo se compra, con o sin stock y **sin el tope de monto**
+(incluso Monogram y Café). Van en `compraLibre` de `data/reglas-compra.json`;
+`decidirCompra` las revisa antes que la pausa (motivo `libre`, o `stock` si hay
+pieza en bodega). Si el proyecto trae una sola pieza de otra marca, todo el
+proyecto va a pre-cotización con el mensaje de la pausa (`lib/reglas/pausa.ts`).
+Cuando IO Mabe se junte con Mabe, basta con dejar el vendor "Mabe".
+
+**Entrega y flete (Carla, 2026-12-14; corregido el mismo día):** depende de si la pieza está en stock.
+
+| Pieza | Envío | Tiempo de entrega |
+|-------|-------|-------------------|
+| **En stock** | Sin costo **solo** en la ciudad de Querétaro y en San Miguel de Allende, Gto. A otro destino el cliente **acepta un costo de flete** al dar clic en "Pagar" (queda anotado en el pedido, atributo `Flete`). Puede recoger sin costo en la bodega de Querétaro. | "Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio." |
+| **Bajo pedido** (marcas de `compraLibre`) | **Sin costo**, a cualquier destino. | "Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo." |
+
+Dónde sale: nota de la ficha (`ctaHtml` en `lib/shopify/htmlCatalogo.ts`), viñetas del aviso al pulsar
+"Pagar" (`vinetasDeEntrega` en `AvisoCierre.tsx`; en el aviso van en primera persona, p. ej.
+"Recibiré un tiempo estimado de entrega…") y nota de Mi proyecto (`notasDelProyecto`). Con solo
+piezas bajo pedido el aviso ofrece "Prefiero conocer el tiempo de entrega antes de pagar"
+(pre-cotización normal) en lugar de "Prefiero recibir el total con flete incluido".
+
 Mensaje único mientras dure la pausa (cubre tiempos de entrega variables, costo de
 envío variable y tipo de cambio si hay dólares):
 

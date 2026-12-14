@@ -32,6 +32,10 @@ export const PLP_READY = false;
  * el envío, que varía por pieza, bodega y destino, también en lo que está en
  * stock. La regla se conserva intacta: al tener el embalaje de ciertos productos
  * se vuelve a `true` y se ajustan los mensajes de pago (AvisoCierre, notas).
+ *
+ * Excepción (Carla, 2026-12-14): las marcas de `compraLibre` en
+ * data/reglas-compra.json (Monogram, Café, GE Profile, IO Mabe y Mabe) se pagan
+ * en línea aunque esto siga en `false`.
  */
 export const COMPRA_DIRECTA_ACTIVA = false;
 

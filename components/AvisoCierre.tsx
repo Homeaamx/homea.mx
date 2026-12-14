@@ -12,8 +12,6 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 
-import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
-
 import ConNegritas from "./ConNegritas";
 
 export type TipoAviso = "pago-usd" | "pago" | "cotizacion" | "tc-vencido";
@@ -33,6 +31,42 @@ const FLETE = [
   "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
 ];
 const ENTREGA = "**Tiempo de entrega estimado:** lo confirma un ejecutivo de ventas.";
+
+/**
+ * Entrega y flete según la pieza (Carla, 2026-12-14, al abrir el pago del grupo Mabe):
+ *   · En stock: envío sin costo solo en la ciudad de Querétaro y en San Miguel de
+ *     Allende; después del pago un ejecutivo coordina la entrega. A otro destino
+ *     el cliente acepta un costo de flete.
+ *   · Bajo pedido de una marca de `compraLibre`: envío sin costo; el tiempo
+ *     estimado de entrega se da al concluir el pago (o antes, con un ejecutivo).
+ *   · Bajo pedido de otra marca (cuando se reactive la compra general): el aviso
+ *     de siempre (ENTREGA + FLETE).
+ */
+export interface EntregaProyecto {
+  /** Alguna pieza en stock (sale de la bodega de HOMEA). */
+  stock: boolean;
+  /** Alguna pieza bajo pedido con envío sin costo (marcas de `compraLibre`). */
+  bajoPedidoSinCosto: boolean;
+  /** Alguna pieza bajo pedido de otra marca. */
+  bajoPedidoOtra: boolean;
+}
+
+const STOCK = [
+  "**Piezas en stock:** **envío sin costo** en la **ciudad de Querétaro** y en **San Miguel de Allende, Gto.** Después del pago, un ejecutivo se comunicará conmigo para **coordinar la entrega** a mi domicilio.",
+  "**Piezas en stock a otro destino:** acepto que se aplica un **costo de flete**, que un ejecutivo me cotiza y me envía para pago **antes de la entrega**.",
+  "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
+];
+const BAJO_PEDIDO =
+  "**Piezas bajo pedido:** **envío sin costo**. Recibiré un **tiempo estimado de entrega** una vez concluido el pago; si prefiero conocerlo antes de adquirir el producto, es recomendable **contactar a un ejecutivo**.";
+
+function vinetasDeEntrega(e: EntregaProyecto): string[] {
+  return [
+    ...(e.bajoPedidoSinCosto ? [BAJO_PEDIDO] : []),
+    ...(e.stock ? STOCK.slice(0, 2) : []),
+    ...(e.bajoPedidoOtra ? [ENTREGA, FLETE[0]] : []),
+    ...(e.stock || e.bajoPedidoOtra ? [FLETE[1]] : []),
+  ];
+}
 
 /** Textos de Carla, con redacción pulida (2026-11-04); lo que va entre **…** sale en negritas (2026-11-05). */
 const AVISOS: Record<TipoAviso, { texto: string; vinetas?: string[]; pie?: string; boton: string }> = {
@@ -83,6 +117,10 @@ interface Props {
   tipo: TipoAviso;
   /** ¿El proyecto trae piezas en dólares? Agrega la viñeta del tipo de cambio en el aviso de pausa. */
   dolares?: boolean;
+  /** ¿Se cotiza por la pausa general de la compra en línea? Usa el mensaje único de la pausa. */
+  pausa?: boolean;
+  /** Qué piezas trae el proyecto (stock / bajo pedido): decide las viñetas de entrega y flete del pago. */
+  entrega?: EntregaProyecto;
   /** Destino del botón principal cuando es un enlace (checkout de Shopify). */
   href?: string;
   /** Acción del botón principal cuando no es enlace (abrir la pre-cotización). */
@@ -116,11 +154,20 @@ function irAlPago(e: MouseEvent<HTMLAnchorElement>, href: string, onPagar?: () =
   void Promise.race([pendiente.catch(() => undefined), tope]).then(() => window.location.assign(href));
 }
 
-export default function AvisoCierre({ tipo, dolares = false, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
-  const aviso = tipo === "cotizacion" && !COMPRA_DIRECTA_ACTIVA ? avisoEnPausa(dolares) : AVISOS[tipo];
+export default function AvisoCierre({ tipo, dolares = false, pausa = false, entrega, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
+  const esPago = tipo === "pago" || tipo === "pago-usd";
+  const base = tipo === "cotizacion" && pausa ? avisoEnPausa(dolares) : AVISOS[tipo];
+  // En el pago, las viñetas de entrega y flete dependen de lo que trae el proyecto.
+  const aviso =
+    esPago && entrega
+      ? {
+          ...base,
+          vinetas: [...(tipo === "pago-usd" ? [AVISOS["pago-usd"].vinetas![0]] : []), ...vinetasDeEntrega(entrega)],
+        }
+      : base;
   const principal = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
-  // Solo los avisos de pago llevan el flete (y la opción B del total con flete).
-  const conFlete = tipo === "pago" || tipo === "pago-usd";
+  // La opción B ("total con flete incluido") solo tiene sentido si alguna pieza puede llevar flete.
+  const conFlete = esPago && (!entrega || entrega.stock || entrega.bajoPedidoOtra);
 
   useEffect(() => {
     principal.current?.focus();
@@ -180,7 +227,11 @@ export default function AvisoCierre({ tipo, dolares = false, href, onContinuar, 
           <div className="aviso-cierre-otras">
             {onEjecutivo ? (
               <button type="button" className="cart-aviso-link" onClick={onEjecutivo}>
-                {conFlete ? "Prefiero recibir el total con flete incluido" : "Prefiero hablar con un ejecutivo"}
+                {conFlete
+                  ? "Prefiero recibir el total con flete incluido"
+                  : esPago
+                    ? "Prefiero conocer el tiempo de entrega antes de pagar"
+                    : "Prefiero hablar con un ejecutivo"}
               </button>
             ) : null}
             <button type="button" className="cart-aviso-link" onClick={onCerrar}>
