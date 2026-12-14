@@ -3123,6 +3123,18 @@ html.wl-lock, html.wl-lock body { overflow: hidden; }
   display: grid; grid-template-columns: 128px minmax(0, 1fr) auto; align-items: center; gap: 20px;
   padding: 14px 20px 14px 14px; min-height: 156px;
 }
+/* Abriendo la ficha (2026-12-11): la tarjeta elegida queda en oro con una línea
+   que avanza abajo; las demás se apagan y ya no responden. */
+.bsc-lista.is-abriendo { pointer-events: none; }
+.bsc-lista.is-abriendo .bsc-row:not(.is-abriendo) { opacity: .45; transition: opacity var(--dur-fast) var(--ease-standard); }
+.bsc-card { position: relative; overflow: hidden; }
+.bsc-card.is-abriendo { border-color: var(--homea-gold); box-shadow: var(--shadow-sm); }
+.bsc-card.is-abriendo::after {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 100%;
+  background: var(--homea-gold); transform-origin: left; animation: bsc-abriendo 1.6s var(--ease-standard) infinite;
+}
+@keyframes bsc-abriendo { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .bsc-card.is-abriendo::after { animation: none; } }
 .bsc-card .bsc-thumb { width: 128px; height: 128px; border: 0; background: var(--homea-greige); }
 .bsc-card .bsc-thumb img { padding: 10px; }
 .bsc-card .bsc-datos { gap: 6px; min-height: 0; }
@@ -3437,6 +3449,10 @@ html.wl-lock, html.wl-lock body { overflow: hidden; }
 .fgroup--acc .fopts { padding: 0 0 14px; }
 .fgroup--acc .fopts label { padding: 6px 0; }
 .fgroup--acc .fopts .flbl { flex: 1 1 auto; min-width: 0; }
+/* Ancho de tarjas (Carla, 2026-12-11): pulgadas junto a los cm, en tono claro y
+   más chicas para que no compitan con el rango; el conteo sigue a la derecha. */
+.fgroup--acc .fopts label.con-pulg .flbl { flex: 0 1 auto; }
+.fopts .fpulg { flex: 1 1 auto; min-width: 0; margin-left: 10px; font-size: .86em; font-weight: 400; color: var(--fg-subtle); white-space: nowrap; }
 /* Opción sin piezas (Carla, 2026-11-10: que se note más): la fila entera
    (casilla, círculo de color, nombre y conteo) se apaga y el nombre va
    tachado; sigue siendo marcable (catalogo.js). Las disponibles ganan peso. */
@@ -5873,6 +5889,18 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
 .pdp-riel .pcard-price .price-tag { font-size: 16px; }
 .pdp-riel .pcard-price .price-was { font-size: 12px; }
 .pdp-riel .pcard-desc { font-size: 11px; }
+/* Rieles en camino (streaming, 2026-12-11): tarjetas vacías del alto de una
+   tarjeta real para que la página no brinque cuando llegan. */
+.pdp-riel-espera .pdp-riel { overflow: hidden; }
+.pdp-riel-hueco, .pdp-riel-tit-hueco { animation: pdp-hueco 1.4s var(--ease-standard) infinite alternate; }
+/* Foto 4:3 en greige + el alto del texto de una tarjeta real del riel. */
+.pdp-riel-hueco { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); }
+.pdp-riel-hueco::before { content: ""; aspect-ratio: 4 / 3; background: var(--bg-greige); }
+.pdp-riel-hueco::after { content: ""; height: 326px; }
+/* Lugar del título (h2 del riel). */
+.pdp-riel-tit-hueco { display: block; width: min(420px, 70%); height: 52px; background: var(--bg-greige); }
+@keyframes pdp-hueco { from { opacity: 1; } to { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .pdp-riel-hueco, .pdp-riel-tit-hueco { animation: none; } }
 @media (max-width: 1180px) { .pdp-riel { --riel-n: 4; } }
 @media (max-width: 900px) { .pdp-riel { --riel-n: 3; } }
 @media (max-width: 640px) {

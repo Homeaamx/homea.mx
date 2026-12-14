@@ -68,8 +68,14 @@ const IDENTIFICADORES = [
  * Un ProductoVivo que viene de una lista trae `descripcion`, `descripcionHtml`,
  * `fichas` e `instalacion` vacíos: para pintar una ficha hay que pedirlo con
  * productoVivoPorSku (consulta completa).
+ *
+ * El buscador (2026-12-11, rendimiento) pide además UNA sola variante: de cada
+ * pieza solo pinta SKU, precio y existencia, que salen de la primera variante y
+ * de los metafields. Con las 100 variantes, "viking" pesaba 687 KB y tardaba
+ * 1.35 s; con una, 24 KB y 0.48 s. Las demás consultas no cambian (su texto es
+ * la llave del Data Cache: cambiarlo tiraría lo que ya está en caché).
  */
-const camposProducto = (completo: boolean, pdfs = completo) => /* GraphQL */ `
+const camposProducto = (completo: boolean, pdfs = completo, variantes = 100) => /* GraphQL */ `
   fragment ProductoVivo on Product {
     id
     handle
@@ -79,7 +85,7 @@ const camposProducto = (completo: boolean, pdfs = completo) => /* GraphQL */ `
     ${completo ? "description\n    descriptionHtml" : ""}
     availableForSale
     images(first: 8) { nodes { url altText width height } }
-    variants(first: 100) {
+    variants(first: ${variantes}) {
       nodes {
         id
         sku
@@ -102,8 +108,10 @@ const camposProducto = (completo: boolean, pdfs = completo) => /* GraphQL */ `
 `;
 const CAMPOS_PRODUCTO = camposProducto(true);
 const CAMPOS_LISTA = camposProducto(false);
-/** Ligero + PDFs: buscador de fichas técnicas de /herramientas (sin descripción). */
-const CAMPOS_LISTA_PDFS = camposProducto(false, true);
+/** Buscador de la lupa: ligero y con una sola variante. */
+const CAMPOS_BUSQUEDA = camposProducto(false, false, 1);
+/** Buscador de fichas técnicas: ligero, una variante y con PDFs. */
+const CAMPOS_BUSQUEDA_PDFS = camposProducto(false, true, 1);
 
 const CONSULTA_COLECCION = /* GraphQL */ `
   ${CAMPOS_LISTA}
@@ -111,6 +119,25 @@ const CONSULTA_COLECCION = /* GraphQL */ `
     collection(handle: $handle) {
       title
       products(first: 100, after: $despues, sortKey: BEST_SELLING) {
+        pageInfo { hasNextPage endCursor }
+        nodes { ...ProductoVivo }
+      }
+    }
+  }
+`;
+
+/**
+ * Lo de UNA marca dentro de una colección (filtro de Vendor de la Storefront API).
+ * Para las sugerencias de la ficha (2026-12-11): de las colecciones de accesorios
+ * y equipos cruzados solo se usan piezas de la misma marca, así que no hace falta
+ * bajar la colección entera (accesorios de cocción: 12 páginas → 1 en Gaggenau).
+ */
+const CONSULTA_COLECCION_MARCA = /* GraphQL */ `
+  ${CAMPOS_LISTA}
+  query ColeccionMarca($handle: String!, $marca: String!, $despues: String) @inContext(country: MX, language: ES) {
+    collection(handle: $handle) {
+      title
+      products(first: 100, after: $despues, sortKey: BEST_SELLING, filters: [{ productVendor: $marca }]) {
         pageInfo { hasNextPage endCursor }
         nodes { ...ProductoVivo }
       }
@@ -143,7 +170,7 @@ const CONSULTA_POR_MARCA = /* GraphQL */ `
  * `predictiveSearch` NO devuelve nada en este canal, por eso no se usa.
  */
 const CONSULTA_BUSQUEDA = /* GraphQL */ `
-  ${CAMPOS_LISTA}
+  ${CAMPOS_BUSQUEDA}
   query Buscar($consulta: String!, $primeros: Int!) @inContext(country: MX, language: ES) {
     search(query: $consulta, first: $primeros, types: PRODUCT, prefix: LAST, unavailableProducts: SHOW) {
       totalCount
@@ -154,7 +181,7 @@ const CONSULTA_BUSQUEDA = /* GraphQL */ `
 
 /** La misma búsqueda, con la ficha técnica y la guía de instalación (PDFs). */
 const CONSULTA_BUSQUEDA_PDFS = /* GraphQL */ `
-  ${CAMPOS_LISTA_PDFS}
+  ${CAMPOS_BUSQUEDA_PDFS}
   query BuscarFichas($consulta: String!, $primeros: Int!) @inContext(country: MX, language: ES) {
     search(query: $consulta, first: $primeros, types: PRODUCT, prefix: LAST, unavailableProducts: SHOW) {
       totalCount
@@ -477,8 +504,9 @@ function normalizar(raw: ProductoRaw): ProductoVivo | null {
 /**
  * Productos de una colección (todas las páginas). Devuelve [] si Shopify no
  * contesta: la página cae a su contenido estático en vez de romperse.
+ * Con `marca`, solo las piezas de ese Vendor (sugerencias de la ficha).
  */
-export async function productosDeColeccion(handle: string): Promise<ProductoVivo[]> {
+export async function productosDeColeccion(handle: string, marca?: string): Promise<ProductoVivo[]> {
   const productos: ProductoVivo[] = [];
   let despues: string | null = null;
   try {
@@ -487,8 +515,9 @@ export async function productosDeColeccion(handle: string): Promise<ProductoVivo
         collection: {
           products: { pageInfo: { hasNextPage: boolean; endCursor: string }; nodes: ProductoRaw[] };
         } | null;
-      } = await shopifyFetch(CONSULTA_COLECCION, {
-        variables: { handle, despues },
+      } = await shopifyFetch(marca ? CONSULTA_COLECCION_MARCA : CONSULTA_COLECCION, {
+        // Sin marca, las variables quedan IGUAL que antes (misma llave de caché que los listados).
+        variables: marca ? { handle, marca, despues } : { handle, despues },
         tags: [TAG_CATALOGO],
         timeoutMs: 8000,
       });

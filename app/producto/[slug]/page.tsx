@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { after } from "next/server";
+import { Suspense } from "react";
 
 import JsonLd from "@/components/JsonLd";
 import MedirVista from "@/components/MedirVista";
@@ -17,14 +18,14 @@ import {
 } from "@/lib/shopify/catalogoVivo";
 import { esAccesorio, tileDePieza, tipoWeb } from "@/lib/shopify/coleccionesWeb";
 import { breadcrumbLd, type Miga } from "@/lib/jsonLd";
-import { fichaHtml, type Relacionados } from "@/lib/shopify/htmlCatalogo";
+import { faqFichaHtml, fichaHtml, relacionadosFichaHtml, type Relacionados } from "@/lib/shopify/htmlCatalogo";
 import { coleccionesCandidatas, otrosColores, similaresDeOtrasMarcas, sugerenciasDeCompra, sugeridasAMano } from "@/lib/shopify/sugerencias";
 import { fichaV3 } from "@/lib/flags";
 import { anotarFichaLenta, LIMITE_FICHA_MS } from "@/lib/shopify/fichasLentas";
 import { coloresDeModelo } from "@/lib/coloresModelo";
 import { contenidoDeFicha, jsonLdProducto } from "@/lib/shopify/pdpSlots";
 import { absUrl } from "@/lib/site";
-import { obtenerTipoCambio } from "@/lib/tipoCambio";
+import { obtenerTipoCambio, type TipoCambio } from "@/lib/tipoCambio";
 
 // ISR — una hora: la ficha trae precio y tipo de cambio vivos.
 export const revalidate = 3600;
@@ -155,8 +156,13 @@ async function relacionadosDe(p: ProductoVivo): Promise<Relacionados> {
   if (!tw) return { modo: "similares", productos: [] };
   const handles = coleccionesCandidatas(tw.sub1.ruta, p.tipo);
   const [mismoTipo, ...otras] = await Promise.all([
+    // Completa: "También te puede interesar" compara con otras marcas. Es la misma
+    // consulta que el listado del tipo, así que casi siempre ya está en caché.
     productosDeColeccion(tw.coleccion),
-    ...handles.map((h) => productosDeColeccion(h)),
+    // Accesorios y equipos cruzados: solo cuentan los de la misma marca
+    // (sugerenciasDeCompra), así que se piden ya filtrados (2026-12-11). Lo que
+    // se sugiere a mano de otra marca se trae abajo por SKU.
+    ...handles.map((h) => productosDeColeccion(h, p.marca)),
   ]);
   // La colección del propio equipo también da candidatos: sus accesorios (Lavavajillas)
   // y el mismo modelo en otros colores (sugerencias-marca.json).
@@ -190,6 +196,45 @@ async function relacionadosDe(p: ProductoVivo): Promise<Relacionados> {
       .slice(0, v3 ? 12 : 3),
     otrasMarcas,
   };
+}
+
+/**
+ * Rieles de sugerencias, en streaming (2026-12-11): la foto, el precio y el botón
+ * de compra salen primero; los rieles llegan cuando Shopify entrega las
+ * colecciones que los alimentan. Si algo falla aquí, la ficha sigue en pie: se
+ * omiten los rieles en vez de romper una página que ya se está viendo.
+ */
+async function RelacionadosFicha({ vivo, tc }: { vivo: ProductoVivo; tc: TipoCambio }) {
+  try {
+    const html = relacionadosFichaHtml(vivo, tc, await relacionadosDe(vivo));
+    return html ? <div dangerouslySetInnerHTML={{ __html: html }} /> : null;
+  } catch (error) {
+    console.warn(`[ficha] Sin sugerencias para ${vivo.sku}:`, (error as Error).message);
+    return null;
+  }
+}
+
+/** Lugar de los rieles mientras llegan: mismo encabezado y tarjetas vacías, para
+ *  que la página no brinque (las preguntas frecuentes van debajo). */
+function EsqueletoRelacionados() {
+  return (
+    <section className="sec pdp-riel-sec pdp-riel-espera" aria-busy="true" aria-label="Cargando productos relacionados">
+      <div className="container">
+        <div className="sec-head-row">
+          <div className="sec-head">
+            <div className="eyebrow">Productos relacionados</div>
+            <span className="rule-gold" />
+            <span className="pdp-riel-tit-hueco" />
+          </div>
+        </div>
+        <div className="pdp-riel" aria-hidden="true">
+          {Array.from({ length: 5 }, (_, i) => (
+            <span className="pdp-riel-hueco" key={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
 export default async function ProductoFichaPage(props: { params: Promise<Params> }) {
@@ -242,9 +287,9 @@ export default async function ProductoFichaPage(props: { params: Promise<Params>
     resultado = "redirect";
     permanentRedirect(`/producto/${vivo.slug}`);
   }
-  const [tc, relacionados, hermanos] = await Promise.all([
+  // Las sugerencias NO se esperan aquí: van en streaming (<RelacionadosFicha>).
+  const [tc, hermanos] = await Promise.all([
     obtenerTipoCambio(),
-    relacionadosDe(vivo),
     // El mismo modelo en otros colores (cada uno su producto): círculos que llevan a su ficha.
     Promise.all(otrosColores(vivo.sku).map((s) => productoVivoPorSku(s))),
   ]);
@@ -257,7 +302,11 @@ export default async function ProductoFichaPage(props: { params: Promise<Params>
   resultado = "ok";
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: fichaHtml(vivo, tc, relacionados, colores) }} />
+      <div dangerouslySetInnerHTML={{ __html: fichaHtml(vivo, tc, null, colores) }} />
+      <Suspense fallback={fichaV3(vivo.sku) ? <EsqueletoRelacionados /> : null}>
+        <RelacionadosFicha vivo={vivo} tc={tc} />
+      </Suspense>
+      {fichaV3(vivo.sku) && <div dangerouslySetInnerHTML={{ __html: faqFichaHtml() }} />}
       <JsonLd data={jsonLdVivo(vivo, precio, url)} />
       <JsonLd data={breadcrumbLd(migasDeFicha(vivo))} />
       <MedirVista

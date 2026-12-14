@@ -53,6 +53,25 @@ export function slugValor(v: string): string {
 }
 
 /**
+ * Rango en cm de un filtro → su equivalente en pulgadas (Tarjas, Carla 2026-12-11).
+ * "Hasta 45 cm" → 'hasta 17"', "46 a 60 cm" → '18"–23"', "Más de 100 cm" → 'más de 39"'.
+ * El piso se redondea y el techo se trunca, para que los rangos no se encimen
+ * (60 cm = 23.6" y 61 cm = 24.0": 18"–23" y luego 24"–31"). Coincide con las
+ * pulgadas que traen los títulos de las tarjas de cada rango. Otro texto → null.
+ */
+export function pulgadasDeRangoCm(texto: string): string | null {
+  const s = texto.trim().toLowerCase().replace(",", ".");
+  const pulg = (cm: string) => Number(cm) / 2.54;
+  let m = s.match(/^hasta (\d+(?:\.\d+)?) ?cm$/);
+  if (m) return `hasta ${Math.floor(pulg(m[1]))}"`;
+  m = s.match(/^m[aá]s de (\d+(?:\.\d+)?) ?cm$/);
+  if (m) return `más de ${Math.floor(pulg(m[1]))}"`;
+  m = s.match(/^(\d+(?:\.\d+)?) a (\d+(?:\.\d+)?) ?cm$/);
+  if (m) return `${Math.round(pulg(m[1]))}"–${Math.floor(pulg(m[2]))}"`;
+  return null;
+}
+
+/**
  * Valor numérico de una opción de filtro para ordenarla: '24"' → 24,
  * "15 1/2\"" → 15.5, "0.75 HP" → 0.75, "1,200 CFM" → 1200. "Hasta 45 cm" y
  * "Menor a 24\"" van justo antes de su número; "Más de 100 cm", justo después.
@@ -945,6 +964,13 @@ export function panelFiltrosHtml(
       );
       continue;
     }
+    // Ancho en cm (Tarjas, Carla 2026-12-11): su equivalente en pulgadas, en tono
+    // claro junto al rango, fuera de .flbl para que las etiquetas de filtros
+    // activos y el buscador del grupo sigan leyendo solo los cm.
+    const pulgadas = (texto: string) => {
+      const p = d.clave === "ancho" ? pulgadasDeRangoCm(texto) : null;
+      return p ? ` <span class="fpulg">${esc(p)}</span>` : "";
+    };
     // Orden: siempre de menor a mayor y de la A a la Z (Carla, 2026-11-02),
     // sin importar si el valor viene del mosaico, de la tabla o de Shopify.
     // Color y Acabado (Carla, 2026-11-03): un valor sin piezas no se enseña hasta
@@ -955,7 +981,7 @@ export function panelFiltrosHtml(
       .sort((a, b) => ordenValores(a[1].texto, b[1].texto))
       .map(
         ([k, c]) =>
-          `<label${c.tipo ? ` data-tipo="${esc(c.tipo)}"` : ""}><input type="checkbox" data-fk="${esc(d.clave)}" value="${esc(k)}"> ${circuloFiltro(d.clave, c.texto)}<span class="flbl">${esc(c.texto)}</span> <span class="count figures">${c.n}</span></label>`,
+          `<label${c.tipo ? ` data-tipo="${esc(c.tipo)}"` : ""}${pulgadas(c.texto) ? ` class="con-pulg"` : ""}><input type="checkbox" data-fk="${esc(d.clave)}" value="${esc(k)}"> ${circuloFiltro(d.clave, c.texto)}<span class="flbl">${esc(c.texto)}</span>${pulgadas(c.texto)} <span class="count figures">${c.n}</span></label>`,
       )
       .join("");
     // Sin ningún color o acabado con piezas, el grupo entero espera a que lleguen.
@@ -1421,7 +1447,7 @@ const FAQ_FICHA: [string, string][] = [
   ],
 ];
 
-function faqFichaHtml(): string {
+export function faqFichaHtml(): string {
   const preguntas = FAQ_FICHA.map(([q, r]) => `<details><summary>${esc(q)}</summary><p>${r}</p></details>`).join("\n");
   return `<section class="sec pdp-faq-sec"><div class="container">
   <div class="sec-head">
@@ -1436,6 +1462,62 @@ ${preguntas}
 }
 
 /**
+ * Rieles de "Productos relacionados" y "También te puede interesar" de la ficha
+ * (o la rejilla de 3 en la ficha anterior a v3). Va aparte de fichaHtml para que
+ * la página los mande en streaming (2026-12-11): armar las sugerencias pide
+ * colecciones enteras a Shopify y no debe frenar la foto, el precio y el botón
+ * de compra, que salen primero.
+ */
+export function relacionadosFichaHtml(p: ProductoVivo, tc: TipoCambio, relacionados: Relacionados): string {
+  const tw = tipoWeb(p.tipo);
+  // Sugerencias de compra del catálogo; si no hay, similares del mismo tipo.
+  const sugerencias = relacionados.modo === "sugerencias";
+  // Mismas tarjetas que en el catálogo, con sus círculos de color (2026-11-05). La
+  // pieza de la ficha cuenta como hermana: su color también sale en los círculos.
+  const coloresRelacionados = coloresDeRejilla([p, ...relacionados.productos]);
+  const v3 = fichaV3(p.sku);
+  const tituloRelacionados = sugerencias
+    ? "Sugerencias de <b>compra</b>."
+    : v3
+      ? `Más <b>${esc(p.tipo.toLowerCase())}</b> de ${esc(p.marca)}.`
+      : `Más <b>${esc(p.tipo.toLowerCase())}</b>.`;
+  const enlaceTipo = !sugerencias && tw ? `<a class="arrow-link" href="${tw.ruta}">Ver ${esc(p.tipo)} <span class="ln"></span><span class="ar">→</span></a>` : "";
+  const otrasMarcas = relacionados.otrasMarcas ?? [];
+  return v3
+    ? rielFichaHtml({
+        eyebrow: "Productos relacionados",
+        titulo: tituloRelacionados,
+        enlace: enlaceTipo,
+        productos: relacionados.productos,
+        tc,
+        colores: coloresRelacionados,
+      }) +
+      rielFichaHtml({
+        eyebrow: "Compara opciones",
+        titulo: "También te puede <b>interesar</b>.",
+        productos: otrasMarcas,
+        tc,
+        colores: coloresDeRejilla(otrasMarcas),
+        clase: "is-otras-marcas",
+      })
+    : relacionados.productos.length
+    ? `<section class="sec"><div class="container">
+  <div class="sec-head-row">
+    <div class="sec-head">
+      <div class="eyebrow">Productos relacionados</div>
+      <span class="rule-gold"></span>
+      <h2>${sugerencias ? "Sugerencias de <b>compra</b>." : `Más <b>${esc(p.tipo.toLowerCase())}</b>.`}</h2>
+    </div>
+    ${!sugerencias && tw ? `<a class="arrow-link" href="${tw.ruta}">Ver ${esc(p.tipo)} <span class="ln"></span><span class="ar">→</span></a>` : ""}
+  </div>
+  <div class="grid-3" style="margin-top:64px">
+${relacionados.productos.map((r, i) => tarjetaHtml(r, tc, i, coloresRelacionados.get(r.sku))).join("\n")}
+  </div>
+</div></section>`
+    : "";
+}
+
+/**
  * Ficha de producto con el formato único del catálogo vivo. En Newsreader solo
  * van el título y la línea/serie: el gancho (`homea.lead`) ya no se pinta en la
  * ficha (Carla, 2026-10-12) y queda solo como descripción para buscadores.
@@ -1443,7 +1525,7 @@ ${preguntas}
 export function fichaHtml(
   p: ProductoVivo,
   tc: TipoCambio,
-  relacionados: Relacionados,
+  relacionados: Relacionados | null,
   coloresModelo: ColorHermano[] = [],
 ): string {
   const precio = precioPublico(p, tc);
@@ -1528,51 +1610,11 @@ export function fichaHtml(
     )
     .join("\n        ");
 
-  // Sugerencias de compra del catálogo; si no hay, similares del mismo tipo.
-  const sugerencias = relacionados.modo === "sugerencias";
-  // Mismas tarjetas que en el catálogo, con sus círculos de color (2026-11-05). La
-  // pieza de la ficha cuenta como hermana: su color también sale en los círculos.
-  const coloresRelacionados = coloresDeRejilla([p, ...relacionados.productos]);
   const v3 = fichaV3(p.sku);
-  const tituloRelacionados = sugerencias
-    ? "Sugerencias de <b>compra</b>."
-    : v3
-      ? `Más <b>${esc(p.tipo.toLowerCase())}</b> de ${esc(p.marca)}.`
-      : `Más <b>${esc(p.tipo.toLowerCase())}</b>.`;
-  const enlaceTipo = !sugerencias && tw ? `<a class="arrow-link" href="${tw.ruta}">Ver ${esc(p.tipo)} <span class="ln"></span><span class="ar">→</span></a>` : "";
-  const otrasMarcas = relacionados.otrasMarcas ?? [];
-  const relacionadosHtml = v3
-    ? rielFichaHtml({
-        eyebrow: "Productos relacionados",
-        titulo: tituloRelacionados,
-        enlace: enlaceTipo,
-        productos: relacionados.productos,
-        tc,
-        colores: coloresRelacionados,
-      }) +
-      rielFichaHtml({
-        eyebrow: "Compara opciones",
-        titulo: "También te puede <b>interesar</b>.",
-        productos: otrasMarcas,
-        tc,
-        colores: coloresDeRejilla(otrasMarcas),
-        clase: "is-otras-marcas",
-      }) +
-      faqFichaHtml()
-    : relacionados.productos.length
-    ? `<section class="sec"><div class="container">
-  <div class="sec-head-row">
-    <div class="sec-head">
-      <div class="eyebrow">Productos relacionados</div>
-      <span class="rule-gold"></span>
-      <h2>${sugerencias ? "Sugerencias de <b>compra</b>." : `Más <b>${esc(p.tipo.toLowerCase())}</b>.`}</h2>
-    </div>
-    ${!sugerencias && tw ? `<a class="arrow-link" href="${tw.ruta}">Ver ${esc(p.tipo)} <span class="ln"></span><span class="ar">→</span></a>` : ""}
-  </div>
-  <div class="grid-3" style="margin-top:64px">
-${relacionados.productos.map((r, i) => tarjetaHtml(r, tc, i, coloresRelacionados.get(r.sku))).join("\n")}
-  </div>
-</div></section>`
+  // Rieles de sugerencias: aparte (relacionadosFichaHtml) para poder mandarlos en
+  // streaming. Con `relacionados` null, la ficha sale sin ellos ni la FAQ.
+  const relacionadosHtml = relacionados
+    ? relacionadosFichaHtml(p, tc, relacionados) + (v3 ? faqFichaHtml() : "")
     : "";
 
   // Corazón de wishlist a la derecha del logo, a la altura de la marca

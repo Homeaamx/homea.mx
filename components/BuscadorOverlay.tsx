@@ -25,6 +25,7 @@
 // piezas por página (lo decide lib/shopify/buscar.ts). Las flechas paginan.
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import type { Destino } from "@/lib/buscarDestinos";
@@ -33,6 +34,8 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 const MIN_CARACTERES = 2;
 const DEBOUNCE_MS = 160;
+/** Si la ficha no llega en este tiempo, la capa se cierra igual (red caída, etc.). */
+const ESPERA_MAXIMA_MS = 20000;
 
 function destinoDe(r: ResultadoBusqueda): { href: string; externo: boolean } {
   if (r.ficha) return { href: r.ficha, externo: false };
@@ -62,6 +65,12 @@ export default function BuscadorOverlay() {
   const [desbordado, setDesbordado] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [cursor, setCursor] = useState(-1);
+  // Ficha que se está abriendo (SKU). La capa NO se cierra al dar clic en una
+  // pieza (2026-12-11): se queda con la tarjeta marcada y "Abriendo ficha…" hasta
+  // que la página nueva llega, para que nunca parezca que el clic no hizo nada.
+  const [abriendo, setAbriendo] = useState<string | null>(null);
+  const abriendoRef = useRef<string | null>(null);
+  const pathname = usePathname();
 
   const inputRef = useRef<HTMLInputElement>(null);
   const listaRef = useRef<HTMLDivElement>(null);
@@ -73,6 +82,8 @@ export default function BuscadorOverlay() {
   // abre la lupa arranca en blanco, sin la consulta ni los resultados de antes.
   const cerrar = useCallback(() => {
     peticionRef.current?.abort();
+    abriendoRef.current = null;
+    setAbriendo(null);
     setAbierto(false);
     setCursor(-1);
     setQ("");
@@ -84,6 +95,31 @@ export default function BuscadorOverlay() {
     setSugerencia(null);
     setCargando(false);
   }, []);
+
+  /* ---- Llegó la ficha que se estaba abriendo: ahora sí se cierra ---- */
+  useEffect(() => {
+    if (abriendoRef.current) cerrar();
+  }, [pathname, cerrar]);
+
+  useEffect(() => {
+    if (!abriendo) return;
+    const t = setTimeout(cerrar, ESPERA_MAXIMA_MS);
+    return () => clearTimeout(t);
+  }, [abriendo, cerrar]);
+
+  /** Clic en una pieza: la navegación la hace PreviewRouter (router.push); aquí
+   *  solo se marca la tarjeta. WhatsApp, pestaña nueva o la misma página: se
+   *  cierra como antes. */
+  function abrirFicha(e: React.MouseEvent<HTMLAnchorElement>, sku: string, externo: boolean) {
+    const nuevaPestana = e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
+    const mismaRuta = new URL(e.currentTarget.href, window.location.href).pathname === window.location.pathname;
+    if (externo || nuevaPestana || mismaRuta) {
+      cerrar();
+      return;
+    }
+    abriendoRef.current = sku;
+    setAbriendo(sku);
+  }
 
   /* ---- Disparadores: lupa del nav (delegado) y ⌘K / Ctrl+K ---- */
   useEffect(() => {
@@ -303,7 +339,11 @@ export default function BuscadorOverlay() {
               spellCheck={false}
             />
           </span>
-          {cargando && <span className="bsc-count">Buscando…</span>}
+          {abriendo ? (
+            <span className="bsc-count" role="status">Abriendo ficha…</span>
+          ) : (
+            cargando && <span className="bsc-count">Buscando…</span>
+          )}
         </div>
 
         <div className="bsc-body">
@@ -329,7 +369,7 @@ export default function BuscadorOverlay() {
           )}
 
           {filas > 0 && (
-            <div className="bsc-lista" ref={listaRef} role="listbox">
+            <div className={`bsc-lista${abriendo ? " is-abriendo" : ""}`} ref={listaRef} role="listbox">
               {lugares.length > 0 && (
                 <section className="bsc-sec">
                   <h3 className="bsc-sec-tit">Categorías sugeridas</h3>
@@ -380,11 +420,12 @@ export default function BuscadorOverlay() {
                       return (
                         <a
                           key={r.sku}
-                          className={`bsc-row bsc-card${i === cursor ? " is-cursor" : ""}`}
+                          className={`bsc-row bsc-card${i === cursor ? " is-cursor" : ""}${abriendo === r.sku ? " is-abriendo" : ""}`}
                           href={href}
                           role="option"
                           aria-selected={i === cursor}
-                          onClick={cerrar}
+                          aria-busy={abriendo === r.sku || undefined}
+                          onClick={(e) => abrirFicha(e, r.sku, externo)}
                           {...(externo
                             ? {
                                 target: "_blank",
