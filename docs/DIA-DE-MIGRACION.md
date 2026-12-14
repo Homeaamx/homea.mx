@@ -25,8 +25,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 ## A. Antes del día (1 a 2 semanas)
 
 1. **Repo sin información delicada** *(Claude)*: ✅ Excel de `catalogo-shopify/` fuera de la carpeta
-   (2026-12-08, en OneDrive). Historial purgado el mismo día; falta GitHub Support (caché y PR 1–4) y que JP borre su fork (PLAN Fase 4).
-2. **Cerrar la fuga de precios de promociones.homea.mx** *(Claude)*: sacar
+   (2026-12-08, en OneDrive). Historial purgado el mismo día; falta GitHub Support (caché y PR 1–4) (PLAN Fase 4). ✅ JP ya borró su fork (2026-12-14).
+2. ✅ **Cerrar la fuga de precios de promociones.homea.mx** *(Claude)*: verificado 2026-12-14, todo da 404 (`.vercelignore` desde sep). Era: sacar
    `PRECIOS_CLAUDE_2026.xlsx`, `prices.json`, `*_rows.json` y los `.py` del deploy (PLAN Fase 5).
 3. **Variables de Vercel en Production** *(Carla, con guía)*: que existan `BANXICO_TOKEN`,
    `CRON_SECRET` y `SHOPIFY_STOREFRONT_API_TOKEN` (ver `PENDIENTES-CARRITO-SHOPIFY.md`).
