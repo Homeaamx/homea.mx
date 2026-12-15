@@ -38,7 +38,8 @@ const SOLO_COTIZAR = new Set(reglas.soloCotizar.map(norm));
 /**
  * Marcas que se pagan en línea aunque la compra general esté en pausa y sin el
  * tope de monto (Carla, 2026-12-14: Monogram, Café, GE Profile, IO Mabe y Mabe,
- * "todo se puede comprar, incluso Monogram y Café").
+ * "todo se puede comprar, incluso Monogram y Café"; Kele Master Sinks, mismo día).
+ * Se comparan por slug normalizado contra el vendor de Shopify.
  */
 const COMPRA_LIBRE = new Set(reglas.compraLibre.map(norm));
 /** Piezas que se cotizan aunque su marca se compre en línea (Elica Builders: mínimo 20 piezas). */

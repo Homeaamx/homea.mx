@@ -13,11 +13,14 @@ mandan todo a pre-cotización. Las reglas de abajo **se conservan** para reactiv
 (volver la bandera a `true`) cuando haya embalaje de ciertos productos; entonces se
 ajustan los mensajes de pago.
 
-### 0.1 Excepción: grupo Mabe se paga en línea (Carla, 2026-12-14)
+### 0.1 Excepción: grupo Mabe y Kele se pagan en línea (Carla, 2026-12-14)
 
-**Monogram, Café, GE Profile, IO Mabe y Mabe** se pagan en línea aunque la compra
+**Monogram, Café, GE Profile, IO Mabe, Mabe y Kele Master Sinks** (Kele se sumó el
+mismo día, con las mismas reglas) se pagan en línea aunque la compra
 general siga en pausa: todo se compra, con o sin stock y **sin el tope de monto**
-(incluso Monogram y Café). Van en `compraLibre` de `data/reglas-compra.json`;
+(incluso Monogram y Café). Van en `compraLibre` de `data/reglas-compra.json`
+(por slug de `data/marcas.json`; el vendor de Shopify normalizado debe empatar con
+él: "Kele Master Sinks" → `kele-master-sinks`);
 `decidirCompra` las revisa antes que la pausa (motivo `libre`, o `stock` si hay
 pieza en bodega). Si el proyecto trae una sola pieza de otra marca, todo el
 proyecto va a pre-cotización con el mensaje de la pausa (`lib/reglas/pausa.ts`).

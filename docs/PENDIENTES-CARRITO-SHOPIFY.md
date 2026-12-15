@@ -218,6 +218,17 @@ La tarifa del perfil también se renombró igual, por si un día se apaga el env
 mercado. **Recoger en bodega no aparece en el checkout** (la ubicación HOMEA no tiene
 retiro local y el mercado no tiene esa opción): pendiente decidir si se agrega.
 
+**Métodos de envío del checkout (Carla, 2026-12-14, segunda vuelta):** mercado "México":
+- **Envío a domicilio** ($0, sin tiempo de tránsito: el "5 a 8 días hábiles" solo vale
+  para piezas en stock en Querétaro y Shopify no puede condicionarlo por pieza):
+  "Una vez realizado el pago, un ejecutivo de ventas se pondrá en contacto contigo para
+  proporcionarte un tiempo estimado de entrega y coordinarla."
+- **Recolección en bodega** ($0, tarifa, no "Retiro local", para no publicar la
+  dirección): "Bodega únicamente en Querétaro. La ubicación se te proporcionará una vez
+  realizado el pago."
+- **Entrega local** (la de Shopify) sobra: no se puede apagar por API, se apaga en
+  Configuración → Envío y entrega → Entrega local.
+
 **Pendiente en Shopify (Carla):**
 1. **Entrega local:** Configuración → Envío y entrega → Entrega local → limitar por
    códigos postales a Querétaro y San Miguel de Allende (hoy sale "GRATIS" sin saber a

@@ -34,8 +34,8 @@ export const PLP_READY = false;
  * se vuelve a `true` y se ajustan los mensajes de pago (AvisoCierre, notas).
  *
  * Excepción (Carla, 2026-12-14): las marcas de `compraLibre` en
- * data/reglas-compra.json (Monogram, Café, GE Profile, IO Mabe y Mabe) se pagan
- * en línea aunque esto siga en `false`.
+ * data/reglas-compra.json (Monogram, Café, GE Profile, IO Mabe, Mabe y Kele
+ * Master Sinks) se pagan en línea aunque esto siga en `false`.
  */
 export const COMPRA_DIRECTA_ACTIVA = false;
 
