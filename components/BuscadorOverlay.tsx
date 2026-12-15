@@ -34,6 +34,44 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 const MIN_CARACTERES = 2;
 const DEBOUNCE_MS = 160;
+
+/** Respuesta de /api/buscar tal como la consume la capa. */
+interface Respuesta {
+  resultados?: ResultadoBusqueda[];
+  destinos?: Destino[];
+  total?: number;
+  paginas?: number;
+  porPagina?: number;
+  pagina?: number;
+  sugerencia?: string | null;
+}
+
+/**
+ * Rendimiento (Carla, 2026-12-14: "tarda 5-6 s"):
+ *   · Memoria de la sesión: una búsqueda ya hecha (borrar una letra, volver a una
+ *     página) se pinta al instante, sin ir al servidor.
+ *   · Calentar: al acercar el cursor a la lupa o al abrir la capa se despierta la
+ *     función de /api/buscar (en Vercel se duerme tras unos minutos sin uso y la
+ *     primera búsqueda pagaba el arranque en frío).
+ *   · Fotos de Shopify directo de su CDN (ya vienen al tamaño de la tarjeta) y sin
+ *     carga diferida: antes pasaban por el optimizador de Vercel y esperaban a que
+ *     la tarjeta entrara en pantalla.
+ */
+const MEMORIA_MAX = 60;
+const memoria = new Map<string, Respuesta>();
+let calentado = false;
+
+function calentar() {
+  if (calentado) return;
+  calentado = true;
+  // `calentar=1` no pasa por la caché del CDN (no-store): así sí despierta la función.
+  void fetch("/api/buscar?calentar=1", { cache: "no-store" }).catch(() => {
+    calentado = false;
+  });
+}
+
+/** Las fotos de Shopify ya llegan redimensionadas por su CDN (`?width=`). */
+const esDeShopify = (src: string) => src.startsWith("https://cdn.shopify.com/");
 /** Si la ficha no llega en este tiempo, la capa se cierra igual (red caída, etc.). */
 const ESPERA_MAXIMA_MS = 20000;
 
@@ -129,6 +167,9 @@ export default function BuscadorOverlay() {
       e.preventDefault();
       setAbierto(true);
     }
+    function onAcercar(e: PointerEvent) {
+      if ((e.target as HTMLElement | null)?.closest?.("a.nav-ic-search")) calentar();
+    }
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
@@ -137,15 +178,18 @@ export default function BuscadorOverlay() {
     }
     document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
+    document.addEventListener("pointerover", onAcercar);
     return () => {
       document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerover", onAcercar);
     };
   }, []);
 
   /* ---- Foco y bloqueo de scroll mientras la capa está abierta ---- */
   useEffect(() => {
     if (!abierto) return;
+    calentar();
     const previo = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     // rAF: el input existe pero aún no está pintado en el mismo tick.
@@ -178,6 +222,29 @@ export default function BuscadorOverlay() {
       return;
     }
 
+    const aplicar = (data: Respuesta) => {
+      setResultados(data.resultados ?? []);
+      setDestinos(data.destinos ?? []);
+      setTotal(data.total ?? 0);
+      setPaginas(data.paginas ?? 1);
+      setPorPagina(data.porPagina ?? 0);
+      // El servidor acota la página al rango válido; se acepta su veredicto
+      // para que el número del pie nunca muestre una página que no existe.
+      if (data.pagina && data.pagina !== pagina) setPagina(data.pagina);
+      setSugerencia(data.sugerencia ? { para: q, texto: data.sugerencia } : null);
+      setCursor(-1);
+    };
+
+    // Ya buscada en esta visita: se pinta al instante, sin esperar ni ir al servidor.
+    const clave = `${q}\u0000${pagina}`;
+    const guardada = memoria.get(clave);
+    if (guardada) {
+      peticionRef.current?.abort();
+      aplicar(guardada);
+      setCargando(false);
+      return;
+    }
+
     setCargando(true);
     const t = setTimeout(async () => {
       peticionRef.current?.abort();
@@ -189,17 +256,12 @@ export default function BuscadorOverlay() {
         const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}&p=${pagina}`, {
           signal: ctrl.signal,
         });
-        const data = await res.json();
-        setResultados(data.resultados ?? []);
-        setDestinos(data.destinos ?? []);
-        setTotal(data.total ?? 0);
-        setPaginas(data.paginas ?? 1);
-        setPorPagina(data.porPagina ?? 0);
-        // El servidor acota la página al rango válido; se acepta su veredicto
-        // para que el número del pie nunca muestre una página que no existe.
-        if (data.pagina && data.pagina !== pagina) setPagina(data.pagina);
-        setSugerencia(data.sugerencia ? { para: q, texto: data.sugerencia } : null);
-        setCursor(-1);
+        const data: Respuesta = await res.json();
+        if (res.ok) {
+          memoria.set(clave, data);
+          if (memoria.size > MEMORIA_MAX) memoria.delete(memoria.keys().next().value!);
+        }
+        aplicar(data);
       } catch (err) {
         if ((err as Error)?.name !== "AbortError") {
           setResultados([]);
@@ -389,7 +451,7 @@ export default function BuscadorOverlay() {
                         >
                           <span className={`bsc-cat-img${d.clase === "Marca" ? " is-logo" : ""}`}>
                             {d.imagen ? (
-                              <Image src={d.imagen} alt="" width={96} height={72} sizes="96px" />
+                              <Image src={d.imagen} alt="" width={96} height={72} sizes="96px" loading="eager" />
                             ) : (
                               <span className="bsc-thumb-ph" aria-hidden="true" />
                             )}
@@ -439,7 +501,15 @@ export default function BuscadorOverlay() {
                             {r.imagen ? (
                               // next/image y no <img>: los packshots pesan hasta 4.4 MB;
                               // Next entrega una versión del tamaño en que se pinta.
-                              <Image src={r.imagen} alt="" width={128} height={128} sizes="128px" />
+                              <Image
+                                src={r.imagen}
+                                alt=""
+                                width={128}
+                                height={128}
+                                sizes="128px"
+                                loading="eager"
+                                unoptimized={esDeShopify(r.imagen)}
+                              />
                             ) : (
                               <span className="bsc-thumb-ph" aria-hidden="true" />
                             )}

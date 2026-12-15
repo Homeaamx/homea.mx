@@ -8,11 +8,19 @@
 import { NextResponse } from "next/server";
 
 import { buscarCatalogo } from "@/lib/shopify/buscar";
+import { obtenerTipoCambio } from "@/lib/tipoCambio";
 
 export const runtime = "nodejs";
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
+  // Calentar (2026-12-14): el overlay lo pide al acercar el cursor a la lupa o al
+  // abrirse. Despierta la función y deja listo el tipo de cambio, para que la
+  // primera búsqueda no pague el arranque en frío. Nunca se guarda en el CDN.
+  if (params.has("calentar")) {
+    await obtenerTipoCambio().catch(() => null);
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  }
   const q = params.get("q") ?? "";
   const respuesta = await buscarCatalogo(q, Number(params.get("p") ?? 1));
 

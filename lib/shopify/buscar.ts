@@ -112,11 +112,12 @@ function plano(texto: string): string {
     .toLowerCase();
 }
 
-/** Miniatura del CDN de Shopify al tamaño que pinta el overlay (62 px, 2x). */
+/** Miniatura del CDN de Shopify al tamaño que pinta el overlay (128 px, 2x). El
+ *  overlay la pide directo al CDN de Shopify, sin el optimizador de Vercel. */
 function miniatura(p: ProductoVivo): string {
   const img = p.imagenes.find((im) => !esImagenTecnica(im)) ?? p.imagenes[0];
   if (!img) return IMAGEN_RESPALDO.url;
-  return `${img.url}${img.url.includes("?") ? "&" : "?"}width=160`;
+  return `${img.url}${img.url.includes("?") ? "&" : "?"}width=256`;
 }
 
 function resultado(p: ProductoVivo, tc: TipoCambio): ResultadoBusqueda {
