@@ -18,7 +18,7 @@ import { join } from "node:path";
 import filtrosWeb from "@/data/filtros-web.json";
 import marcasJson from "@/data/marcas.json";
 import descuentosMarca from "@/data/descuentos-marca.json";
-import type { Decision } from "@/lib/reglas/reglaMarca";
+import { minimoEnvioGratis, type Decision } from "@/lib/reglas/reglaMarca";
 import type { TipoCambio } from "@/lib/tipoCambio";
 import { accesoriosAElegir } from "@/lib/accesoriosIncluidos";
 import { TONOS_ESTANDAR, fondoVariante, type Tono } from "@/lib/coloresMarca";
@@ -1095,14 +1095,18 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
   // como cotización por WhatsApp. La regla se vuelve a evaluar en el servidor.
   const agregar = `<button class="btn btn-primary cart-add" type="button" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(numericId)}" data-cart-tono="" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${p.imagenes[0] ? esc(cdn(p.imagenes[0].url, 400)) : IMAGEN_RESPALDO.url}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>Agregar a Mi Proyecto</button>`;
   let nota: string;
+  const minimo = minimoEnvioGratis(p.marca);
   if (decision.accion === "comprar") {
-    // Entrega y flete (Carla, 2026-12-14): en stock, sin costo solo en la ciudad de
-    // Querétaro y en San Miguel de Allende (a otro destino, costo de flete que el
-    // cliente acepta al pagar); bajo pedido del grupo Mabe, envío sin costo y el
-    // tiempo de entrega se da al concluir el pago.
+    // Entrega y flete (Carla, 2026-12-14): bajo pedido del grupo Mabe y Kele, envío
+    // sin costo y el tiempo de entrega se da al concluir el pago. Lo que está en stock
+    // se cotiza (2026-12-15); su nota queda para cuando se reactive la compra general:
+    // sin costo solo en la ciudad de Querétaro y en San Miguel de Allende.
     if (p.enStock) {
       nota =
         "En stock · se puede pagar en línea · IVA incluido · envío sin costo en la ciudad de Querétaro y en San Miguel de Allende, Gto. (a otro destino se aplica un costo de flete). Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio.";
+    } else if (minimo !== null && precio.venta <= minimo) {
+      // Kele (Carla, 2026-12-15): envío sin costo solo en compras de más de $3,420 con IVA.
+      nota = `Bajo pedido · IVA incluido · envío sin costo a toda la República en compras de ${p.marca} de más de $${minimo.toLocaleString("es-MX")} MXN con IVA incluido, que además se pueden pagar en línea. Por un monto menor, un ejecutivo te cotiza el flete.`;
     } else if (decision.motivo === "libre") {
       nota =
         "Bajo pedido · se puede pagar en línea · IVA incluido · envío sin costo. Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo.";

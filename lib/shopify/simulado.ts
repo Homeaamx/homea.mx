@@ -19,6 +19,7 @@ import "server-only";
 import { cookies } from "next/headers";
 
 import { IVA, productoPorSku } from "@/lib/catalogo";
+import { aplicarMinimoEnvio } from "@/lib/reglas/envioGratis";
 import { decidirCompra, montoAlto } from "@/lib/reglas/reglaMarca";
 import { fechaLarga, obtenerTipoCambio, type TipoCambio } from "@/lib/tipoCambio";
 
@@ -97,7 +98,7 @@ function aLinea({ sku, cantidad }: LineaSim, tc: TipoCambio): LineaCarrito | nul
 
 async function armar(lineas: LineaSim[]): Promise<Carrito> {
   const tc = await obtenerTipoCambio();
-  const resueltas = lineas.map((l) => aLinea(l, tc)).filter((l): l is LineaCarrito => l !== null);
+  const resueltas = aplicarMinimoEnvio(lineas.map((l) => aLinea(l, tc)).filter((l): l is LineaCarrito => l !== null));
   // Totales siempre en pesos, como en el carrito real de Shopify.
   const moneda = "MXN";
   const subtotal = centavos(resueltas.reduce((s, l) => s + l.total.monto, 0));

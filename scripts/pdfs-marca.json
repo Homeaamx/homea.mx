@@ -154,13 +154,20 @@
       "marca": "alfresco",
       "nombre": "Alfresco",
       "titulo": "Lista de precios",
-      "vigencia": "jul 2026",
-      "src": "ARTEXA/AGO 2026/ALFRESCO_JUL_2026.pdf",
-      "archivo": "lista-precios-alfresco-jul-2026.pdf",
+      "vigencia": "dic 2026",
+      "src": "ARTEXA/2026-11 NOV/CAT. RAW PDF/LP ALFRESCO DIC 2026.pdf",
+      "archivo": "lista-precios-alfresco-dic-2026.pdf",
       "op": {
         "artexa": true,
         "back": true,
-        "stamp": "at_img"
+        "stamp": "at_img",
+        "reemplazar": {
+          "Free Grill Cover": "Grill Cover (Optional)",
+          "No charge grill cover shipped with each": "Not included. Sold separately."
+        },
+        "tapar": {
+          "5": [400, 562, 457, 572]
+        }
       }
     },
     {

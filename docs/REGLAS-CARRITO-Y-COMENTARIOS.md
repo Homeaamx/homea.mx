@@ -17,21 +17,28 @@ ajustan los mensajes de pago.
 
 **Monogram, Café, GE Profile, IO Mabe, Mabe y Kele Master Sinks** (Kele se sumó el
 mismo día, con las mismas reglas) se pagan en línea aunque la compra
-general siga en pausa: todo se compra, con o sin stock y **sin el tope de monto**
-(incluso Monogram y Café). Van en `compraLibre` de `data/reglas-compra.json`
+general siga en pausa, **solo lo que va bajo pedido** y **sin el tope de monto**
+(incluso Monogram y Café). **Lo que está en stock se cotiza** (Carla, 2026-12-15:
+Shopify todavía no calcula fletes). Van en `compraLibre` de `data/reglas-compra.json`
 (por slug de `data/marcas.json`; el vendor de Shopify normalizado debe empatar con
 él: "Kele Master Sinks" → `kele-master-sinks`);
-`decidirCompra` las revisa antes que la pausa (motivo `libre`, o `stock` si hay
-pieza en bodega). Si el proyecto trae una sola pieza de otra marca, todo el
+`decidirCompra` las revisa antes que la pausa (motivo `libre`); en stock siguen la
+regla general, hoy en pausa. Si el proyecto trae una sola pieza de otra marca, todo el
 proyecto va a pre-cotización con el mensaje de la pausa (`lib/reglas/pausa.ts`).
 Cuando IO Mabe se junte con Mabe, basta con dejar el vendor "Mabe".
 
-**Entrega y flete (Carla, 2026-12-14; corregido el mismo día):** depende de si la pieza está en stock.
+**Entrega y flete (Carla, 2026-12-14; corregido el 2026-12-15):** depende de si la pieza está en stock.
+
+**Kele: envío sin costo solo en compras de más de $3,420 (Carla, 2026-12-15).** Cuenta la
+suma de las piezas Kele del proyecto, ya con descuento y con IVA (`envioGratisMinimoConIva`
+en `data/reglas-compra.json`; `lib/reglas/envioGratis.ts`). Si no se rebasa, el proyecto se
+cotiza (motivo `envio`) y Mi proyecto dice cuánto hace falta comprar. La ficha de una pieza
+de $3,420 o menos lo avisa. Si cambia el descuento de la marca, Carla da el monto nuevo.
 
 | Pieza | Envío | Tiempo de entrega |
 |-------|-------|-------------------|
-| **En stock** | Sin costo **solo** en la ciudad de Querétaro y en San Miguel de Allende, Gto. A otro destino el cliente **acepta un costo de flete** al dar clic en "Pagar" (queda anotado en el pedido, atributo `Flete`). Puede recoger sin costo en la bodega de Querétaro. | "Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio." |
-| **Bajo pedido** (marcas de `compraLibre`) | **Sin costo**, a cualquier destino. | "Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo." |
+| **En stock** (hoy **no se paga en línea**, se cotiza; esto queda para cuando se reactive) | Sin costo **solo** en la ciudad de Querétaro y en San Miguel de Allende, Gto. A otro destino el cliente **acepta un costo de flete** al dar clic en "Pagar" (queda anotado en el pedido, atributo `Flete`). Puede recoger sin costo en la bodega de Querétaro. | "Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio." |
+| **Bajo pedido** (marcas de `compraLibre`) | **Sin costo**, a cualquier destino (Kele: solo si sus piezas suman más de $3,420 con IVA). | "Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo." |
 
 Dónde sale: nota de la ficha (`ctaHtml` en `lib/shopify/htmlCatalogo.ts`), viñetas del aviso al pulsar
 "Pagar" (`vinetasDeEntrega` en `AvisoCierre.tsx`; en el aviso van en primera persona, p. ej.

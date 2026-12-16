@@ -8,9 +8,12 @@
 //   4. Lo demás → se compra.
 //
 // Antes de todo: las marcas de `compraLibre` (grupo Mabe, Carla 2026-12-14) se
-// pagan en línea siempre, aunque la compra general esté en pausa
-// (COMPRA_DIRECTA_ACTIVA = false) y sin el tope de monto. El flete lo acepta el
-// cliente al pagar (components/AvisoCierre.tsx).
+// pagan en línea cuando van BAJO PEDIDO, aunque la compra general esté en pausa
+// (COMPRA_DIRECTA_ACTIVA = false) y sin el tope de monto: el proveedor las envía
+// sin costo. Lo que está en stock sale de la bodega de HOMEA y se cotiza mientras
+// Shopify no calcule fletes (Carla, 2026-12-15). Kele solo envía sin costo si sus
+// piezas suman más de un mínimo: eso depende del proyecto, no de la pieza, y lo
+// revisa lib/reglas/envioGratis.ts.
 //
 // Es una función pura para poder usarla igual al pintar la ficha (servidor) que
 // en la acción del carrito. La acción del carrito (lib/reglas/compra.ts) todavía
@@ -23,7 +26,7 @@ export type Accion = "comprar" | "cotizar";
 
 export interface Decision {
   accion: Accion;
-  motivo: "pausa" | "libre" | "stock" | "marca" | "pieza" | "monto" | "general";
+  motivo: "pausa" | "libre" | "envio" | "stock" | "marca" | "pieza" | "monto" | "general";
 }
 
 /** "Sub-Zero" / "sub-zero" / "SUB ZERO" → "subzero": vendor y slug se comparan así. */
@@ -46,6 +49,17 @@ const COMPRA_LIBRE = new Set(reglas.compraLibre.map(norm));
 const SKUS_SOLO_COTIZAR = new Set(reglas.skusSoloCotizar.map((s) => s.toUpperCase()));
 
 export const LIMITE_MXN_CON_IVA = reglas.limiteMxnConIva;
+
+const MINIMO_ENVIO_GRATIS = new Map(Object.entries(reglas.envioGratisMinimoConIva).map(([slug, monto]) => [norm(slug), monto]));
+
+/**
+ * Monto (pesos con IVA) que deben REBASAR las piezas de la marca para que el
+ * envío sea sin costo a toda la República; null si la marca no pide mínimo.
+ * Kele Master Sinks: más de $3,420 a precio público (Carla, 2026-12-15).
+ */
+export function minimoEnvioGratis(vendor: string): number | null {
+  return MINIMO_ENVIO_GRATIS.get(norm(vendor)) ?? null;
+}
 
 /**
  * ¿Es una pieza de monto alto? Precio unitario en pesos CON IVA mayor al límite
@@ -76,8 +90,9 @@ export function decidirCompra({
   precioMxnConIva: number;
   enStock: boolean;
 }): Decision {
-  // Grupo Mabe (Carla, 2026-12-14): se paga en línea, con o sin stock y sin tope de monto.
-  if (marcaCompraLibre(vendor)) return { accion: "comprar", motivo: enStock ? "stock" : "libre" };
+  // Grupo Mabe y Kele (Carla, 2026-12-14): bajo pedido se paga en línea, sin tope de monto.
+  // En stock sigue la regla general: hoy en pausa, se cotiza (Carla, 2026-12-15).
+  if (marcaCompraLibre(vendor) && !enStock) return { accion: "comprar", motivo: "libre" };
   // Compra en línea en pausa (Carla, 2026-12-08): todo lo demás se cotiza, la regla de abajo
   // se conserva para cuando se reactive (lib/flags.ts).
   if (!COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "pausa" };

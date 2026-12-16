@@ -267,15 +267,19 @@ export function sugerenciasDeCompra(equipo: ProductoVivo, candidatos: ProductoVi
   const esCampana = equipo.tipo === "Campanas";
   const propios = (deMarca.accesorios ?? []).filter((sku) => porSku.has(sku) && sku !== equipo.sku);
   propios.forEach((sku, i) => elegidos.set(sku, esCampana ? 900 - i : 50));
-  // Kits de color (puerta y faldón): siempre, en el orden de la lista.
+  // Kits de color (puerta y faldón) y cubierta del asador (Alfresco): siempre, en el orden de la lista.
   const kits = (deMarca.kits ?? []).filter((sku) => porSku.has(sku) && sku !== equipo.sku);
   kits.forEach((sku, i) => elegidos.set(sku, 950 - i));
+  const esCubierta = (c: ProductoVivo) => (c.filtros.tipo ?? []).includes("Cubierta protectora");
+  const tieneCubierta = kits.some((sku) => esCubierta(porSku.get(sku)!));
   combos.forEach((c, i) => elegidos.set(c.sku, 980 - i));
 
   // 2. Reglas por familia, medida, línea y tipo. Una campana con lista propia no
   // pasa por aquí: la regla por medida colaba kits de otras series del mismo ancho.
   for (const c of esCampana && propios.length ? [] : candidatos) {
     if (c.sku === equipo.sku || c.marca !== equipo.marca || enColores.has(c.sku)) continue;
+    // Asador con su cubierta en la lista (Alfresco): las de otro montaje no le quedan.
+    if (tieneCubierta && esCubierta(c) && !kits.includes(c.sku)) continue;
     // Equipos del mismo tipo solo entran como "otros colores".
     if (c.tipo === equipo.tipo && !esAccesorio(c)) continue;
     let pts: number;

@@ -27,6 +27,7 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 import { prepararPago } from "@/app/acciones/medicionPago";
 import { proyectoEnPausa } from "@/lib/reglas/pausa";
+import { minimoEnvioGratis } from "@/lib/reglas/reglaMarca";
 
 import AvisoCierre, { type EntregaProyecto, type TipoAviso } from "./AvisoCierre";
 import ConNegritas from "./ConNegritas";
@@ -105,11 +106,22 @@ export function entregaDelProyecto(carrito: Carrito): EntregaProyecto {
   };
 }
 
+/** "El envío de Kele… es sin costo…", por cada marca que no llegó a su mínimo (Carla, 2026-12-15). */
+function minimosPorAlcanzar(carrito: Carrito): string[] {
+  const marcas = [...new Set(carrito.lineas.filter((l) => l.decision.motivo === "envio").map((l) => l.marca))];
+  return marcas.map(
+    (m) =>
+      `**${m}:** envío **sin costo a toda la República** en compras de más de **${formatearDinero({ monto: minimoEnvioGratis(m) ?? 0, moneda: "MXN" })}** con IVA incluido. Por un monto menor, un ejecutivo te **cotiza el flete**.`,
+  );
+}
+
 export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
   if (proyectoEnPausa(carrito)) {
-    // Compra en línea en pausa (Carla, 2026-12-08): un solo mensaje para todo.
+    // Compra en línea en pausa (Carla, 2026-12-08): un solo mensaje para todo. Si una
+    // marca se quedó debajo de su mínimo de envío sin costo (Kele), primero se dice cuál es.
     return [
+      ...minimosPorAlcanzar(carrito),
       `Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación.${
         hayDolares(carrito)
           ? ` Las **piezas en dólares** están calculadas con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "del día"}**, que puede cambiar al día de tu pago.`

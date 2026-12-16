@@ -68,7 +68,8 @@ TEXTO_DISTRIBUIDOR = re.compile(
 )
 
 # Logo "artexa": seis letras vectoriales con este número de trazos (a-r-t-e-x-a).
-LETRAS_ARTEXA = [19, 13, 17, 12, 18, 19]
+# La lista de Alfresco dic 2026 trae el mismo logo con un trazo menos por letra.
+LETRAS_ARTEXA = ([19, 13, 17, 12, 18, 19], [18, 12, 16, 11, 17, 18])
 
 
 def arte(nombre):
@@ -85,7 +86,7 @@ def logos_artexa(page):
     out = []
     for i in range(len(ds) - 5):
         grupo = ds[i : i + 6]
-        if [len(g["items"]) for g in grupo] != LETRAS_ARTEXA:
+        if [len(g["items"]) for g in grupo] not in LETRAS_ARTEXA:
             continue
         if [g["rect"].x0 for g in grupo] != sorted(g["rect"].x0 for g in grupo):
             continue

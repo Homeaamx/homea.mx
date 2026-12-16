@@ -20,6 +20,7 @@ import { ATRIBUTO_INCLUIDOS } from "@/lib/accesoriosIncluidos";
 import { ATRIBUTO_TONO } from "@/lib/coloresMarca";
 import { IVA, productoPorSku, usdEscalado } from "@/lib/catalogo";
 import { IMAGEN_RESPALDO } from "@/lib/imagenRespaldo";
+import { aplicarMinimoEnvio } from "@/lib/reglas/envioGratis";
 import { decidirCompra, montoAlto } from "@/lib/reglas/reglaMarca";
 
 import type { CarritoRaw, DineroRaw, VarianteRaw } from "./respuestas";
@@ -220,7 +221,7 @@ function ahorroDe(raw: CarritoRaw): Dinero {
 }
 
 export function aCarrito(raw: CarritoRaw, { simulado = false } = {}): Carrito {
-  const lineas = raw.lines.nodes.map(aLinea);
+  const lineas = aplicarMinimoEnvio(raw.lines.nodes.map(aLinea));
 
   let bloqueo: MotivoBloqueo | null = null;
   if (raw.lines.nodes.some((l) => monedaIncoherente(l.merchandise))) {
