@@ -102,6 +102,9 @@ export function entregaDelProyecto(carrito: Carrito): EntregaProyecto {
   return {
     stock: carrito.lineas.some((l) => l.enStock),
     bajoPedidoSinCosto: carrito.lineas.some((l) => !l.enStock && l.decision.motivo === "libre"),
+    marcasSinCosto: [
+      ...new Set(carrito.lineas.filter((l) => !l.enStock && l.decision.motivo === "libre" && l.marca).map((l) => l.marca)),
+    ].sort((a, b) => a.localeCompare(b, "es")),
     bajoPedidoOtra: carrito.lineas.some((l) => !l.enStock && l.decision.motivo !== "libre"),
   };
 }

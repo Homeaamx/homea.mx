@@ -47,6 +47,9 @@ export interface EntregaProyecto {
   stock: boolean;
   /** Alguna pieza bajo pedido con envío sin costo (marcas de `compraLibre`). */
   bajoPedidoSinCosto: boolean;
+  /** Marcas de esas piezas, para decir "Piezas bajo pedido Mabe:" (Carla, 2026-12-17:
+   *  no todo lo bajo pedido va sin costo, solo el de las marcas desbloqueadas). */
+  marcasSinCosto?: string[];
   /** Alguna pieza bajo pedido de otra marca. */
   bajoPedidoOtra: boolean;
 }
@@ -56,12 +59,16 @@ const STOCK = [
   "**Piezas en stock a otro destino:** acepto que se aplica un **costo de flete**, que un ejecutivo me cotiza y me envía para pago **antes de la entrega**.",
   "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
 ];
-const BAJO_PEDIDO =
-  "**Piezas bajo pedido:** **envío sin costo**. Recibiré un **tiempo estimado de entrega** una vez concluido el pago; si prefiero conocerlo antes de adquirir el producto, es recomendable **contactar a un ejecutivo**.";
+/** "Mabe", "Mabe y Kele Master Sinks", "Café, GE Profile y Mabe". */
+function unirMarcas(marcas: string[]): string {
+  return marcas.length < 2 ? (marcas[0] ?? "") : `${marcas.slice(0, -1).join(", ")} y ${marcas[marcas.length - 1]}`;
+}
+const bajoPedido = (marcas: string[] = []) =>
+  `**Piezas bajo pedido${marcas.length ? ` ${unirMarcas(marcas)}` : ""}:** **envío sin costo**. Recibiré un **tiempo estimado de entrega** una vez concluido el pago; si prefiero conocerlo antes de adquirir el producto, es recomendable **contactar a un ejecutivo**.`;
 
 function vinetasDeEntrega(e: EntregaProyecto): string[] {
   return [
-    ...(e.bajoPedidoSinCosto ? [BAJO_PEDIDO] : []),
+    ...(e.bajoPedidoSinCosto ? [bajoPedido(e.marcasSinCosto)] : []),
     ...(e.stock ? STOCK.slice(0, 2) : []),
     ...(e.bajoPedidoOtra ? [ENTREGA, FLETE[0]] : []),
     ...(e.stock || e.bajoPedidoOtra ? [FLETE[1]] : []),

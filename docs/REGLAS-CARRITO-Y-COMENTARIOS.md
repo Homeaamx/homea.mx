@@ -40,6 +40,8 @@ de $3,420 o menos lo avisa. Si cambia el descuento de la marca, Carla da el mont
 | **En stock** (hoy **no se paga en línea**, se cotiza; esto queda para cuando se reactive) | Sin costo **solo** en la ciudad de Querétaro y en San Miguel de Allende, Gto. A otro destino el cliente **acepta un costo de flete** al dar clic en "Pagar" (queda anotado en el pedido, atributo `Flete`). Puede recoger sin costo en la bodega de Querétaro. | "Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio." |
 | **Bajo pedido** (marcas de `compraLibre`) | **Sin costo**, a cualquier destino (Kele: solo si sus piezas suman más de $3,420 con IVA). | "Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo." |
 
+En el aviso de "Pagar" la viñeta nombra las marcas de esas piezas ("**Piezas bajo pedido Mabe:**", "…Kele Master Sinks y Mabe:"), porque no todo lo bajo pedido va sin costo (Carla, 2026-12-17; `marcasSinCosto` en `entregaDelProyecto`).
+
 Dónde sale: nota de la ficha (`ctaHtml` en `lib/shopify/htmlCatalogo.ts`), viñetas del aviso al pulsar
 "Pagar" (`vinetasDeEntrega` en `AvisoCierre.tsx`; en el aviso van en primera persona, p. ej.
 "Recibiré un tiempo estimado de entrega…") y nota de Mi proyecto (`notasDelProyecto`). Con solo
