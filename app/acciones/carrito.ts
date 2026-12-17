@@ -62,10 +62,12 @@ async function aplicarEstadoCheckout(carrito: Carrito): Promise<Carrito> {
   // ejecutivo le da el precio con el FIX de hoy. Va antes que el candado de la
   // tienda para que el cliente sepa el motivo real.
   if (cerrado.tipoCambioVencido && cerrado.modo === "checkout") {
-    return { ...cerrado, checkoutUrl: null, bloqueo: cerrado.bloqueo ?? "tc-vencido" };
+    return { ...cerrado, checkoutUrl: null, checkoutLocal: null, bloqueo: cerrado.bloqueo ?? "tc-vencido" };
   }
+  // Entrega en Querétaro / San Miguel (2026-12-17): con tipo de cambio vencido no se paga.
+  if (cerrado.tipoCambioVencido) return { ...cerrado, checkoutLocal: null };
   if (CHECKOUT_ABIERTO) return cerrado;
-  return { ...cerrado, bloqueo: cerrado.bloqueo ?? "tienda-con-password" };
+  return { ...cerrado, checkoutLocal: null, bloqueo: cerrado.bloqueo ?? "tienda-con-password" };
 }
 
 /** Día del tipo de cambio de las piezas en dólares y si ya no es el de hoy. */

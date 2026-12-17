@@ -320,6 +320,16 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
             // solo si alguna pieza puede llevarlo (stock fuera de Qro/SMA o bajo pedido de otra marca).
             return prepararPago(window.homeaConsent?.actual() ?? null, entrega.stock || entrega.bajoPedidoOtra);
           }}
+          hrefLocal={carrito.checkoutLocal && !carrito.bloqueo ? carrito.checkoutLocal : undefined}
+          onPagarLocal={() => {
+            medir("begin_checkout", {
+              piezas: carrito.lineas.map((l) => ({ sku: l.sku, cantidad: l.cantidad })),
+              valor: carrito.subtotal.monto,
+              moneda: carrito.subtotal.moneda,
+            });
+            // Entrega en Querétaro o San Miguel (Carla, 2026-12-17): el pedido lo dice.
+            return prepararPago(window.homeaConsent?.actual() ?? null, false, true);
+          }}
           onCerrar={() => setConfirmar(null)}
         />
       ) : null}

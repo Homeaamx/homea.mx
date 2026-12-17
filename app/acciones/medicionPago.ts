@@ -41,7 +41,17 @@ const ATRIBUTO_FLETE = {
   valor: "Piezas en stock fuera de Querétaro ciudad y San Miguel de Allende: por cotizar · el cliente aceptó cubrirlo antes de la entrega",
 } as const;
 
-export async function prepararPago(consentimiento: ConsentimientoPago, fleteAceptado = false): Promise<void> {
+/**
+ * Botón "Mi entrega es en Querétaro o San Miguel" (Carla, 2026-12-17): el pedido
+ * lleva el destino que eligió el cliente, para que el ejecutivo revise que la
+ * dirección del checkout sea de esas ciudades (si no, cotiza el flete antes de enviar).
+ */
+const ATRIBUTO_ENTREGA_LOCAL = {
+  clave: "Entrega",
+  valor: "El cliente indicó entrega en la ciudad de Querétaro o en San Miguel de Allende (o recoger en bodega): flete sin costo · si la dirección es de otro destino, cotizar el flete antes de enviar",
+} as const;
+
+export async function prepararPago(consentimiento: ConsentimientoPago, fleteAceptado = false, entregaLocal = false): Promise<void> {
   try {
     const idCarrito = await leerIdCarrito();
     if (!idCarrito) return;
@@ -51,6 +61,7 @@ export async function prepararPago(consentimiento: ConsentimientoPago, fleteAcep
       { key: ATRIBUTOS_MEDICION.origen, value: "web" },
       { key: ATRIBUTOS_MEDICION.publicidad, value: publicidad ? "1" : "0" },
       ...(fleteAceptado ? [{ key: ATRIBUTO_FLETE.clave, value: ATRIBUTO_FLETE.valor }] : []),
+      ...(entregaLocal ? [{ key: ATRIBUTO_ENTREGA_LOCAL.clave, value: ATRIBUTO_ENTREGA_LOCAL.valor }] : []),
     ];
     if (publicidad) {
       const galletas = await cookies();

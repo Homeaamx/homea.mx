@@ -138,6 +138,10 @@ interface Props {
    *  devuelve una promesa (anotar el carrito para medir la compra), el enlace la
    *  espera como máximo ESPERA_PAGO_MS antes de ir al checkout. */
   onPagar?: () => void | Promise<unknown>;
+  /** Checkout con entrega en Querétaro o San Miguel (flete $0, Carla 2026-12-17): en el
+   *  aviso de pre-cotización añade el botón "Mi entrega es en Querétaro o San Miguel". */
+  hrefLocal?: string;
+  onPagarLocal?: () => void | Promise<unknown>;
   onCerrar: () => void;
 }
 
@@ -215,7 +219,19 @@ function irAlPago(e: MouseEvent<HTMLAnchorElement>, href: string, onPagar?: () =
   void Promise.race([pendiente.catch(() => undefined), tope]).then(() => window.location.assign(href));
 }
 
-export default function AvisoCierre({ tipo, dolares = false, pausa = false, entrega, href, onContinuar, onEjecutivo, onPagar, onCerrar }: Props) {
+export default function AvisoCierre({
+  tipo,
+  dolares = false,
+  pausa = false,
+  entrega,
+  href,
+  onContinuar,
+  onEjecutivo,
+  onPagar,
+  hrefLocal,
+  onPagarLocal,
+  onCerrar,
+}: Props) {
   const esPago = tipo === "pago" || tipo === "pago-usd";
   const base = tipo === "cotizacion" && pausa ? avisoEnPausa(dolares) : AVISOS[tipo];
   // En el pago, las viñetas de entrega y flete dependen de lo que trae el proyecto.
@@ -289,6 +305,11 @@ export default function AvisoCierre({ tipo, dolares = false, pausa = false, entr
               {aviso.boton} <span className="ar">→</span>
             </button>
           )}
+          {tipo === "cotizacion" && hrefLocal ? (
+            <a className="wl-wa cart-checkout aviso-cierre-boton aviso-cierre-local" href={hrefLocal} rel="noopener" onClick={(e) => irAlPago(e, hrefLocal, onPagarLocal)}>
+              Mi entrega es en Querétaro o San Miguel <span className="ar">→</span>
+            </a>
+          ) : null}
           <div className="aviso-cierre-otras">
             {onEjecutivo ? (
               <button type="button" className="cart-aviso-link" onClick={onEjecutivo}>

@@ -26,7 +26,7 @@ export type Accion = "comprar" | "cotizar";
 
 export interface Decision {
   accion: Accion;
-  motivo: "pausa" | "libre" | "envio" | "stock" | "marca" | "pieza" | "monto" | "general";
+  motivo: "pausa" | "libre" | "local" | "envio" | "stock" | "marca" | "pieza" | "monto" | "general";
 }
 
 /** "Sub-Zero" / "sub-zero" / "SUB ZERO" → "subzero": vendor y slug se comparan así. */
@@ -93,6 +93,9 @@ export function decidirCompra({
   // Grupo Mabe y Kele (Carla, 2026-12-14): bajo pedido se paga en línea, sin tope de monto.
   // En stock sigue la regla general: hoy en pausa, se cotiza (Carla, 2026-12-15).
   if (marcaCompraLibre(vendor) && !enStock) return { accion: "comprar", motivo: "libre" };
+  // En stock de esas marcas (Carla, 2026-12-17): se cotiza, salvo que la entrega sea en la
+  // ciudad de Querétaro o en San Miguel de Allende (flete $0): ver checkoutLocal en lib/reglas/compra.ts.
+  if (marcaCompraLibre(vendor) && enStock && !COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "local" };
   // Compra en línea en pausa (Carla, 2026-12-08): todo lo demás se cotiza, la regla de abajo
   // se conserva para cuando se reactive (lib/flags.ts).
   if (!COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "pausa" };

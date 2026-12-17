@@ -5493,6 +5493,9 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
 }
 .aviso-cierre-acciones { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 .aviso-cierre .aviso-cierre-boton { width: 100%; justify-content: center; text-align: center; }
+/* Entrega en Querétaro o San Miguel (Carla, 2026-12-17): segunda salida, ir a pagar. */
+.aviso-cierre .aviso-cierre-local { background: transparent; color: var(--homea-black); border: 1.5px solid currentColor; }
+.aviso-cierre .aviso-cierre-local:hover { background: var(--homea-black); color: #fff; }
 .aviso-cierre-otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 14px; color: #3d352d; }
 .aviso-cierre-otras .cart-aviso-link { font-weight: 700; }
 @media (max-width: 640px) {

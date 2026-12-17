@@ -14,7 +14,7 @@ export interface Dinero {
 /** Qué pasa con una pieza al cerrar el proyecto (regla marca + monto + stock). */
 export interface DecisionLinea {
   accion: "comprar" | "cotizar";
-  motivo: "pausa" | "libre" | "envio" | "stock" | "marca" | "pieza" | "monto" | "general";
+  motivo: "pausa" | "libre" | "local" | "envio" | "stock" | "marca" | "pieza" | "monto" | "general";
 }
 
 export interface LineaCarrito {
@@ -100,6 +100,15 @@ export interface Carrito {
    * vendedor por WhatsApp). Lo decide el servidor, nunca el navegador.
    */
   modo: "checkout" | "cotizacion";
+  /**
+   * Checkout para cuando la entrega es en la ciudad de Querétaro o en San Miguel
+   * de Allende (o se recoge en bodega), donde el flete es $0 (Carla, 2026-12-17).
+   * Solo viene en un proyecto que se cotiza ÚNICAMENTE por piezas en stock de las
+   * marcas de `compraLibre` (motivo "local") o por Kele debajo de su mínimo de
+   * envío (motivo "envio"): el aviso de pre-cotización ofrece entonces el botón
+   * "Mi entrega es en Querétaro o San Miguel". Lo decide el servidor.
+   */
+  checkoutLocal?: string | null;
   /** IVA (16 %) estimado sobre el subtotal, mientras Shopify no lo calcule. */
   ivaEstimado: Dinero;
   /** Subtotal + IVA estimado: lo que el cliente ve como "Total estimado". */

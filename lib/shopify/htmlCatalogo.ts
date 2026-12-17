@@ -1142,6 +1142,11 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
     } else {
       nota = "Bajo pedido · se puede pagar en línea · IVA incluido · un especialista confirma el tiempo de entrega.";
     }
+  } else if (decision.motivo === "local") {
+    // En stock del grupo Mabe y Kele (Carla, 2026-12-17): se paga en línea si la entrega
+    // es en la ciudad de Querétaro o en San Miguel de Allende; a otro destino se cotiza el flete.
+    nota =
+      "En stock · IVA incluido · se puede pagar en línea si tu entrega es en la ciudad de Querétaro o en San Miguel de Allende, Gto., o si recoges en nuestra bodega de Querétaro, sin costo de envío. A otro destino, un ejecutivo te cotiza el flete.";
   } else if (decision.motivo === "pausa") {
     // Compra en línea en pausa (Carla, 2026-12-08): mensaje único para todo.
     nota = `Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;

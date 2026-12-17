@@ -33,7 +33,22 @@ export function cerrarProyecto(carrito: Carrito): Carrito {
     ...carrito,
     modo,
     checkoutUrl: modo === "checkout" ? carrito.checkoutUrl : null,
+    checkoutLocal: seCotiza && pagableConEntregaLocal(carrito) ? carrito.checkoutUrl : null,
   };
+}
+
+/** Lo que se paga si la entrega es en Querétaro o San Miguel (flete $0, Carla 2026-12-17). */
+const MOTIVOS_LOCALES = new Set(["local", "envio"]);
+
+/**
+ * ¿El proyecto solo se cotiza por el flete? Es decir: todas sus piezas se pagan en
+ * línea, salvo piezas en stock del grupo Mabe y Kele ("local") o Kele debajo de su
+ * mínimo de envío ("envio"). Con entrega en la ciudad de Querétaro, en San Miguel de
+ * Allende o recogiendo en bodega el flete es $0, así que se pueden pagar.
+ */
+export function pagableConEntregaLocal(carrito: Pick<Carrito, "lineas">): boolean {
+  const cotizan = carrito.lineas.filter((l) => l.decision.accion === "cotizar");
+  return cotizan.length > 0 && cotizan.every((l) => MOTIVOS_LOCALES.has(l.decision.motivo));
 }
 
 /** Mensaje de WhatsApp con el modelo ya escrito, para la caída a cotización. */
