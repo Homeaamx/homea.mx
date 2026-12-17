@@ -5474,6 +5474,8 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
 .aviso-cierre-acciones { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
 .aviso-cierre .aviso-cierre-boton { width: 100%; justify-content: center; text-align: center; }
 .aviso-cierre-otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 12px; color: var(--fg-muted); }
+/* Carla, 2026-12-17: los enlaces del aviso más marcados. */
+.aviso-cierre-otras .cart-aviso-link { font-weight: 600; }
 
 /* Páginas del catálogo (Carla, 2026-11-04): 50 por página, selector de página y
    "Mostrar 50 · 100 · 200" hasta abajo. public/catalogo.js → paginar(). */
