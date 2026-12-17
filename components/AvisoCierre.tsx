@@ -136,9 +136,9 @@ interface Props {
 
 const Alerta = () => (
   <svg className="aviso-cierre-icono" viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M12 3 22 20.5H2L12 3Z" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M12 9.5v5.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-    <circle cx="12" cy="17.6" r="1.05" fill="currentColor" />
+    <path d="M12 2.6 22.4 20.8H1.6L12 2.6Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+    <path className="aviso-cierre-signo" d="M12 9.2v5.8" strokeWidth="2.6" strokeLinecap="round" />
+    <circle className="aviso-cierre-punto" cx="12" cy="17.9" r="1.45" />
   </svg>
 );
 
@@ -199,6 +199,7 @@ export default function AvisoCierre({ tipo, dolares = false, pausa = false, entr
           <Alerta />
           <h2 id="aviso-cierre-titulo">Antes de continuar</h2>
         </div>
+        <div className="aviso-cierre-cuerpo">
         <div id="aviso-cierre-texto" className="aviso-cierre-texto">
           <p>
             <ConNegritas texto={aviso.texto} />
@@ -238,6 +239,7 @@ export default function AvisoCierre({ tipo, dolares = false, pausa = false, entr
               Volver a mi proyecto
             </button>
           </div>
+        </div>
         </div>
       </div>
     </div>,

@@ -5452,30 +5452,50 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
    components/AvisoCierre.tsx. Rojo oscuro (el mismo de .cart-aviso.is-error) con
    el triángulo de alerta; esquinas vivas como todo el sistema. */
 .aviso-cierre-overlay { z-index: 120; align-items: center; }
+/* Aviso "Antes de continuar" (Carla, 2026-12-17, opción B + recuadro de la A):
+   banda roja arriba con el triángulo blanco, texto grande y en negritas sobre un
+   recuadro rojo claro. Rojo más claro que el de antes (#8c2f24); el oscuro queda
+   para el texto, que así sigue pasando AA sobre el fondo. */
 .aviso-cierre {
-  position: relative; width: min(560px, 100%); margin: auto 0; padding: clamp(24px, 4vw, 40px);
-  background: var(--homea-bone); border: 1px solid #8c2f24; border-top-width: 4px; box-shadow: var(--shadow-md);
+  --aviso-rojo: #C0412F; --aviso-rojo-texto: #A33424;
+  position: relative; width: min(600px, 100%); margin: auto 0; padding: 0;
+  background: var(--homea-bone); border: 1.5px solid var(--aviso-rojo); box-shadow: var(--shadow-md);
 }
-.aviso-cierre-cabeza { display: flex; align-items: center; gap: 12px; margin: 0 28px 16px 0; color: #8c2f24; }
-.aviso-cierre-icono { flex: none; width: 34px; height: 34px; }
+.aviso-cierre-cabeza {
+  display: flex; align-items: center; gap: 16px; padding: 20px 64px 20px clamp(20px, 4vw, 32px);
+  background: var(--aviso-rojo); color: #fff;
+}
+.aviso-cierre-icono { flex: none; width: 56px; height: 56px; }
+.aviso-cierre-signo { stroke: var(--aviso-rojo); }
+.aviso-cierre-punto { fill: var(--aviso-rojo); }
 .aviso-cierre-cabeza h2 {
-  margin: 0; font-family: var(--font-sans); font-size: 13px; font-weight: 700;
-  letter-spacing: var(--tracking-wider); text-transform: uppercase; color: #8c2f24;
+  margin: 0; font-family: var(--font-sans); font-size: 19px; font-weight: 800;
+  letter-spacing: .18em; text-transform: uppercase; color: #fff;
 }
+.aviso-cierre .pc-x { top: 50px; transform: translateY(-50%); color: #fff; font-size: 30px; }
+.aviso-cierre .pc-x:hover { color: #fff; opacity: .8; }
+.aviso-cierre-cuerpo { padding: clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px) clamp(22px, 4vw, 30px); }
 .aviso-cierre-texto {
-  margin: 0; padding: 14px 16px; font-size: 15px; line-height: 1.55; color: #5e1f18;
-  background: rgba(140, 47, 36, .07); border-left: 2px solid #8c2f24;
+  margin: 0; padding: 18px 20px; font-size: 19px; font-weight: 600; line-height: 1.45; color: #3e1712;
+  background: rgba(192, 65, 47, .09); border-left: 4px solid var(--aviso-rojo);
 }
-.aviso-cierre-pie { margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: var(--fg-muted); }
+.aviso-cierre-pie { margin: 16px 0 0; font-size: 15px; font-weight: 500; line-height: 1.5; color: var(--fg-muted); }
 /* Pago en línea (Carla, 2026-12-08): «Al dar clic en Pagar acepto…» + viñetas. */
 .aviso-cierre-texto > p { margin: 0; }
-.aviso-cierre-vinetas { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
-.aviso-cierre-vinetas li::marker { color: #8c2f24; }
+.aviso-cierre-vinetas { margin: 14px 0 0; padding-left: 22px; display: grid; gap: 10px; font-size: 17px; font-weight: 500; line-height: 1.55; }
+.aviso-cierre-vinetas li::marker { color: var(--aviso-rojo); }
 .aviso-cierre-acciones { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
 .aviso-cierre .aviso-cierre-boton { width: 100%; justify-content: center; text-align: center; }
-.aviso-cierre-otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 12px; color: var(--fg-muted); }
-/* Carla, 2026-12-17: los enlaces del aviso más marcados. */
-.aviso-cierre-otras .cart-aviso-link { font-weight: 600; }
+.aviso-cierre-otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 14px; color: #3d352d; }
+.aviso-cierre-otras .cart-aviso-link { font-weight: 700; }
+@media (max-width: 640px) {
+  .aviso-cierre-cabeza { gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .aviso-cierre-icono { width: 44px; height: 44px; }
+  .aviso-cierre-cabeza h2 { font-size: 16px; letter-spacing: .14em; }
+  .aviso-cierre .pc-x { top: 38px; }
+  .aviso-cierre-texto { padding: 14px 16px; font-size: 17px; }
+  .aviso-cierre-vinetas { font-size: 16px; }
+}
 
 /* Páginas del catálogo (Carla, 2026-11-04): 50 por página, selector de página y
    "Mostrar 50 · 100 · 200" hasta abajo. public/catalogo.js → paginar(). */
@@ -5546,7 +5566,9 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
 .proy-notas .cart-tax-note,
 .sel-aside .proy-notas .cart-tax-note,
 [data-mi-proyecto] .sel-aside .proy-notas .cart-tax-note { font-size: 12px; line-height: 1.55; color: #8c2f24; }
-.proy-notas .cart-tax-note strong, .cart-aviso strong, .aviso-cierre-texto strong { font-weight: 700; }
+.proy-notas .cart-tax-note strong, .cart-aviso strong { font-weight: 700; }
+.aviso-cierre-texto strong { font-weight: 800; }
+.aviso-cierre-vinetas li > strong:first-child { color: var(--aviso-rojo-texto); }
 /* Botones de salida que son enlace (Pagar, Continuar con pago, WhatsApp): al
    pasar el cursor solo cambia el fondo; el texto se queda claro. */
 a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
