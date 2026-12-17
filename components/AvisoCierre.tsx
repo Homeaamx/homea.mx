@@ -110,7 +110,7 @@ function avisoEnPausa(dolares: boolean) {
     texto: "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:",
     vinetas: [
       "**Tiempo de entrega:** varía según cada pieza y su disponibilidad.",
-      "**Costo de envío:** Enviamos a todo México. Entrega gratuita únicamente en las ciudades de **Querétaro y San Miguel de Allende**. Para otros destinos, el envío se cotiza por separado. También puedes **recoger sin costo** en nuestra bodega de Querétaro.",
+      "**Costo de envío:** Enviamos a todo México. **Entrega gratuita** únicamente en las ciudades de **Querétaro y San Miguel de Allende**. Para otros destinos, el envío se cotiza por separado. También puedes **recoger sin costo** en nuestra bodega de Querétaro.",
       ...(dolares
         ? ["**Tipo de cambio:** las piezas con precio en dólares se cobran en pesos al **tipo de cambio vigente** el día de tu pago."]
         : []),
