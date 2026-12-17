@@ -173,8 +173,12 @@ export function notasDelProyecto(carrito: Carrito): string[] {
   return ["Tu **tiempo estimado de entrega** puede variar de acuerdo a los productos seleccionados."];
 }
 
+/** "73,910.00 MXN": sin signo de pesos, como en la pre-cotización (Carla, 2026-12-17). */
+const cifra = (d: Dinero) =>
+  `${new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(d.monto)} ${d.moneda}`;
+
 const Precio = ({ d, pendiente }: { d: Dinero; pendiente: boolean }) => (
-  <span className={`figures es-precio${pendiente ? " is-pendiente" : ""}`}>{formatearDinero(d)}</span>
+  <span className={`figures es-precio${pendiente ? " is-pendiente" : ""}`}>{cifra(d)}</span>
 );
 
 export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
@@ -195,26 +199,27 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
 
   return (
     <div className="proy-cierre">
-      {/* Totales (Carla, 2026-10-09): TODO con IVA. Subtotal a precio de lista con
-          IVA − ahorro con IVA = total; el IVA se informa aparte, sin sumarse. */}
+      {/* Totales (Carla, 2026-12-17): mismo orden y formato que la pre-cotización —
+          subtotal sin IVA (a precio de lista), ahorro, IVA y, tras la raya, el total
+          con IVA. Las cifras cierran igual que allá: lista − ahorro + IVA = total. */}
       <div className="proy-totales">
         <div className="cart-subtotal">
-          <span>Subtotal en pesos</span>
-          <Precio d={carrito.subtotalConIva} pendiente={ocupado} />
+          <span>Subtotal sin IVA</span>
+          <Precio d={carrito.subtotalLista} pendiente={ocupado} />
         </div>
         <div className="cart-subtotal proy-ahorro">
-          <span>Ahorro en pesos</span>
-          <span className={`figures es-precio${ocupado ? " is-pendiente" : ""}`}>−{formatearDinero(carrito.ahorroConIva)}</span>
+          <span>Ahorro</span>
+          <span className={`figures es-precio${ocupado ? " is-pendiente" : ""}`}>−{cifra(carrito.ahorro)}</span>
+        </div>
+        <div className="cart-subtotal">
+          <span>IVA (16 %)</span>
+          <Precio d={carrito.ivaEstimado} pendiente={ocupado} />
         </div>
         <div className="cart-subtotal proy-total">
-          <span>{dolares ? "Total estimado" : "Total en pesos"}</span>
+          <span>{dolares ? "Total estimado · IVA incl." : "Total en pesos · IVA incl."}</span>
           <span className={`cart-subtotal-num figures es-precio${ocupado ? " is-pendiente" : ""}`}>
-            {formatearDinero(carrito.totalEstimado)}
+            {cifra(carrito.totalEstimado)}
           </span>
-        </div>
-        <div className="cart-subtotal proy-tc">
-          <span>Incluye IVA 16 %</span>
-          <Precio d={carrito.ivaEstimado} pendiente={ocupado} />
         </div>
         {/* Las piezas en dólares se suman en pesos: aquí se dice con qué tipo de
             cambio (el FIX con el que Shopify tiene escritos los pesos), para que

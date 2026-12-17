@@ -4804,7 +4804,7 @@ button.wl-wa { border: 0; cursor: pointer; }
 .sel-aside .proy-totales .cart-subtotal { font-size: 14px; }
 .sel-aside .proy-totales .cart-subtotal span:first-child { font-size: 10px; color: var(--homea-n500, var(--fg-muted)); letter-spacing: .14em; }
 .sel-aside .proy-totales .proy-ahorro span:last-child { color: var(--accent-text); }
-.sel-aside .proy-totales .proy-total { margin-top: 6px; padding-top: 14px; border-top-color: #E8E3DB; }
+.sel-aside .proy-totales .proy-total { margin-top: 6px; padding-top: 14px; border-top-color: var(--homea-black); }
 .sel-aside .proy-totales .proy-total span:first-child { color: var(--fg); }
 .sel-aside .proy-totales .proy-total .cart-subtotal-num { font-size: 20px; }
 .sel-aside .proy-totales .proy-tc { margin-top: 0; }
