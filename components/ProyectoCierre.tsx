@@ -243,8 +243,10 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
 
       {seCotiza ? (
         // Abre la pre-cotización al centro (cierra el cajón): ahí van los datos del cliente.
+        // Si con entrega en Querétaro o San Miguel se puede pagar (checkoutLocal), el botón
+        // dice "Continuar": el aviso ofrece las dos salidas (Carla, 2026-12-17).
         <button type="button" className="wl-wa cart-checkout" onClick={() => setConfirmar("cotizacion")}>
-          Enviar listado a un ejecutivo <span className="ar">→</span>
+          {carrito.checkoutLocal && !carrito.bloqueo ? "Continuar" : "Enviar listado a un ejecutivo"} <span className="ar">→</span>
         </button>
       ) : puedePagar ? (
         <a
