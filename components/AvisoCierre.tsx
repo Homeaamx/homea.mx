@@ -243,6 +243,8 @@ export default function AvisoCierre({
         }
       : base;
   const principal = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
+  // Entrega en Querétaro o San Miguel: solo en el aviso de pre-cotización (2026-12-17).
+  const local = tipo === "cotizacion" ? hrefLocal : undefined;
   // La opción B ("total con flete incluido") solo tiene sentido si alguna pieza puede llevar flete.
   const conFlete = esPago && (!entrega || entrega.stock || entrega.bajoPedidoOtra);
 
@@ -294,9 +296,25 @@ export default function AvisoCierre({
             </ul>
           ) : null}
         </div>
-        {aviso.pie ? <p className="aviso-cierre-pie">{aviso.pie}</p> : null}
+        {/* Con entrega local (2026-12-17) el pie habla solo del otro destino. */}
+        {local ? (
+          <p className="aviso-cierre-pie">Si tu entrega es en otro destino, llena tus datos y enviaremos tu pre-cotización.</p>
+        ) : aviso.pie ? (
+          <p className="aviso-cierre-pie">{aviso.pie}</p>
+        ) : null}
         <div className="aviso-cierre-acciones">
-          {href ? (
+          {local ? (
+            // Carla, 2026-12-17: arriba pagar con entrega en Querétaro o San Miguel (flete $0);
+            // abajo, otro destino → pre-cotización.
+            <>
+              <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={local} rel="noopener" onClick={(e) => irAlPago(e, local, onPagarLocal)}>
+                Mi entrega es en Querétaro o San Miguel <span className="ar">→</span>
+              </a>
+              <button type="button" className="wl-wa cart-checkout aviso-cierre-boton aviso-cierre-local" onClick={onContinuar}>
+                Mi entrega es en otro destino <span className="ar">→</span>
+              </button>
+            </>
+          ) : href ? (
             <a ref={principal} className="wl-wa cart-checkout aviso-cierre-boton" href={href} rel="noopener" onClick={(e) => irAlPago(e, href, onPagar)}>
               {aviso.boton} <span className="ar">→</span>
             </a>
@@ -305,11 +323,6 @@ export default function AvisoCierre({
               {aviso.boton} <span className="ar">→</span>
             </button>
           )}
-          {tipo === "cotizacion" && hrefLocal ? (
-            <a className="wl-wa cart-checkout aviso-cierre-boton aviso-cierre-local" href={hrefLocal} rel="noopener" onClick={(e) => irAlPago(e, hrefLocal, onPagarLocal)}>
-              Mi entrega es en Querétaro o San Miguel <span className="ar">→</span>
-            </a>
-          ) : null}
           <div className="aviso-cierre-otras">
             {onEjecutivo ? (
               <button type="button" className="cart-aviso-link" onClick={onEjecutivo}>
