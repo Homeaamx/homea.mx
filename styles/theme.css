@@ -5459,11 +5459,11 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
    para el texto, que así sigue pasando AA sobre el fondo. */
 .aviso-cierre {
   --aviso-rojo: #C0412F; --aviso-rojo-texto: #A33424;
-  position: relative; width: min(600px, 100%); margin: auto 0; padding: 0;
+  position: relative; width: min(940px, 100%); margin: auto 0; padding: 0;
   background: var(--homea-bone); border: 1.5px solid var(--aviso-rojo); box-shadow: var(--shadow-md);
 }
 .aviso-cierre-cabeza {
-  display: flex; align-items: center; gap: 20px; padding: 22px 64px 22px clamp(20px, 4vw, 32px);
+  display: flex; align-items: center; gap: 20px; padding: 18px 64px 18px clamp(20px, 4vw, 32px);
   background: var(--aviso-rojo); color: #fff;
 }
 .aviso-cierre-icono { flex: none; width: 76px; height: 76px; }
@@ -5473,7 +5473,7 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
   margin: 0; font-family: var(--font-sans); font-size: 25px; font-weight: 800; line-height: 1.2;
   letter-spacing: .16em; text-transform: uppercase; color: #fff;
 }
-.aviso-cierre .pc-x { top: 60px; transform: translateY(-50%); color: #fff; font-size: 34px; }
+.aviso-cierre .pc-x { top: 56px; transform: translateY(-50%); color: #fff; font-size: 34px; }
 .aviso-cierre .pc-x:hover { color: #fff; opacity: .8; }
 .aviso-cierre-cuerpo { padding: clamp(20px, 4vw, 28px) clamp(20px, 4vw, 32px) clamp(22px, 4vw, 30px); }
 .aviso-cierre-texto {
@@ -5484,14 +5484,14 @@ body:has(:is([data-newsletter="ofertas"], [data-newsletter="guias"])) .site-foot
 /* Pago en línea (Carla, 2026-12-08): «Al dar clic en Pagar acepto…» + viñetas. */
 .aviso-cierre-texto > p { margin: 0; }
 .aviso-cierre-vinetas { margin: 14px 0 0; padding: 0; list-style: none; font-size: 17px; font-weight: 500; line-height: 1.55; }
-.aviso-cierre-vinetas li { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; }
+.aviso-cierre-vinetas li { display: flex; align-items: flex-start; gap: 14px; padding: 10px 0; }
 .aviso-cierre-vinetas li + li { border-top: 1px solid rgba(192, 65, 47, .28); }
 .aviso-cierre-vinetas li:last-child { padding-bottom: 0; }
 .aviso-cierre-vineta-icono {
   flex: none; width: 28px; height: 28px; margin-top: -1px;
   fill: none; stroke: var(--aviso-rojo); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
 }
-.aviso-cierre-acciones { margin-top: 22px; display: flex; flex-direction: column; gap: 14px; }
+.aviso-cierre-acciones { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
 .aviso-cierre .aviso-cierre-boton { width: 100%; justify-content: center; text-align: center; }
 .aviso-cierre-otras { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 14px; color: #3d352d; }
 .aviso-cierre-otras .cart-aviso-link { font-weight: 700; }
