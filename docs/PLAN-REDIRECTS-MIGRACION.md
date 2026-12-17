@@ -250,7 +250,7 @@ que ya traía de Google.
 
 | Marca | URL vieja (OXATIS) | Clics GSC | Periodo | Hoy | Si se reactiva |
 |---|---|---|---|---|---|
-| **Firplak** (lavaderos, económica; quitada 2026-10-22, Carla decidió el 410 el 2026-12-08) | `/Files/119914/LISTA_PRECIOS_LAVADEROS_FIRPLAK_2026_02.pdf` | 3 | sep–dic 2026 | 410 | 301 a `/listas-de-precios/firplak.pdf` (o a `/marcas/firplak`) |
+| **Firplak** (lavaderos, económica; quitada 2026-10-22; 410 el 2026-12-08, a la home desde el 2026-12-17) | `/Files/119914/LISTA_PRECIOS_LAVADEROS_FIRPLAK_2026_02.pdf` (y `Lista_Precios_Lavavos_Firplak_LP_2025.pdf`, 0 clics) | 3 | sep–dic 2026 | 301 a `/` | 301 a `/listas-de-precios/firplak.pdf` (o a `/marcas/firplak`) |
 
 Firplak no aparece en el inventario de OXATIS (`seo-data/urls-oxatis.txt`) ni en la línea base de
 GSC de junio (`seo-data/gsc-export-2026-06-04/`): ninguna ficha ni categoría suya trae clics.
@@ -259,4 +259,4 @@ reactivarla: quitar esa línea de `next.config.js`, volver a poner la marca en `
 (y su PDF en `data/listas-precios.json`) y cambiar el `"410"` de arriba por el destino nuevo.
 
 Las fichas PDF de ASKO (`203374229929746.pdf`, cafetera CM8456S, 12 clics; `203444127926166.pdf`,
-secadora T411VDW, 3 clics; sep–dic 2026) también responden 410 desde el 2026-12-08.
+secadora T411VDW, 3 clics; sep–dic 2026) respondieron 410 del 2026-12-08 al 2026-12-17; desde entonces van con 301 a la home (`/`), igual que Firplak (decisión Carla, "por el momento").

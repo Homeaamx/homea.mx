@@ -65,7 +65,12 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
      (`pedido-<número>`): Meta la cuenta una sola vez. Solo pedidos del sitio con publicidad
      aceptada, nunca borradores del equipo ni punto de venta. Probado en local con pedidos
      firmados (sin firma → 401, sin consentimiento → se ignora, válido → se envía) y la
-     anotación del carrito contra Shopify. Falta, *(Carla)*:
+     anotación del carrito contra Shopify. ✅ **Verificado por Claude el 2026-12-17** en el panel
+     de Shopify: `Google Purchase HOMEA` (permiso Informes y estadísticas) y `Meta Purchase HOMEA`
+     (permiso Marketing) conectados, con el mismo código que `shopify-pixels/` (los acentos de los
+     comentarios se ven mal en Shopify; no afecta). El webhook "Creación de pedido" existe y
+     apunta a `homeawebsite.vercel.app/api/shopify/pedidos`, que rechaza envíos sin firma (401).
+     Hay además un píxel de la app **LeadConnector** que no está documentado aquí. Pasos originales:
      1. ✅ `META_CAPI_TOKEN` en Vercel (Secret, Production + Preview), 2026-12-07.
      2. **Volver a pegar `shopify-pixels/meta-compra.js`** en el píxel `Meta Purchase HOMEA`
         (cambió el `eventID` para que coincida con el del servidor): abrir el píxel → borrar
