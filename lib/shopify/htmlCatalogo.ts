@@ -1149,7 +1149,7 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
       "En stock · IVA incluido · se puede pagar en línea si tu entrega es en la ciudad de Querétaro o en San Miguel de Allende, Gto., o si recoges en nuestra bodega de Querétaro, sin costo de envío. A otro destino, un ejecutivo te cotiza el flete.";
   } else if (decision.motivo === "pausa") {
     // Compra en línea en pausa (Carla, 2026-12-08): mensaje único para todo.
-    nota = `Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;
+    nota = `${p.enStock ? "En stock · entrega gratuita en la ciudad de Querétaro y en San Miguel de Allende, Gto. " : ""}Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;
   } else {
     nota =
       "Este producto se cotiza con un ejecutivo: agrégalo a tu proyecto y envíalo por WhatsApp; te confirmamos tipo de cambio, descuento aplicado y tiempo de entrega.";

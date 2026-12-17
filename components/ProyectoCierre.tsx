@@ -118,6 +118,13 @@ function minimosPorAlcanzar(carrito: Carrito): string[] {
   );
 }
 
+/** Piezas en stock (Carla, 2026-12-17): salen de la bodega de HOMEA y se entregan sin costo en Querétaro y San Miguel. */
+function stockLocal(carrito: Carrito): string {
+  return carrito.lineas.some((l) => l.enStock)
+    ? "Las **piezas en stock** tienen **entrega gratuita** en la ciudad de **Querétaro y San Miguel de Allende**. "
+    : "";
+}
+
 export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
   // Se puede pagar con entrega en Querétaro o San Miguel (Carla, 2026-12-17): la nota no
@@ -137,7 +144,7 @@ export function notasDelProyecto(carrito: Carrito): string[] {
     // marca se quedó debajo de su mínimo de envío sin costo (Kele), primero se dice cuál es.
     return [
       ...minimosPorAlcanzar(carrito),
-      `Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación.${
+      `${stockLocal(carrito)}Los **tiempos de entrega** y los **costos de envío** varían según cada pieza y tu ubicación.${
         hayDolares(carrito)
           ? ` Las **piezas en dólares** están calculadas con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "del día"}**, que puede cambiar al día de tu pago.`
           : ""
@@ -146,7 +153,7 @@ export function notasDelProyecto(carrito: Carrito): string[] {
   }
   if (carrito.modo === "cotizacion") {
     return [
-      `Totales con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "al día"}**, tu listado se enviará a **un ejecutivo de ventas** para confirmar montos y **tiempos estimados de entrega**.`,
+      `${stockLocal(carrito)}Totales con el **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "al día"}**, tu listado se enviará a **un ejecutivo de ventas** para confirmar montos y **tiempos estimados de entrega**.`,
     ];
   }
   // Tipo de cambio de un día anterior (Carla, 2026-11-05): el comentario dice
