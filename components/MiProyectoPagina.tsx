@@ -36,6 +36,8 @@ export default function MiProyectoPagina() {
   const seCotiza = carrito?.modo === "cotizacion";
   // Tipo de cambio de un día anterior (Carla, 2026-11-05): mismo cierre con un solo botón (Pagar abre el aviso), y el título dice por qué falta un paso.
   const tcVencido = carrito?.bloqueo === "tc-vencido";
+  // Se cotiza solo por el flete y se puede pagar con entrega en Querétaro o San Miguel (2026-12-17).
+  const pagoLocal = Boolean(seCotiza && carrito?.checkoutLocal && !carrito?.bloqueo);
 
   return (
     <div data-mi-proyecto>
@@ -183,7 +185,12 @@ export default function MiProyectoPagina() {
               {carrito ? (
                 <aside className="sel-aside" aria-label="Resumen de tu proyecto">
                   <h3>
-                    {seCotiza ? (
+                    {pagoLocal ? (
+                      // Se puede pagar con entrega en Querétaro o San Miguel (Carla, 2026-12-17).
+                      <>
+                        Continuar con <i>pago</i>.
+                      </>
+                    ) : seCotiza ? (
                       <>
                         Se cierra <i>con un ejecutivo</i>.
                       </>
@@ -197,6 +204,7 @@ export default function MiProyectoPagina() {
                       </>
                     )}
                   </h3>
+                  {pagoLocal ? null : (
                   <p className="sel-aside-sub">
                     {carrito && proyectoEnPausa(carrito)
                       ? "Tu proyecto completo se envía a un ejecutivo de ventas con tu pre-cotización para confirmarte el total."
@@ -206,6 +214,7 @@ export default function MiProyectoPagina() {
                         ? "Tus piezas en dólares necesitan el tipo de cambio de hoy. Un ejecutivo te lo confirma para que puedas completar tu compra."
                         : "Todas las piezas se pueden pagar en línea. Envío y facturación se confirman al pagar."}
                   </p>
+                  )}
                   <h4 className="sel-aside-h">
                     Resumen del <i>pedido</i>.
                   </h4>
