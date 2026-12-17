@@ -120,6 +120,18 @@ function minimosPorAlcanzar(carrito: Carrito): string[] {
 
 export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
+  // Se puede pagar con entrega en Querétaro o San Miguel (Carla, 2026-12-17): la nota no
+  // habla de mandar el listado a un ejecutivo, sino de dónde va sin costo el envío.
+  if (carrito.modo === "cotizacion" && carrito.checkoutLocal && !carrito.bloqueo) {
+    return [
+      ...minimosPorAlcanzar(carrito),
+      `**Entrega gratuita** en la ciudad de **Querétaro y San Miguel de Allende**. Para otros destinos, **un ejecutivo** te confirma el costo de envío.${
+        hayDolares(carrito)
+          ? ` Las **piezas en dólares** se cobran en pesos al **tipo de cambio ${carrito.tipoCambioDia ? `al ${carrito.tipoCambioDia}` : "del día"}**.`
+          : ""
+      }`,
+    ];
+  }
   if (proyectoEnPausa(carrito)) {
     // Compra en línea en pausa (Carla, 2026-12-08): un solo mensaje para todo. Si una
     // marca se quedó debajo de su mínimo de envío sin costo (Kele), primero se dice cuál es.
