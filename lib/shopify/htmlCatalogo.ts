@@ -1134,8 +1134,10 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
       nota =
         "En stock · se puede pagar en línea · IVA incluido · envío sin costo en la ciudad de Querétaro y en San Miguel de Allende, Gto. (a otro destino se aplica un costo de flete). Después del pago, un ejecutivo se comunicará contigo para coordinar la entrega a tu domicilio.";
     } else if (minimo !== null && precio.venta <= minimo) {
-      // Kele (Carla, 2026-12-15): envío sin costo solo en compras de más de $3,420 con IVA.
-      nota = `Bajo pedido · IVA incluido · envío sin costo a toda la República en compras de ${p.marca} de más de $${minimo.toLocaleString("es-MX")} MXN con IVA incluido, que además se pueden pagar en línea. Por un monto menor, un ejecutivo te cotiza el flete.`;
+      // Kele debajo de su mínimo (Carla, 2026-12-15): el monto es interno y no se enseña
+      // (2026-12-17); se paga en línea con entrega en Querétaro o San Miguel.
+      nota =
+        "Bajo pedido · IVA incluido · se puede pagar en línea con entrega gratuita en la ciudad de Querétaro o en San Miguel de Allende, Gto. A otro destino, un ejecutivo te cotiza el flete.";
     } else if (decision.motivo === "libre") {
       nota =
         "Bajo pedido · se puede pagar en línea · IVA incluido · envío sin costo. Se te proporcionará un tiempo estimado de entrega una vez concluido el pago; si prefieres conocerlo antes de adquirir el producto, es recomendable contactar a un ejecutivo.";

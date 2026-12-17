@@ -27,7 +27,6 @@ import { whatsappHref } from "@/lib/whatsapp";
 
 import { prepararPago } from "@/app/acciones/medicionPago";
 import { proyectoEnPausa } from "@/lib/reglas/pausa";
-import { minimoEnvioGratis } from "@/lib/reglas/reglaMarca";
 
 import AvisoCierre, { type EntregaProyecto, type TipoAviso } from "./AvisoCierre";
 import ConNegritas from "./ConNegritas";
@@ -105,17 +104,13 @@ export function entregaDelProyecto(carrito: Carrito): EntregaProyecto {
     marcasSinCosto: [
       ...new Set(carrito.lineas.filter((l) => !l.enStock && l.decision.motivo === "libre" && l.marca).map((l) => l.marca)),
     ].sort((a, b) => a.localeCompare(b, "es")),
-    bajoPedidoOtra: carrito.lineas.some((l) => !l.enStock && l.decision.motivo !== "libre"),
+    // Kele debajo de su mínimo (motivo "envio"): sin costo solo en Querétaro y San Miguel.
+    // El monto es interno y no se enseña (Carla, 2026-12-17).
+    marcasEnvioLocal: [
+      ...new Set(carrito.lineas.filter((l) => !l.enStock && l.decision.motivo === "envio" && l.marca).map((l) => l.marca)),
+    ].sort((a, b) => a.localeCompare(b, "es")),
+    bajoPedidoOtra: carrito.lineas.some((l) => !l.enStock && l.decision.motivo !== "libre" && l.decision.motivo !== "envio"),
   };
-}
-
-/** "El envío de Kele… es sin costo…", por cada marca que no llegó a su mínimo (Carla, 2026-12-15). */
-function minimosPorAlcanzar(carrito: Carrito): string[] {
-  const marcas = [...new Set(carrito.lineas.filter((l) => l.decision.motivo === "envio").map((l) => l.marca))];
-  return marcas.map(
-    (m) =>
-      `**${m}:** envío **sin costo a toda la República** en compras de más de **${formatearDinero({ monto: minimoEnvioGratis(m) ?? 0, moneda: "MXN" })}** con IVA incluido. Por un monto menor, un ejecutivo te **cotiza el flete**.`,
-  );
 }
 
 /** Piezas en stock (Carla, 2026-12-17): salen de la bodega de HOMEA y se entregan sin costo en Querétaro y San Miguel. */
@@ -129,10 +124,10 @@ export function notasDelProyecto(carrito: Carrito): string[] {
   if (!carrito.lineas.length) return [];
   // Proyecto en pausa o que se paga con entrega en Querétaro / San Miguel (Carla,
   // 2026-12-17): la entrega, el envío y el tipo de cambio ya los dice el aviso
-  // "Antes de continuar", así que aquí no se repiten. Solo queda, si aplica, cuánto
-  // le falta a una marca (Kele) para su envío sin costo.
+  // "Antes de continuar", así que aquí no se repiten. El mínimo de Kele para envío sin
+  // costo es interno y tampoco se enseña (Carla, 2026-12-17).
   if ((carrito.modo === "cotizacion" && carrito.checkoutLocal && !carrito.bloqueo) || proyectoEnPausa(carrito)) {
-    return minimosPorAlcanzar(carrito);
+    return [];
   }
   if (carrito.modo === "cotizacion") {
     return [

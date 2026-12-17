@@ -25,23 +25,33 @@ export type TipoAviso = "pago-usd" | "pago" | "cotizacion" | "tc-vencido";
  * calcularlo (depende de la bodega de salida, el destino, la marca y el equipo).
  * La opción B ("total con flete incluido") pasa por la pre-cotización.
  */
-const INTRO_PAGO = "Al dar clic en «Pagar», acepto las siguientes condiciones:";
-const FLETE = [
-  "**Flete por pagar:** fuera de **Querétaro y San Miguel de Allende**, un ejecutivo me cotiza el flete y me lo envía para pago **antes de la entrega**.",
-  "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
-];
-const ENTREGA = "**Tiempo de entrega estimado:** lo confirma un ejecutivo de ventas.";
+const INTRO_PAGO = "Al dar clic en «Pagar», aceptas las siguientes condiciones:";
 
-/**
- * Entrega y flete según la pieza (Carla, 2026-12-14, al abrir el pago del grupo Mabe):
- *   · En stock: envío sin costo solo en la ciudad de Querétaro y en San Miguel de
- *     Allende; después del pago un ejecutivo coordina la entrega. A otro destino
- *     el cliente acepta un costo de flete.
- *   · Bajo pedido de una marca de `compraLibre`: envío sin costo; el tiempo
- *     estimado de entrega se da al concluir el pago (o antes, con un ejecutivo).
- *   · Bajo pedido de otra marca (cuando se reactive la compra general): el aviso
- *     de siempre (ENTREGA + FLETE).
+/*
+ * Viñetas por variable (Carla, 2026-12-17, flujo de avisos): cada una dice siempre lo
+ * mismo y solo aparece si el proyecto trae esa variable. Todo en "tú".
+ *   1 · Pago en línea (bajo pedido de marcas desbloqueadas): INTRO_PAGO + [TC] + bajo pedido.
+ *   2 · Pago con entrega local (stock o Kele bajo su mínimo): INTRO_LOCAL + [TC] + [stock]
+ *       + [bajo pedido sin costo] + [bajo pedido local] + otros destinos. Sin "Tu proyecto
+ *       se enviará a un ejecutivo": se puede pagar.
+ *   3 · Cotización (alguna pieza bloqueada): avisoEnPausa.
+ *   4 · Tipo de cambio vencido: AVISOS["tc-vencido"].
+ * El mínimo de compra de Kele es interno: nunca se dice el monto.
  */
+const TC = "**Tipo de cambio:** las piezas con precio en dólares se cobran en pesos al **tipo de cambio del día de tu pago**.";
+const STOCK =
+  "**Piezas en stock:** **entrega gratuita** en la ciudad de **Querétaro** y en **San Miguel de Allende**, o **recógelas sin costo** en nuestra bodega de Querétaro. Después del pago, un ejecutivo te contacta para **coordinar la entrega**.";
+const OTROS_DESTINOS =
+  "**Otros destinos:** el costo de envío se cotiza por separado; un ejecutivo te lo confirma con tu pre-cotización.";
+const INTRO_LOCAL = "Puedes **pagar en línea** si tu entrega es en **Querétaro o San Miguel de Allende**:";
+/** Solo si algún día se reactiva la compra general (bajo pedido de otras marcas). */
+const ENTREGA = "**Tiempo de entrega estimado:** te lo confirma un ejecutivo de ventas.";
+const FLETE = [
+  "**Flete por pagar:** fuera de **Querétaro y San Miguel de Allende**, un ejecutivo te cotiza el flete y te lo envía para pago **antes de la entrega**.",
+  "Puedes **recoger sin costo** en la bodega de HOMEA en Querétaro.",
+];
+
+/** Qué piezas trae el proyecto: decide las viñetas de entrega y envío. */
 export interface EntregaProyecto {
   /** Alguna pieza en stock (sale de la bodega de HOMEA). */
   stock: boolean;
@@ -50,36 +60,60 @@ export interface EntregaProyecto {
   /** Marcas de esas piezas, para decir "Piezas bajo pedido Mabe:" (Carla, 2026-12-17:
    *  no todo lo bajo pedido va sin costo, solo el de las marcas desbloqueadas). */
   marcasSinCosto?: string[];
+  /** Marcas bajo pedido con envío sin costo solo en Querétaro y San Miguel (Kele debajo
+   *  de su mínimo, motivo "envio"). El monto mínimo no se enseña. */
+  marcasEnvioLocal?: string[];
   /** Alguna pieza bajo pedido de otra marca. */
   bajoPedidoOtra: boolean;
 }
 
-const STOCK = [
-  "**Piezas en stock:** **envío sin costo** en la **ciudad de Querétaro** y en **San Miguel de Allende, Gto.** Después del pago, un ejecutivo se comunicará conmigo para **coordinar la entrega** a mi domicilio.",
-  "**Piezas en stock a otro destino:** acepto que se aplica un **costo de flete**, que un ejecutivo me cotiza y me envía para pago **antes de la entrega**.",
-  "Puedo **recoger sin costo** en la bodega de HOMEA en Querétaro.",
-];
 /** "Mabe", "Mabe y Kele Master Sinks", "Café, GE Profile y Mabe". */
 function unirMarcas(marcas: string[]): string {
   return marcas.length < 2 ? (marcas[0] ?? "") : `${marcas.slice(0, -1).join(", ")} y ${marcas[marcas.length - 1]}`;
 }
+const conMarcas = (marcas: string[] = []) => (marcas.length ? ` ${unirMarcas(marcas)}` : "");
 const bajoPedido = (marcas: string[] = []) =>
-  `**Piezas bajo pedido${marcas.length ? ` ${unirMarcas(marcas)}` : ""}:** **envío sin costo**. Recibiré un **tiempo estimado de entrega** una vez concluido el pago; si prefiero conocerlo antes de adquirir el producto, es recomendable **contactar a un ejecutivo**.`;
+  `**Piezas bajo pedido${conMarcas(marcas)}:** **envío sin costo a todo México**. Recibes el **tiempo estimado de entrega** al concluir tu pago; si prefieres conocerlo antes, **contacta a un ejecutivo**.`;
+const bajoPedidoLocal = (marcas: string[] = []) =>
+  `**Piezas bajo pedido${conMarcas(marcas)}:** **entrega gratuita** en la ciudad de **Querétaro** y en **San Miguel de Allende**. Recibes el **tiempo estimado de entrega** al concluir tu pago.`;
 
+/** Situación 1 · pago en línea. */
 function vinetasDeEntrega(e: EntregaProyecto): string[] {
   return [
     ...(e.bajoPedidoSinCosto ? [bajoPedido(e.marcasSinCosto)] : []),
-    ...(e.stock ? STOCK.slice(0, 2) : []),
+    ...(e.stock ? [STOCK] : []),
     ...(e.bajoPedidoOtra ? [ENTREGA, FLETE[0]] : []),
-    ...(e.stock || e.bajoPedidoOtra ? [FLETE[1]] : []),
+    ...(e.bajoPedidoOtra && !e.stock ? [FLETE[1]] : []),
   ];
 }
 
+/** Situación 2 · pago con entrega en Querétaro o San Miguel. */
+interface TextoAviso {
+  texto: string;
+  vinetas?: string[];
+  pie?: string;
+  boton: string;
+}
+
+function avisoLocal(dolares: boolean, e?: EntregaProyecto): TextoAviso {
+  return {
+    texto: INTRO_LOCAL,
+    vinetas: [
+      ...(dolares ? [TC] : []),
+      ...(e?.stock ? [STOCK] : []),
+      ...(e?.bajoPedidoSinCosto ? [bajoPedido(e.marcasSinCosto)] : []),
+      ...(e?.marcasEnvioLocal?.length ? [bajoPedidoLocal(e.marcasEnvioLocal)] : []),
+      OTROS_DESTINOS,
+    ],
+    boton: "Mi entrega es en Querétaro o San Miguel",
+  };
+}
+
 /** Textos de Carla, con redacción pulida (2026-11-04); lo que va entre **…** sale en negritas (2026-11-05). */
-const AVISOS: Record<TipoAviso, { texto: string; vinetas?: string[]; pie?: string; boton: string }> = {
+const AVISOS: Record<TipoAviso, TextoAviso> = {
   "pago-usd": {
     texto: INTRO_PAGO,
-    vinetas: ["**Precio en dólares:** se cobra en pesos al **tipo de cambio del día**.", ENTREGA, ...FLETE],
+    vinetas: [TC, ENTREGA, ...FLETE],
     boton: "Pagar",
   },
   pago: {
@@ -90,7 +124,7 @@ const AVISOS: Record<TipoAviso, { texto: string; vinetas?: string[]; pie?: strin
   // Pagar con el tipo de cambio de un día anterior (Carla, 2026-11-05): no se paga, va al ejecutivo.
   "tc-vencido": {
     texto:
-      "Uno o más de tus productos tienen **precio en dólares** y se debe **consultar el tipo de cambio del día de hoy** para poder proceder al pago. Enviaremos tu pedido a **un ejecutivo** para que te proporcione la información completa de tu producto, los **tiempos de entrega estimados** y **el tipo de cambio vigente**, y así evitar cualquier imprevisto.",
+      "Uno o más de tus productos tienen **precio en dólares** y se debe **consultar el tipo de cambio del día de hoy** para poder proceder al pago. Enviaremos tu proyecto a **un ejecutivo** para que te proporcione la información completa de tu producto, los **tiempos de entrega estimados** y **el tipo de cambio vigente**, y así evitar cualquier imprevisto.",
     boton: "Continuar con pre-cotización",
   },
   cotizacion: {
@@ -101,19 +135,19 @@ const AVISOS: Record<TipoAviso, { texto: string; vinetas?: string[]; pie?: strin
 };
 
 /**
- * Mensaje único mientras la compra en línea está en pausa (Carla, 2026-12-08):
- * todo va a pre-cotización, también lo que está en stock. Cubre lo que varía:
- * tiempo de entrega, costo de envío y, si hay piezas en dólares, tipo de cambio.
+ * Situación 3 · cotización (Carla, 2026-12-08; viñetas 2026-12-17): alguna pieza está
+ * bloqueada y todo va a pre-cotización. Si además trae piezas bajo pedido de marcas
+ * desbloqueadas, se dice que esas van sin costo a todo México.
  */
-function avisoEnPausa(dolares: boolean) {
+function avisoEnPausa(dolares: boolean, e?: EntregaProyecto): TextoAviso {
   return {
     texto: "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:",
     vinetas: [
       "**Tiempo de entrega:** varía según cada pieza y su disponibilidad.",
       "**Costo de envío:** Enviamos a todo México. **Entrega gratuita** únicamente en las ciudades de **Querétaro y San Miguel de Allende**. Para otros destinos, el envío se cotiza por separado. También puedes **recoger sin costo** en nuestra bodega de Querétaro.",
-      ...(dolares
-        ? ["**Tipo de cambio:** las piezas con precio en dólares se cobran en pesos al **tipo de cambio vigente** el día de tu pago."]
-        : []),
+      // Aquí no hay pago: solo se aclara que esas piezas no pagan envío.
+      ...(e?.bajoPedidoSinCosto ? [`**Piezas bajo pedido${conMarcas(e.marcasSinCosto)}:** **envío sin costo a todo México**.`] : []),
+      ...(dolares ? [TC] : []),
     ],
     pie: "A continuación, llena tus datos y enviaremos tu pre-cotización.",
     boton: "Continuar con pre-cotización",
@@ -233,13 +267,18 @@ export default function AvisoCierre({
   onCerrar,
 }: Props) {
   const esPago = tipo === "pago" || tipo === "pago-usd";
-  const base = tipo === "cotizacion" && pausa ? avisoEnPausa(dolares) : AVISOS[tipo];
+  const base =
+    tipo === "cotizacion" && hrefLocal
+      ? avisoLocal(dolares, entrega)
+      : tipo === "cotizacion" && pausa
+        ? avisoEnPausa(dolares, entrega)
+        : AVISOS[tipo];
   // En el pago, las viñetas de entrega y flete dependen de lo que trae el proyecto.
   const aviso =
     esPago && entrega
       ? {
           ...base,
-          vinetas: [...(tipo === "pago-usd" ? [AVISOS["pago-usd"].vinetas![0]] : []), ...vinetasDeEntrega(entrega)],
+          vinetas: [...(tipo === "pago-usd" ? [TC] : []), ...vinetasDeEntrega(entrega)],
         }
       : base;
   const principal = useRef<HTMLAnchorElement & HTMLButtonElement>(null);
@@ -296,10 +335,8 @@ export default function AvisoCierre({
             </ul>
           ) : null}
         </div>
-        {/* Con entrega local (2026-12-17) el pie habla solo del otro destino. */}
-        {local ? (
-          <p className="aviso-cierre-pie">Si tu entrega es en otro destino, llena tus datos y enviaremos tu pre-cotización.</p>
-        ) : aviso.pie ? (
+        {/* Con entrega local (2026-12-17) no hay pie: la viñeta "Otros destinos" y el botón ya lo dicen. */}
+        {!local && aviso.pie ? (
           <p className="aviso-cierre-pie">{aviso.pie}</p>
         ) : null}
         <div className="aviso-cierre-acciones">

@@ -63,6 +63,19 @@ envío variable y tipo de cambio si hay dólares):
 
 Lo que va entre [ ] solo sale si hay piezas en dólares.
 
+### 0.2 Avisos "Antes de continuar" por situación (Carla, 2026-12-17)
+
+Cuatro situaciones; cada viñeta sale solo si el proyecto trae esa variable (`components/AvisoCierre.tsx`). Todo en "tú".
+
+| Situación | Cuándo | Intro | Viñetas | Botones |
+|---|---|---|---|---|
+| 1 · Pago en línea | todo bajo pedido de marcas desbloqueadas | "Al dar clic en «Pagar», aceptas las siguientes condiciones:" | [Tipo de cambio] · Piezas bajo pedido <marcas>: envío sin costo a todo México… | Pagar |
+| 2 · Pago con entrega local | stock (cualquier marca) o Kele bajo su mínimo, nada bloqueado | "Puedes **pagar en línea** si tu entrega es en **Querétaro o San Miguel de Allende**:" — **nunca** "Tu proyecto se enviará a un ejecutivo" | [Tipo de cambio] · [Piezas en stock] · [Bajo pedido sin costo] · [Bajo pedido Kele: entrega gratuita en Qro y SMA] · Otros destinos | Mi entrega es en Querétaro o San Miguel / Mi entrega es en otro destino (sin pie) |
+| 3 · Cotización | alguna pieza bloqueada | "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:" | Tiempo de entrega · Costo de envío · [Piezas bajo pedido <marcas>: envío sin costo a todo México.] · [Tipo de cambio] | Continuar con pre-cotización |
+| 4 · TC vencido | dólares con tipo de cambio de ayer | texto tc-vencido | — | Continuar con pre-cotización |
+
+**El mínimo de Kele ($3,420 con IVA) es interno:** no se enseña en el aviso, en el cajón, en Mi proyecto ni en la ficha.
+
 **Límite de monto: $50,000 MXN con IVA** por pieza desde 2026-12-08 (antes $100,000).
 
 ## 1. La regla, en orden (el primero que aplica gana)
