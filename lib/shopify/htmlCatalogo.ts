@@ -687,6 +687,8 @@ interface OpcionesPanel {
 const ORDEN_FILTROS = [
   "marca",
   "precio",
+  // Disponibilidad (Carla, 2026-12-17): sube justo después de Precio.
+  "disponibilidad",
   "instalacion",
   "ancho",
   "profundidad",
@@ -733,7 +735,6 @@ const ORDEN_FILTROS = [
   // ← claves sin lugar en la lista
   "accesorios_incluidos",
   "paquete",
-  "disponibilidad",
   "garantia",
   "promocion",
 ];
@@ -827,7 +828,7 @@ export function panelFiltrosHtml(
   // secadora, refrigerador + congelador). El grupo no está en la tabla de ningún
   // tipo: sale solo en los listados que traen al menos uno, con una casilla por
   // valor presente. Los juegos de accesorios (desagüe, jaladeras) no lo llevan.
-  // Su lugar lo marca ORDEN_FILTROS (antes de Disponibilidad · Garantía · Promoción).
+  // Su lugar lo marca ORDEN_FILTROS (antes de Garantía · Promoción).
   const extras = new Map<string, string>();
   const porPaquete = new Map<string, { texto: string; n: number }>();
   for (const p of productos) {
