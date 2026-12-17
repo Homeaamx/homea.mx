@@ -50,6 +50,12 @@ interface Props {
    * borrador vivo como `final`, pero todavía sin datos para pagar.
    */
   enRevision?: boolean;
+  /**
+   * Instrucciones en pantalla (Carla, 2026-12-17): van arriba, en rojo con ícono de
+   * alerta y junto con la nota de entrega y envío. No salen en el PDF, que conserva
+   * la nota abajo.
+   */
+  instrucciones?: string;
 }
 
 const num = (n: number) =>
@@ -73,6 +79,7 @@ export default function PreCotizacion({
   final = null,
   cuentas = [],
   enRevision = false,
+  instrucciones,
 }: Props) {
   const fecha = new Date(fechaIso);
   // En la cotización final manda el borrador vivo (en pesos); en la pre, lo que vio el cliente.
@@ -157,6 +164,8 @@ export default function PreCotizacion({
     );
   };
 
+  const notaEntrega = `Tu ejecutivo te confirmará los tiempos de entrega estimados y el costo de envío a tu domicilio, que varían por pieza y destino${moneda === "USD" || mixta ? ", y el tipo de cambio vigente para las piezas en dólares" : ""}.`;
+
   return (
     <article className="pc" aria-label={`${tipoDoc} ${folio}`}>
       <header className="pc-head">
@@ -189,6 +198,20 @@ export default function PreCotizacion({
           </div>
         </div>
       </header>
+
+      {editable && instrucciones ? (
+        <div className="pc-aviso" role="note">
+          <svg className="pc-aviso-icono" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2.6 22.4 20.8H1.6L12 2.6Z" fill="currentColor" stroke="currentColor" strokeWidth="1.2" strokeLinejoin="round" />
+            <path d="M12 9.2v5.8" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="12" cy="17.9" r="1.45" fill="#fff" />
+          </svg>
+          <p>
+            <strong>{instrucciones}</strong>
+            {!enRevision && !final ? <> {notaEntrega}</> : null}
+          </p>
+        </div>
+      ) : null}
 
       <section className="pc-datos">
         <div className="pc-bloque">
@@ -364,10 +387,8 @@ export default function PreCotizacion({
           )}
         </section>
       ) : (
-        <p className="pc-nota">
-          Tu ejecutivo te confirmará los tiempos de entrega estimados y el costo de envío a tu domicilio, que varían
-          por pieza y destino{moneda === "USD" || mixta ? ", y el tipo de cambio vigente para las piezas en dólares" : ""}.
-        </p>
+        // En pantalla esta nota sube al aviso rojo de arriba; aquí queda solo para el PDF.
+        <p className={`pc-nota${editable && instrucciones ? " pc-solo-impresion" : ""}`}>{notaEntrega}</p>
       )}
 
       {/* Condiciones comerciales después del total (Carla, 2026-12-08), como la

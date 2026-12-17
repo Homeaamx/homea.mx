@@ -4526,6 +4526,19 @@ button.wl-wa { border: 0; cursor: pointer; }
 .pc-tot-fila span:first-child { font-family: var(--font-sans); font-size: 11px; font-weight: 700; letter-spacing: .04em; }
 .pc-tot-total { background: var(--homea-black); color: var(--homea-bone); font-size: 15px; }
 .pc-tot-total em { font-style: normal; font-size: 10px; letter-spacing: .1em; margin-left: 4px; color: var(--homea-gold-bright, var(--homea-gold)); }
+/* Aviso de arriba (Carla, 2026-12-17): instrucciones + nota de entrega, en rojo con
+   ícono de alerta, mismos rojos que el aviso "Antes de continuar". Solo en pantalla. */
+.pc-aviso {
+  display: flex; align-items: flex-start; gap: 14px; margin: 18px 0 4px; padding: 14px 18px;
+  background: rgba(192, 65, 47, .09); border-left: 4px solid #C0412F; color: #A33424;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 500; line-height: 1.5;
+}
+.pc-aviso p { margin: 0; }
+.pc-aviso strong { font-weight: 800; }
+.pc-aviso-icono { flex: none; width: 34px; height: 34px; color: #C0412F; }
+.pc-solo-impresion { display: none; }
+@media print { .pc-aviso { display: none !important; } .pc-solo-impresion { display: block; } }
+@media (max-width: 640px) { .pc-aviso { font-size: 14px; padding: 12px 14px; gap: 10px; } .pc-aviso-icono { width: 28px; height: 28px; } }
 .pc-nota { margin: 26px 0 0; font-family: var(--font-sans); font-size: 12px; font-weight: 700; color: var(--accent-text); text-align: center; }
 /* Condiciones comerciales al pie (Carla, 2026-12-08; lib/condicionesComerciales.ts). */
 /* Cotización final: cuentas para transferencia (lib/datosBancarios.ts; Carla, 2026-12-08). */

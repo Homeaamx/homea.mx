@@ -203,14 +203,15 @@ export default function PreCotizacionModal({ carrito, pedido = false, onCerrar }
           onDatos={setDatos}
           errores={visibles}
           onSalir={(k) => setTocados((t) => (t.has(k) ? t : new Set(t).add(k)))}
+          instrucciones={
+            pedido
+              ? "Llena tus datos y envíalos por WhatsApp: un ejecutivo te cotiza el flete y te manda la liga de pago con el total."
+              : "Llena tus datos, descarga tu pre-cotización y envíala por WhatsApp. ¡Así de fácil!"
+          }
         />
 
         <footer className="pc-acciones">
-          <p className="pc-acciones-t">
-            {pedido
-              ? "Llena tus datos y envíalos por WhatsApp: un ejecutivo te cotiza el flete y te manda la liga de pago con el total."
-              : "Llena tus datos, descarga tu pre-cotización y envíala por WhatsApp. ¡Así de fácil!"}
-          </p>
+          {/* Las instrucciones subieron al aviso rojo de arriba (Carla, 2026-12-17). */}
           {/* Solo cuando el cliente intenta descargar o enviar sin sus datos, y en
               rojo (Carla, 2026-11-06); antes salía siempre como instrucción. */}
           {!listo && intento ? (
