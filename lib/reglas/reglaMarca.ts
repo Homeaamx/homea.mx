@@ -10,8 +10,9 @@
 // Antes de todo: las marcas de `compraLibre` (grupo Mabe, Carla 2026-12-14) se
 // pagan en línea cuando van BAJO PEDIDO, aunque la compra general esté en pausa
 // (COMPRA_DIRECTA_ACTIVA = false) y sin el tope de monto: el proveedor las envía
-// sin costo. Lo que está en stock sale de la bodega de HOMEA y se cotiza mientras
-// Shopify no calcule fletes (Carla, 2026-12-15). Kele solo envía sin costo si sus
+// sin costo. Lo que está en stock (de cualquier marca) sale de la bodega de HOMEA y se
+// cotiza mientras Shopify no calcule fletes (Carla, 2026-12-15), salvo con entrega en
+// Querétaro o San Miguel de Allende (motivo "local", 2026-12-17). Kele solo envía sin costo si sus
 // piezas suman más de un mínimo: eso depende del proyecto, no de la pieza, y lo
 // revisa lib/reglas/envioGratis.ts.
 //
@@ -93,9 +94,11 @@ export function decidirCompra({
   // Grupo Mabe y Kele (Carla, 2026-12-14): bajo pedido se paga en línea, sin tope de monto.
   // En stock sigue la regla general: hoy en pausa, se cotiza (Carla, 2026-12-15).
   if (marcaCompraLibre(vendor) && !enStock) return { accion: "comprar", motivo: "libre" };
-  // En stock de esas marcas (Carla, 2026-12-17): se cotiza, salvo que la entrega sea en la
-  // ciudad de Querétaro o en San Miguel de Allende (flete $0): ver checkoutLocal en lib/reglas/compra.ts.
-  if (marcaCompraLibre(vendor) && enStock && !COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "local" };
+  // En stock, de cualquier marca (Carla, 2026-12-17): sale de la bodega de HOMEA y se cotiza
+  // por el flete, salvo que la entrega sea en la ciudad de Querétaro o en San Miguel de Allende
+  // (flete $0): ver checkoutLocal en lib/reglas/compra.ts. Como en la regla general, lo en stock
+  // no mira marca "solo cotizar" ni tope de monto.
+  if (enStock && !COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "local" };
   // Compra en línea en pausa (Carla, 2026-12-08): todo lo demás se cotiza, la regla de abajo
   // se conserva para cuando se reactive (lib/flags.ts).
   if (!COMPRA_DIRECTA_ACTIVA) return { accion: "cotizar", motivo: "pausa" };
