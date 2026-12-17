@@ -72,6 +72,33 @@ export function pulgadasDeRangoCm(texto: string): string | null {
 }
 
 /**
+ * Ancho en pulgadas → su equivalente en cm (campanas, refrigeración…; Carla
+ * 2026-12-17), el inverso de pulgadasDeRangoCm. Cm enteros redondeados:
+ * '36"' → "91 cm", '31.5"' → "80 cm", '30 1/2"' → "77 cm",
+ * 'Menor a 24"' → "menos de 61 cm", '24" a 30"' → "61–76 cm".
+ * Acepta " ” ″, "pulg" o "in" tras el número. Otro texto → null.
+ */
+export function cmDePulgadas(texto: string): string | null {
+  const s = texto.trim().toLowerCase().replace(/(\d),(\d)/g, "$1.$2");
+  const NUM = String.raw`(\d+(?:\.\d+)?(?:\s+\d+\/\d+)?|\d+\/\d+)`;
+  const UNI = String.raw`\s*(?:["”″]|pulg(?:adas?)?\.?|in\.?)`;
+  const cm = (t: string) => {
+    const f = t.match(/^(?:(\d+(?:\.\d+)?)\s+)?(\d+)\/(\d+)$/);
+    const pulg = f ? Number(f[1] ?? 0) + Number(f[2]) / Number(f[3]) : Number(t);
+    return Math.round(pulg * 2.54);
+  };
+  let m = s.match(new RegExp(`^${NUM}${UNI}$`));
+  if (m) return `${cm(m[1])} cm`;
+  m = s.match(new RegExp(`^(hasta|menor a|menos de)\\s+${NUM}${UNI}$`));
+  if (m) return `${m[1] === "hasta" ? "hasta" : "menos de"} ${cm(m[2])} cm`;
+  m = s.match(new RegExp(`^(?:m[aá]s de|mayor a)\\s+${NUM}${UNI}$`));
+  if (m) return `más de ${cm(m[1])} cm`;
+  m = s.match(new RegExp(`^${NUM}(?:${UNI})?\\s*(?:a|-|–)\\s*${NUM}${UNI}$`));
+  if (m) return `${cm(m[1])}–${cm(m[2])} cm`;
+  return null;
+}
+
+/**
  * Valor numérico de una opción de filtro para ordenarla: '24"' → 24,
  * "15 1/2\"" → 15.5, "0.75 HP" → 0.75, "1,200 CFM" → 1200. "Hasta 45 cm" y
  * "Menor a 24\"" van justo antes de su número; "Más de 100 cm", justo después.
@@ -965,10 +992,11 @@ export function panelFiltrosHtml(
       continue;
     }
     // Ancho en cm (Tarjas, Carla 2026-12-11): su equivalente en pulgadas, en tono
-    // claro junto al rango, fuera de .flbl para que las etiquetas de filtros
-    // activos y el buscador del grupo sigan leyendo solo los cm.
+    // claro junto al rango; y al revés, ancho en pulgadas (campanas, refrigeración;
+    // Carla 2026-12-17) → su equivalente en cm. Va fuera de .flbl para que las
+    // etiquetas de filtros activos y el buscador del grupo lean solo el valor.
     const pulgadas = (texto: string) => {
-      const p = d.clave === "ancho" ? pulgadasDeRangoCm(texto) : null;
+      const p = d.clave === "ancho" ? (pulgadasDeRangoCm(texto) ?? cmDePulgadas(texto)) : null;
       return p ? ` <span class="fpulg">${esc(p)}</span>` : "";
     };
     // Orden: siempre de menor a mayor y de la A a la Z (Carla, 2026-11-02),

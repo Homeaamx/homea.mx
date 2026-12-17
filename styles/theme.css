@@ -3450,7 +3450,8 @@ html.wl-lock, html.wl-lock body { overflow: hidden; }
 .fgroup--acc .fopts label { padding: 6px 0; }
 .fgroup--acc .fopts .flbl { flex: 1 1 auto; min-width: 0; }
 /* Ancho de tarjas (Carla, 2026-12-11): pulgadas junto a los cm, en tono claro y
-   más chicas para que no compitan con el rango; el conteo sigue a la derecha. */
+   más chicas para que no compitan con el rango; el conteo sigue a la derecha.
+   El mismo estilo sirve al revés (2026-12-17): cm junto a las pulgadas. */
 .fgroup--acc .fopts label.con-pulg .flbl { flex: 0 1 auto; }
 .fopts .fpulg { flex: 1 1 auto; min-width: 0; margin-left: 10px; font-size: .86em; font-weight: 400; color: var(--fg-subtle); white-space: nowrap; }
 /* Opción sin piezas (Carla, 2026-11-10: que se note más): la fila entera
