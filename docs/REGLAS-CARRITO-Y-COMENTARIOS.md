@@ -70,7 +70,7 @@ Cuatro situaciones; cada viñeta sale solo si el proyecto trae esa variable (`co
 | Situación | Cuándo | Intro | Viñetas | Botones |
 |---|---|---|---|---|
 | 1 · Pago en línea | todo bajo pedido de marcas desbloqueadas | "Al dar clic en «Pagar», aceptas las siguientes condiciones:" | [Tipo de cambio] · Piezas bajo pedido <marcas>: envío sin costo a todo México… | Pagar |
-| 2 · Pago con entrega local | stock (cualquier marca) o Kele bajo su mínimo, nada bloqueado | "Puedes **pagar en línea** si tu entrega es en **Querétaro o San Miguel de Allende**:" — **nunca** "Tu proyecto se enviará a un ejecutivo" | [Tipo de cambio] · [Piezas en stock] · [Bajo pedido sin costo] · [Bajo pedido Kele: entrega gratuita en Qro y SMA] · Otros destinos | Mi entrega es en Querétaro o San Miguel / Mi entrega es en otro destino (sin pie) |
+| 2 · Pago con entrega local | stock (cualquier marca) o Kele bajo su mínimo, nada bloqueado | sin intro (Carla, 2026-12-17) — **nunca** "Tu proyecto se enviará a un ejecutivo" | [Tipo de cambio] · [Piezas en stock] · [Bajo pedido sin costo] · [Bajo pedido Kele: entrega gratuita en Qro y SMA] · Otros destinos | Mi entrega es en Querétaro o San Miguel / Mi entrega es en otro destino (sin pie) |
 | 3 · Cotización | alguna pieza bloqueada | "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:" | Tiempo de entrega · Costo de envío · [Piezas bajo pedido <marcas>: envío sin costo a todo México.] · [Tipo de cambio] | Continuar con pre-cotización |
 | 4 · TC vencido | dólares con tipo de cambio de ayer | texto tc-vencido | — | Continuar con pre-cotización |
 

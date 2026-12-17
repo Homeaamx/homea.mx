@@ -31,7 +31,7 @@ const INTRO_PAGO = "Al dar clic en «Pagar», aceptas las siguientes condiciones
  * Viñetas por variable (Carla, 2026-12-17, flujo de avisos): cada una dice siempre lo
  * mismo y solo aparece si el proyecto trae esa variable. Todo en "tú".
  *   1 · Pago en línea (bajo pedido de marcas desbloqueadas): INTRO_PAGO + [TC] + bajo pedido.
- *   2 · Pago con entrega local (stock o Kele bajo su mínimo): INTRO_LOCAL + [TC] + [stock]
+ *   2 · Pago con entrega local (stock o Kele bajo su mínimo): sin intro + [TC] + [stock]
  *       + [bajo pedido sin costo] + [bajo pedido local] + otros destinos. Sin "Tu proyecto
  *       se enviará a un ejecutivo": se puede pagar.
  *   3 · Cotización (alguna pieza bloqueada): avisoEnPausa.
@@ -43,7 +43,6 @@ const STOCK =
   "**Piezas en stock:** **entrega gratuita** en la ciudad de **Querétaro** y en **San Miguel de Allende**, o **recógelas sin costo** en nuestra bodega de Querétaro. Después del pago, un ejecutivo te contacta para **coordinar la entrega**.";
 const OTROS_DESTINOS =
   "**Otros destinos:** el costo de envío se cotiza por separado; un ejecutivo te lo confirma con tu pre-cotización.";
-const INTRO_LOCAL = "Puedes **pagar en línea** si tu entrega es en **Querétaro o San Miguel de Allende**:";
 /** Solo si algún día se reactiva la compra general (bajo pedido de otras marcas). */
 const ENTREGA = "**Tiempo de entrega estimado:** te lo confirma un ejecutivo de ventas.";
 const FLETE = [
@@ -96,8 +95,9 @@ interface TextoAviso {
 }
 
 function avisoLocal(dolares: boolean, e?: EntregaProyecto): TextoAviso {
+  // Sin intro (Carla, 2026-12-17): las viñetas y los botones ya lo dicen.
   return {
-    texto: INTRO_LOCAL,
+    texto: "",
     vinetas: [
       ...(dolares ? [TC] : []),
       ...(e?.stock ? [STOCK] : []),
@@ -319,9 +319,11 @@ export default function AvisoCierre({
         </div>
         <div className="aviso-cierre-cuerpo">
         <div id="aviso-cierre-texto" className="aviso-cierre-texto">
-          <p>
-            <ConNegritas texto={aviso.texto} />
-          </p>
+          {aviso.texto ? (
+            <p>
+              <ConNegritas texto={aviso.texto} />
+            </p>
+          ) : null}
           {aviso.vinetas ? (
             <ul className="aviso-cierre-vinetas">
               {aviso.vinetas.map((v) => (
