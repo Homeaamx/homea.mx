@@ -9,7 +9,7 @@
 // Se monta en <body> con un portal: el cajón lateral tiene transform y un
 // position: fixed adentro quedaría atrapado en él.
 
-import { useEffect, useRef, type MouseEvent } from "react";
+import { useEffect, useRef, type MouseEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 import ConNegritas from "./ConNegritas";
@@ -149,6 +149,60 @@ const Alerta = () => (
   </svg>
 );
 
+/**
+ * Ícono de cada condición (Carla, 2026-12-17): se elige por cómo empieza la
+ * viñeta, así los textos siguen siendo cadenas simples. Trazos de 24×24 al
+ * estilo de línea del sitio.
+ */
+type IconoVineta = "reloj" | "camion" | "dolar" | "bodega" | "info";
+function iconoDe(vineta: string): IconoVineta {
+  const t = vineta.replace(/\*\*/g, "").toLowerCase();
+  if (t.startsWith("tiempo")) return "reloj";
+  if (t.startsWith("tipo de cambio") || t.startsWith("precio en dólares")) return "dolar";
+  if (t.startsWith("puedo recoger")) return "bodega";
+  if (t.startsWith("costo de envío") || t.startsWith("piezas") || t.startsWith("flete")) return "camion";
+  return "info";
+}
+const TRAZOS: Record<IconoVineta, ReactNode> = {
+  reloj: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 3" />
+    </>
+  ),
+  camion: (
+    <>
+      <circle cx="7" cy="17" r="2" />
+      <circle cx="17" cy="17" r="2" />
+      <path d="M5 17H3V6a1 1 0 0 1 1-1h9v12m-4 0h6m4 0h2v-6h-8m0-5h5l3 5" />
+    </>
+  ),
+  dolar: (
+    <>
+      <path d="M16.7 8a3 3 0 0 0-2.7-2h-4a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4a3 3 0 0 1-2.7-2" />
+      <path d="M12 3v3m0 12v3" />
+    </>
+  ),
+  bodega: (
+    <>
+      <path d="M3 21V8l9-4 9 4v13" />
+      <path d="M13 13h4v8H7v-6h6" />
+      <path d="M13 21v-9a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3" />
+    </>
+  ),
+  info: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 8h.01M11 12h1v4h1" />
+    </>
+  ),
+};
+const IconoCondicion = ({ tipo }: { tipo: IconoVineta }) => (
+  <svg className="aviso-cierre-vineta-icono" viewBox="0 0 24 24" aria-hidden="true">
+    {TRAZOS[tipo]}
+  </svg>
+);
+
 /** Tope de espera antes del checkout: medir nunca debe frenar un pago. */
 const ESPERA_PAGO_MS = 1500;
 
@@ -215,7 +269,10 @@ export default function AvisoCierre({ tipo, dolares = false, pausa = false, entr
             <ul className="aviso-cierre-vinetas">
               {aviso.vinetas.map((v) => (
                 <li key={v}>
-                  <ConNegritas texto={v} />
+                  <IconoCondicion tipo={iconoDe(v)} />
+                  <span>
+                    <ConNegritas texto={v} />
+                  </span>
                 </li>
               ))}
             </ul>
