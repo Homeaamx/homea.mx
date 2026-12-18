@@ -263,7 +263,7 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
         return;
       }
 
-      // El botón del nav lleva a /mi-proyecto (navega PreviewRouter): se cierra
+      // El botón del nav lleva a /mi-carrito (navega PreviewRouter): se cierra
       // el cajón por si el hover ya lo había abierto, y se calla el hover un
       // momento: al re-inyectarse el nav bajo el cursor quieto, el navegador
       // dispara mouseover sin que el usuario se haya movido.
@@ -291,7 +291,7 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
       const destino = ev.target;
       if (!(destino instanceof Element) || !destino.closest(".cart-open") || esperaHover.current) return;
       // Ni recién navegado, ni en la propia página del proyecto.
-      if (Date.now() < silencioHover.current || window.location.pathname === "/mi-proyecto") return;
+      if (Date.now() < silencioHover.current || window.location.pathname === "/mi-carrito") return;
       esperaHover.current = window.setTimeout(() => {
         esperaHover.current = 0;
         setAbierto(true);
@@ -473,10 +473,10 @@ export default function CarritoProvider({ children }: { children?: ReactNode }) 
                         agregar(e.vid, e.sku, e.cantidad, e.tono, e.marcados);
                       }}
                     >
-                      Agregar a Mi Proyecto
+                      Agregar al carrito
                     </button>
                     <p className="gas-nota">
-                      {eligeIncluye.marcados.length}/{eligeIncluye.elegir} elegidos · Vienen incluidos en el precio de la tarja; aparecen en tu proyecto y en tu pedido.
+                      {eligeIncluye.marcados.length}/{eligeIncluye.elegir} elegidos · Vienen incluidos en el precio de la tarja; aparecen en tu carrito y en tu pedido.
                     </p>
                   </div>
                 </div>

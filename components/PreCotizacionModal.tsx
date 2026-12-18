@@ -206,8 +206,11 @@ export default function PreCotizacionModal({ carrito, pedido = false, onCerrar }
           instrucciones={
             pedido
               ? "Llena tus datos y envíalos por WhatsApp: un ejecutivo te cotiza el flete y te manda la liga de pago con el total."
-              : "Llena tus datos, descarga tu pre-cotización y envíala por WhatsApp. ¡Así de fácil!"
+              : "Llena tus datos y envíala por WhatsApp. ¡Así de fácil!"
           }
+          /* Al enviar por WhatsApp la pre-cotización ya viaja con el mensaje; la
+             descarga queda como opción (Carla, 2026-12-17). */
+          instruccionesNota={pedido ? undefined : "(También puedes descargarla si quieres.)"}
         />
 
         <footer className="pc-acciones">
@@ -248,7 +251,7 @@ export default function PreCotizacionModal({ carrito, pedido = false, onCerrar }
               Enviar por WhatsApp a un ejecutivo <span className="ar">→</span>
             </button>
             <button type="button" className="pc-volver" onClick={onCerrar}>
-              Volver a mi proyecto
+              Volver a mi carrito
             </button>
           </div>
         </footer>

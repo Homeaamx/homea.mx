@@ -1376,6 +1376,9 @@ a.pcard { border-bottom: 1px solid var(--border); color: inherit; }
 @media (max-width: 900px) {
   .site-footer .cols.f-cols { gap: 40px; }
   .site-footer .f-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  /* A dos columnas, «Política de devoluciones» y compañía no caben en un renglón:
+     con nowrap empujaban la página hacia la derecha (scroll horizontal en iPhone). */
+  .site-footer .f-links .lnk a { white-space: normal; }
   .site-footer .f-links, .site-footer .cols.f-cols .f-perks { margin-right: 0; }
   .site-footer .f-cols .f-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer .f-cols .f-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2246,7 +2249,7 @@ a.pcard { border-bottom: 1px solid var(--border); color: inherit; }
 .mnav-foot .btn { width: 100%; text-align: center; }
 
 /* Con el cajón abierto la página de atrás no se mueve y el flotante estorba */
-.mnav-lock, .mnav-lock body { overflow: hidden; }
+html.mnav-lock { overflow: hidden; }
 .mnav-lock .wa-float, .mnav-lock .cta-float { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -3383,3 +3386,10 @@ body:has([data-newsletter="ofertas"]) .site-footer:has(> .f-news) { padding-top:
   .soon-card h2 { font-size: 26px; }
   .soon-card .btn { padding-left: 14px; padding-right: 14px; letter-spacing: .14em; }
 }
+
+/* 2026-12-18 (Carla): la línea "Ahorro" (texto y cifra) en rojo oscuro, el de
+   los avisos, en el cajón, /mi-carrito y la pre-cotización (también /cotizacion
+   y /c/<ref>). Sustituye el dorado que llevaba la cifra. */
+.cart-subtotal.proy-ahorro > span,
+.proy-totales .proy-ahorro.cart-subtotal > span,
+[data-mi-proyecto] .sel-aside .proy-totales .proy-ahorro.cart-subtotal > span { color: #8c2f24; }

@@ -544,7 +544,7 @@ export function esOferta(p: ProductoVivo, tc: TipoCambio): boolean {
  * (.pcard-add::after). Lo atiende el mismo .cart-add de CarritoProvider.
  */
 function botonAgregarTarjeta(p: ProductoVivo, precio: PrecioPublico, img: ProductoVivo["imagenes"][number] | undefined): string {
-  return `<button class="cart-add pcard-add" type="button" data-tip="Agregar a Mi Proyecto" aria-label="Agregar a Mi Proyecto" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(p.variantId.split("/").pop() ?? "")}" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${img ? esc(cdn(img.url, 400)) : ""}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>${MAS}</button>`;
+  return `<button class="cart-add pcard-add" type="button" data-tip="Agregar al carrito" aria-label="Agregar al carrito" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(p.variantId.split("/").pop() ?? "")}" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${img ? esc(cdn(img.url, 400)) : ""}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>${MAS}</button>`;
 }
 
 /** Orden por defecto: equipos antes que accesorios; dentro, de mayor a menor precio. */
@@ -1122,7 +1122,7 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
   // Al cerrar, el proyecto va al pago de Shopify si cada pieza cumple la regla
   // (marca + monto + stock); si alguna se cotiza, el proyecto completo se manda
   // como cotización por WhatsApp. La regla se vuelve a evaluar en el servidor.
-  const agregar = `<button class="btn btn-primary cart-add" type="button" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(numericId)}" data-cart-tono="" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${p.imagenes[0] ? esc(cdn(p.imagenes[0].url, 400)) : IMAGEN_RESPALDO.url}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>Agregar a Mi Proyecto</button>`;
+  const agregar = `<button class="btn btn-primary cart-add" type="button" data-cart-sku="${esc(p.sku)}" data-cart-vid="${esc(numericId)}" data-cart-tono="" data-cart-name="${esc(p.titulo)}" data-cart-brand="${esc(p.marca)}" data-cart-spec="${esc(lineaSpec(p).join(" · "))}" data-cart-mxn="${p.mxn}" data-cart-usd="${esc(textoPrecio(precio))}" data-cart-img="${p.imagenes[0] ? esc(cdn(p.imagenes[0].url, 400)) : IMAGEN_RESPALDO.url}" data-cart-href="/producto/${p.slug}"${gasAttr(p)}${incluyeAttr(p)}>Agregar al carrito</button>`;
   let nota: string;
   const minimo = minimoEnvioGratis(p.marca);
   if (decision.accion === "comprar") {
@@ -1151,10 +1151,10 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
       "En stock · IVA incluido · se puede pagar en línea si tu entrega es en la ciudad de Querétaro o en San Miguel de Allende, Gto., o si recoges en nuestra bodega de Querétaro, sin costo de envío. A otro destino, un ejecutivo te cotiza el flete.";
   } else if (decision.motivo === "pausa") {
     // Compra en línea en pausa (Carla, 2026-12-08): mensaje único para todo.
-    nota = `${p.enStock ? "En stock · entrega gratuita en la ciudad de Querétaro y en San Miguel de Allende, Gto. " : ""}Agrégalo a tu proyecto y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;
+    nota = `${p.enStock ? "En stock · entrega gratuita en la ciudad de Querétaro y en San Miguel de Allende, Gto. " : ""}Agrégalo a tu carrito y envíalo a un ejecutivo: te confirma el tiempo de entrega y el costo de envío a tu domicilio, que varían por pieza y destino${precio.moneda === "USD" ? ", y el tipo de cambio vigente" : ""}.`;
   } else {
     nota =
-      "Este producto se cotiza con un ejecutivo: agrégalo a tu proyecto y envíalo por WhatsApp; te confirmamos tipo de cambio, descuento aplicado y tiempo de entrega.";
+      "Este producto se cotiza con un ejecutivo: agrégalo a tu carrito y envíalo por WhatsApp; te confirmamos tipo de cambio, descuento aplicado y tiempo de entrega.";
   }
 
   // Ficha v3 (Carla, 2026-12-10): la cantidad sube junto al precio y la fila
@@ -1165,7 +1165,7 @@ export function ctaHtml(p: ProductoVivo, decision: Decision, precio: PrecioPubli
         ${agregar}
         ${experto ? botonExpertoHtml(p) : ""}
       </div>
-      ${p.gases.length > 1 ? `<p class="note pdp-gas-nota">Disponible en ${p.gases.map((g) => g.nombre.charAt(0).toLowerCase() + g.nombre.slice(1)).join(" o ")}: eliges el gas al agregarlo a tu proyecto.</p>` : ""}
+      ${p.gases.length > 1 ? `<p class="note pdp-gas-nota">Disponible en ${p.gases.map((g) => g.nombre.charAt(0).toLowerCase() + g.nombre.slice(1)).join(" o ")}: eliges el gas al agregarlo a tu carrito.</p>` : ""}
       <p class="note">${nota}</p>`;
 }
 

@@ -56,6 +56,9 @@ interface Props {
    * la nota abajo.
    */
   instrucciones?: string;
+  /** Aclaración en texto normal tras las instrucciones en negritas (p. ej. que la
+   *  descarga es opcional, Carla 2026-12-17). */
+  instruccionesNota?: string;
 }
 
 const num = (n: number) =>
@@ -80,6 +83,7 @@ export default function PreCotizacion({
   cuentas = [],
   enRevision = false,
   instrucciones,
+  instruccionesNota,
 }: Props) {
   const fecha = new Date(fechaIso);
   // En la cotización final manda el borrador vivo (en pesos); en la pre, lo que vio el cliente.
@@ -208,6 +212,7 @@ export default function PreCotizacion({
           </svg>
           <p>
             <strong>{instrucciones}</strong>
+            {instruccionesNota ? <> {instruccionesNota}</> : null}
             {!enRevision && !final ? <> {notaEntrega}</> : null}
           </p>
         </div>
@@ -312,7 +317,7 @@ export default function PreCotizacion({
                 <span className="figures es-precio">{num(t.subtotal)} {t.moneda}</span>
               </div>
               <div className="cart-subtotal proy-ahorro">
-                <span>Ahorro</span>
+                <span>Descuento</span>
                 <span className="figures es-precio">−{num(t.ahorro)} {t.moneda}</span>
               </div>
               <div className="cart-subtotal">
@@ -339,7 +344,7 @@ export default function PreCotizacion({
             </div>
             {final.ahorro > 0 ? (
               <div className="cart-subtotal proy-ahorro">
-                <span>Ahorro</span>
+                <span>Descuento</span>
                 <span className="figures es-precio">−{num(final.ahorro)} MXN</span>
               </div>
             ) : null}

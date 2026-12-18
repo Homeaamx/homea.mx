@@ -79,7 +79,7 @@ function textoBloqueo(carrito: Carrito): string | null {
     case "moneda-incoherente":
       return "**Precio por confirmar:** una pieza en dólares no tiene su **precio en pesos al día**. Un especialista te confirma el total.";
     case "tienda-con-password":
-      return "El **pago en línea está en preparación**. Cierra tu proyecto con **un especialista por WhatsApp**.";
+      return "El **pago en línea está en preparación**. Cierra tu compra con **un especialista por WhatsApp**.";
     default:
       return null;
   }
@@ -158,9 +158,10 @@ export function notasDelProyecto(carrito: Carrito): string[] {
   return ["Tu **tiempo estimado de entrega** puede variar de acuerdo a los productos seleccionados."];
 }
 
-/** "73,910.00 MXN": sin signo de pesos, como en la pre-cotización (Carla, 2026-12-17). */
+/** "$73,910.00 MXN": con signo de pesos (Carla, 2026-12-18; antes iba sin él,
+ *  como en la pre-cotización). El ahorro se escribe "−$119,881.78 MXN". */
 const cifra = (d: Dinero) =>
-  `${new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(d.monto)} ${d.moneda}`;
+  `$${new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(d.monto)} ${d.moneda}`;
 
 const Precio = ({ d, pendiente }: { d: Dinero; pendiente: boolean }) => (
   <span className={`figures es-precio${pendiente ? " is-pendiente" : ""}`}>{cifra(d)}</span>
@@ -193,30 +194,34 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
           <Precio d={carrito.subtotalLista} pendiente={ocupado} />
         </div>
         <div className="cart-subtotal proy-ahorro">
-          <span>Ahorro</span>
+          <span>Descuento</span>
           <span className={`figures es-precio${ocupado ? " is-pendiente" : ""}`}>−{cifra(carrito.ahorro)}</span>
         </div>
         <div className="cart-subtotal">
           <span>IVA (16 %)</span>
           <Precio d={carrito.ivaEstimado} pendiente={ocupado} />
         </div>
-        <div className="cart-subtotal proy-total">
-          <span>{dolares ? "Total estimado · IVA incl." : "Total en pesos · IVA incl."}</span>
-          <span className={`cart-subtotal-num figures es-precio${ocupado ? " is-pendiente" : ""}`}>
-            {cifra(carrito.totalEstimado)}
-          </span>
-        </div>
-        {/* Las piezas en dólares se suman en pesos: aquí se dice con qué tipo de
-            cambio (el FIX con el que Shopify tiene escritos los pesos), para que
-            el salto USD → MXN sea trazable (2026-10-09). */}
-        {dolares && carrito.tipoCambio ? (
-          <div className="cart-subtotal proy-tc">
-            <span>Tipo de cambio aplicado</span>
-            <span className="figures">
-              1 USD = {new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(carrito.tipoCambio)} MXN
+        {/* Recuadro del total (propuesta C, Carla 2026-12-18): el total con IVA
+            y, en su pie, el tipo de cambio con el que se calculó. */}
+        <div className="proy-total-caja">
+          <div className="cart-subtotal proy-total">
+            <span>{dolares ? "Total estimado · IVA incl." : "Total en pesos · IVA incl."}</span>
+            <span className={`cart-subtotal-num figures es-precio${ocupado ? " is-pendiente" : ""}`}>
+              {cifra(carrito.totalEstimado)}
             </span>
           </div>
-        ) : null}
+          {/* Las piezas en dólares se suman en pesos: aquí se dice con qué tipo de
+              cambio (el FIX con el que Shopify tiene escritos los pesos), para que
+              el salto USD → MXN sea trazable (2026-10-09). */}
+          {dolares && carrito.tipoCambio ? (
+            <div className="cart-subtotal proy-tc">
+              <span>Tipo de cambio aplicado</span>
+              <span className="figures">
+                1 USD = {new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(carrito.tipoCambio)} MXN
+              </span>
+            </div>
+          ) : null}
+        </div>
       </div>
 
       {notas.length ? (

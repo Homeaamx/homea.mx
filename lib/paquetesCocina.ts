@@ -271,7 +271,7 @@ function panelHtml(pq: PaqueteVivo, i: number, cuantos: number): string {
       </div>
       <div class="pqc-pie">
         <div class="pqc-ctas">
-          ${items.length ? `<button type="button" class="btn btn-primary cart-add-all" data-cart-items="${esc(JSON.stringify(items))}" data-track="paquete_a_proyecto" data-label="${json.slug}" aria-label="Agregar el paquete completo a Mi proyecto">Agregar a Mi proyecto</button>` : ""}
+          ${items.length ? `<button type="button" class="btn btn-primary cart-add-all" data-cart-items="${esc(JSON.stringify(items))}" data-track="paquete_a_proyecto" data-label="${json.slug}" aria-label="Agregar el paquete completo al carrito">Agregar al carrito</button>` : ""}
           ${marcas.map((m) => `<a class="btn btn-ghost" href="/marcas/${m.slug}" data-track="paquete_ver_marca" data-label="${m.slug}">Ver productos ${esc(m.nombre)}</a>`).join("\n          ")}
         </div>
         ${faltan || nota ? `<div class="pqc-notas">${faltan}${nota ? `<p class="pqc-note">${esc(nota)}</p>` : ""}</div>` : ""}

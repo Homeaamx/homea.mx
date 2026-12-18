@@ -1453,6 +1453,9 @@ a.pcard { border-bottom: 1px solid var(--border); color: inherit; }
 @media (max-width: 900px) {
   .site-footer .cols.f-cols { gap: 40px; }
   .site-footer .f-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  /* A dos columnas, «Política de devoluciones» y compañía no caben en un renglón:
+     con nowrap empujaban la página hacia la derecha (scroll horizontal en iPhone). */
+  .site-footer .f-links .lnk a { white-space: normal; }
   .site-footer .f-links, .site-footer .cols.f-cols .f-perks { margin-right: 0; }
   .site-footer .f-cols .f-perks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer .f-cols .f-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2463,7 +2466,10 @@ a.pcard { border-bottom: 1px solid var(--border); color: inherit; }
 .mnav-foot .btn { width: 100%; text-align: center; }
 
 /* Con el cajón abierto la página de atrás no se mueve y el flotante estorba */
-.mnav-lock, .mnav-lock body { overflow: hidden; }
+/* Solo en <html> (2026-12-17): con overflow:hidden también en <body>, el body se
+   vuelve contenedor de scroll, la barra sticky se pega a él y salta a su lugar
+   original (arriba de la página); el hueco sobre el cajón dejaba ver el fondo. */
+html.mnav-lock { overflow: hidden; }
 .mnav-lock .wa-float, .mnav-lock .cta-float { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5960,3 +5966,139 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
 .pdp-faq-sec { padding: 56px 0 96px; }
 .pdp-faq-sec .sec-head h2 { font-size: clamp(30px, 3.2vw, 44px); }
 .pdp-faq-sec .faq { margin-top: 24px; max-width: 880px; }
+
+/* ---------- 2026-12-17: galería de la ficha en móvil y tablet (Carla) ----------
+   En iPhone no se veían las flechas ni avanzaba la foto. Flechas negras sobre la
+   foto, a prueba de Safari: sin apariencia nativa del botón, trazo en negro fijo
+   (no currentColor) y por encima de la foto con capa propia. La foto aísla su
+   mezcla multiply (WebKit la pintaba encima de los botones hermanos); el fondo
+   greige de .main hace que se vea igual. Deslizar con el dedo cambia de foto
+   (public/catalogo.js); pan-y deja el scroll vertical al navegador. */
+.pdp-stage .main { isolation: isolate; }
+.pdp--v2 .pdp-nav { -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
+@media (max-width: 1080px) {
+  .pdp-stage { touch-action: pan-y; }
+  .pdp-stage .main { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  .pdp-stage #pdp-img { will-change: transform; }
+  .pdp-stage #pdp-img.is-arrastre { transition: none; }
+  .pdp--v2 .pdp-nav { z-index: 3; width: 40px; height: 40px; background: rgba(255, 255, 255, .92); color: var(--homea-black);
+    transform: translate3d(0, -50%, 0); }
+  .pdp--v2 .pdp-nav:hover, .pdp--v2 .pdp-nav:focus-visible { background: #fff; }
+  .pdp--v2 .pdp-nav svg { width: 20px; height: 20px; stroke: var(--homea-black); stroke-width: 2.2; }
+  .pdp--v2 .pdp-prev { left: 10px; }
+  .pdp--v2 .pdp-next { right: 10px; }
+}
+
+/* 2026-12-17: en móvil y tablet la página nunca se desplaza de lado (Carla). Red de
+   seguridad por si otro elemento se sale del ancho: clip (no hidden) para no volver
+   a <body> contenedor de scroll, que rompería la barra sticky. */
+@media (max-width: 1080px) {
+  html, body { overflow-x: clip; }
+}
+
+/* 2026-12-17: barra de /wishlist en móvil (Carla: "está todo en desorden"). La
+   barra del catálogo es una rejilla de 2 columnas en ≤640 y los desplegables
+   (Tipo de producto · Marca · Precio) quedaban apretados en la primera, con
+   "Mostrar 50" a su lado y el orden suelto abajo. Ahora: total → los tres
+   desplegables a todo lo ancho, uno por renglón → "Mostrar" y "Orden" lado a lado. */
+@media (max-width: 640px) {
+  .plp .wl-toolbar .filters.filters--top { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: stretch;
+    gap: 0; min-width: 0; margin: 0 0 6px; border-top: 1px solid var(--border); }
+  .wl-toolbar .filters--top > .fdrop { border-bottom: 1px solid var(--border); }
+  .wl-toolbar .filters--top > .fdrop > .fdrop-sum { display: flex; width: 100%; justify-content: space-between; padding: 14px 2px; }
+  .wl-toolbar .filters--top > .fdrop > .fdrop-sum h6 { min-width: 0; font-size: 11px; }
+  .wl-toolbar .filters--top > .fdrop[open] > .fdrop-panel { margin: 0 0 14px; padding: 14px 16px; }
+  .wl-toolbar .filters--top .fdrop-panel .fopts { grid-template-columns: minmax(0, 1fr); }
+  .wl-toolbar .filters--top .fdrop-done { width: 100%; }
+  .wl-toolbar .filters--top > .wl-reset { align-self: flex-start; margin-top: 12px; }
+}
+
+/* 2026-12-18 (Carla): la línea "Ahorro" (texto y cifra) en rojo oscuro, el de
+   los avisos, en el cajón, /mi-carrito y la pre-cotización (también /cotizacion
+   y /c/<ref>). Sustituye el dorado que llevaba la cifra. */
+.cart-subtotal.proy-ahorro > span,
+.proy-totales .proy-ahorro.cart-subtotal > span,
+[data-mi-proyecto] .sel-aside .proy-totales .proy-ahorro.cart-subtotal > span { color: #8c2f24; }
+
+/* ===== Resumen de Mi carrito · propuesta C (Carla, 2026-12-18) =====
+   Orden: "Resumen del pedido" → subtotal, ahorro, IVA → recuadro del total
+   (total con IVA y, en su pie, el tipo de cambio aplicado) → notas → botón.
+   En /mi-carrito el panel es blanco y mide lo que su contenido (sin el alto de
+   pantalla que dejaba espacios vacíos). El recuadro también va en el cajón. */
+.proy-totales .proy-total-caja { margin-top: 10px; border: 1px solid var(--homea-black); background: #fff; }
+.proy-totales .proy-total-caja .proy-total { display: block; margin: 0; padding: 14px 16px 13px; border-top: 0; }
+.proy-totales .proy-total-caja .proy-total span:first-child { display: block; color: var(--fg); }
+.proy-totales .proy-total-caja .proy-total .cart-subtotal-num { display: block; margin-top: 6px; font-size: 22px; font-weight: 700; line-height: 1.05; }
+.proy-totales .proy-total-caja .proy-tc { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding: 9px 16px; background: var(--homea-n050); border-top: 1px solid var(--border); }
+.proy-totales .proy-total-caja .proy-tc span:first-child { white-space: nowrap; }
+.proy-totales .proy-total-caja .proy-tc span:last-child { color: var(--fg); }
+
+[data-mi-proyecto] .sel-aside { background: #fff; min-height: 0; }
+[data-mi-proyecto] .sel-aside .proy-totales { margin-bottom: 0; padding-bottom: 0; }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja { margin-top: 14px; }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-total { margin: 0; padding: 18px 20px 16px; }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-total .cart-subtotal-num { margin: 8px 0 0; font-size: 32px; text-align: left; }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc { padding: 11px 20px; flex-wrap: nowrap; }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc span:last-child { margin-left: 0; font-size: 13.5px; color: var(--fg); }
+[data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc span:first-child { font-size: 10.5px; letter-spacing: .1em; }
+[data-mi-proyecto] .sel-aside .proy-notas { margin: 16px 0 0; }
+[data-mi-proyecto] .sel-aside .cart-checkout { margin-top: 16px; }
+@media (max-width: 640px) {
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-total { padding: 16px 16px 14px; }
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-total .cart-subtotal-num { font-size: 28px; }
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc { padding: 10px 16px; }
+  .proy-totales .proy-total-caja .proy-tc span:first-child { letter-spacing: .1em; }
+  /* Si no cabe en un renglón, el valor baja alineado a la derecha. */
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc { flex-wrap: wrap; row-gap: 2px; }
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-tc span:last-child { margin-left: auto; }
+}
+@media (max-width: 900px) {
+  /* La columna única nunca se ensancha más que la pantalla por un renglón largo. */
+  [data-mi-proyecto] .sel-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 2026-12-18 (Carla): "Ahorro" pasa a llamarse "Descuento" (carrito, cajón y
+   pre-cotización) y su renglón lleva el fondo rojo del recuadro de los avisos
+   (#C0412F), más claro: 6 % en vez de 9 %. El texto sigue en rojo oscuro. */
+.proy-totales .cart-subtotal.proy-ahorro { background: rgba(192, 65, 47, .06); margin-left: -10px; margin-right: -10px; padding: 7px 10px; }
+
+/* 2026-12-18 (Carla): "Resumen del pedido" en negritas y las cifras de subtotal, descuento
+   e IVA en negritas (página /mi-carrito y cajón; la pre-cotización no cambia). */
+.sel-aside-h { font-weight: 600; }  /* todo el título en negritas, también "del pedido" (Carla, 2026-12-18) */
+.proy-cierre .proy-totales > .cart-subtotal > span:last-child { font-weight: 600; }
+
+/* 2026-12-18 (Carla): aviso "Antes de continuar" con dos caminos de entrega:
+   "Selecciona la opción que aplique" entre el recuadro rojo y los botones, y el
+   texto de los botones del aviso más grueso (700). */
+.aviso-cierre-elige { margin: 22px 0 0; font-size: 16px; font-weight: 600; line-height: 1.4; color: var(--homea-black); }
+.aviso-cierre-elige + .aviso-cierre-acciones { margin-top: 12px; }
+.aviso-cierre .aviso-cierre-boton { font-weight: 700; font-size: 14px; letter-spacing: .16em; padding-top: 19px; padding-bottom: 19px; }  /* texto más grande: 11 → 14 px (Carla, 2026-12-18) */
+@media (max-width: 640px) {
+  .aviso-cierre-elige { margin-top: 18px; font-size: 15px; }
+  .aviso-cierre .aviso-cierre-boton { font-size: 13px; letter-spacing: .12em; padding-top: 16px; padding-bottom: 16px; }
+}
+
+/* 2026-12-18 (Carla): pre-cotización y cotizaciones (modal, /cotizacion y
+   /c/<ref>): todo el texto a 14 px, salvo el anuncio rojo (.pc-aviso), que se
+   queda como estaba, las condiciones comerciales (.pc-clausulas) a 12 px y lo
+   que ya era más grande (total, encabezados de caja). `.pc.pc` sube el peso del
+   selector para ganarle a las reglas sueltas de cada pieza. */
+.pc.pc :is(p, span, td, th, li, strong, b, em, i, small, h2, h3, h4, label, a, dt, dd, div, input, select, textarea):not(.pc-aviso, .pc-aviso *, .pc-clausulas, .pc-clausulas *, .cart-subtotal-num, .cart-subtotal-num *, .pc-caja-t) { font-size: 14px; }
+.pc.pc .pc-estado, .pc.pc .pc-entrega { font-size: 14px !important; }
+.pc.pc .pc-clausulas, .pc.pc .pc-clausulas * { font-size: 12px; }
+/* Con 14 px: en la pre-cotización el renglón de Descuento no sale de su caja y
+   todos los renglones de totales llevan el mismo margen interior, para que
+   "Descuento" quede alineado con los demás; la caja de totales es más ancha para
+   que el total quepa en un renglón; el encabezado de la tabla tiene columnas un
+   poco más anchas y puede partirse en dos renglones en vez de encimarse. */
+.pc .pc-tot.proy-totales { width: min(470px, 100%); }
+.pc .pc-tot.proy-totales .cart-subtotal.proy-ahorro { margin-left: 0; margin-right: 0; }
+.pc .pc-tot.proy-totales > .cart-subtotal, .pc .pc-tot.proy-totales > .pc-tot-t { padding-left: 10px; padding-right: 10px; }
+.pc .pc-tot.proy-totales .cart-subtotal-num { white-space: nowrap; }
+.pc .pc-tabla th { letter-spacing: .04em; white-space: normal; line-height: 1.25; vertical-align: bottom; }
+.pc .pc-tabla th:first-child { width: 104px; }
+.pc .pc-tabla th:nth-child(2) { width: 130px; }
+.pc .pc-tabla th:nth-child(4), .pc .pc-tabla th:nth-child(5), .pc .pc-tabla th:nth-child(6) { width: 112px; }
+@media (max-width: 640px) {
+  .pc .pc-tot.proy-totales .cart-subtotal > span:first-child, .pc .pc-tot.proy-totales .pc-tot-t { letter-spacing: .06em; }
+}

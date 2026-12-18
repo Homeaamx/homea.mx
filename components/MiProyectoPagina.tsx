@@ -46,18 +46,18 @@ export default function MiProyectoPagina() {
           <div className="crumbs">
             <a href="/">Inicio</a>
             <span className="sep">·</span>
-            <span>Mi proyecto</span>
+            <span>Mi carrito</span>
           </div>
           <div className="eyebrow">
-            Mi proyecto · <span className="figures">{cargado ? `${n} ${n === 1 ? "pieza" : "piezas"}` : "…"}</span>
+            Mi carrito · <span className="figures">{cargado ? `${n} ${n === 1 ? "pieza" : "piezas"}` : "…"}</span>
           </div>
           <h1 className="wlp-title">
-            Tu <i>proyecto</i>.
+            Tu <i>carrito</i>.
           </h1>
           <p className="sub">
             {COMPRA_DIRECTA_ACTIVA || (lineas.length > 0 && carrito?.modo === "checkout")
-              ? "Reúne aquí todas las piezas de tu proyecto. Las disponibles para compra en línea se pagan directo; si alguna se cotiza, el proyecto completo se envía a un ejecutivo con tu pre-cotización."
-              : "Reúne aquí todas las piezas de tu proyecto y envíalo a un ejecutivo con tu pre-cotización: te confirma tiempos de entrega, costo de envío y, si hay piezas en dólares, el tipo de cambio."}
+              ? "Reúne aquí todas tus piezas. Las disponibles para compra en línea se pagan directo; si alguna se cotiza, tu carrito completo se envía a un ejecutivo con tu pre-cotización."
+              : "Reúne aquí todas tus piezas y envía tu carrito a un ejecutivo con tu pre-cotización: te confirma tiempos de entrega, costo de envío y, si hay piezas en dólares, el tipo de cambio."}
           </p>
         </div>
       </header>
@@ -66,13 +66,13 @@ export default function MiProyectoPagina() {
         <div className="container">
           {!cargado ? (
             <p className="mp-cargando" aria-busy="true">
-              Cargando tu proyecto…
+              Cargando tu carrito…
             </p>
           ) : vacio ? (
             <div className="wlp-vacio">
-              <p>Tu proyecto está vacío.</p>
+              <p>Tu carrito está vacío.</p>
               <p className="sub">
-                Agrega piezas desde el catálogo con «Agregar a mi proyecto», o pasa las de tu wishlist de una vez.
+                Agrega piezas desde el catálogo con «Agregar al carrito», o pasa las de tu wishlist de una vez.
               </p>
               <a className="arrow-link" href="/wishlist">
                 Ver mi wishlist <span className="ln" />
@@ -183,7 +183,7 @@ export default function MiProyectoPagina() {
               </div>
 
               {carrito ? (
-                <aside className="sel-aside" aria-label="Resumen de tu proyecto">
+                <aside className="sel-aside" aria-label="Resumen de tu carrito">
                   <h3>
                     {pagoLocal ? (
                       // Se puede pagar con entrega en Querétaro o San Miguel (Carla, 2026-12-17).
@@ -207,9 +207,9 @@ export default function MiProyectoPagina() {
                   {pagoLocal ? null : (
                   <p className="sel-aside-sub">
                     {carrito && proyectoEnPausa(carrito)
-                      ? "Tu proyecto completo se envía a un ejecutivo de ventas con tu pre-cotización para confirmarte el total."
+                      ? "Tu carrito completo se envía a un ejecutivo de ventas con tu pre-cotización para confirmarte el total."
                       : seCotiza
-                      ? "Una o más piezas deben revisarse detenidamente, así que el proyecto completo se envía a un ejecutivo de ventas con tu pre-cotización."
+                      ? "Una o más piezas deben revisarse detenidamente, así que tu carrito completo se envía a un ejecutivo de ventas con tu pre-cotización."
                       : tcVencido
                         ? "Tus piezas en dólares necesitan el tipo de cambio de hoy. Un ejecutivo te lo confirma para que puedas completar tu compra."
                         : "Todas las piezas se pueden pagar en línea. Envío y facturación se confirman al pagar."}

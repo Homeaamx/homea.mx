@@ -9,7 +9,7 @@ export const revalidate = 86400;
 export const metadata: Metadata = {
   title: "Wishlist",
   description:
-    "Las piezas que guardaste en tu wishlist HOMEA: fíltralas por marca y tipo, agrégalas a tu proyecto o cotízalas por WhatsApp.",
+    "Las piezas que guardaste en tu wishlist HOMEA: fíltralas por marca y tipo, agrégalas a tu carrito o cotízalas por WhatsApp.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/wishlist" },
 };

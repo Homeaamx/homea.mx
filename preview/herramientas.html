@@ -721,7 +721,7 @@ html.pqv-abierto { overflow: hidden; }
   <div class="sec-head reveal">
     <div class="eyebrow eyebrow-bright">Paquetes de cocina · 01</div>
     <h2>¿Qué marca se ajusta mejor a tu <i>presupuesto</i>?</h2>
-    <p class="sub" style="color:var(--dark-fg-muted)">Selecciona la marca que te interesa y conoce el precio de su paquete aproximado. Filtra por gama, selecciona cualquier producto para conocer detalles, agrégalo a tu proyecto o compártelo con un ejecutivo para resolver dudas.</p>
+    <p class="sub" style="color:var(--dark-fg-muted)">Selecciona la marca que te interesa y conoce el precio de su paquete aproximado. Filtra por gama, selecciona cualquier producto para conocer detalles, agrégalo a tu carrito o compártelo con un ejecutivo para resolver dudas.</p>
   </div>
   <div class="pqc-controls reveal">
     <div class="pqc-chips" role="group" aria-label="Filtrar paquetes por gama">
@@ -1379,7 +1379,7 @@ html.pqv-abierto { overflow: hidden; }
         '<p class="pqv-iva">IVA incluido</p>' +
         (d.desc ? '<p class="pqv-d">' + esc(d.desc) + "</p>" : "") +
         '<div class="pqv-ctas">' +
-          '<button type="button" class="btn btn-primary cart-add" data-pqv-agregar data-cart-sku="' + esc(d.sku) + '" data-cart-vid="' + esc(d.vid) + '" data-cart-tono="" data-cart-name="' + esc(d.nombre) + '" data-cart-brand="' + esc(d.marca) + '"' + (d.extra || "") + ' data-track="paquete_pieza_a_proyecto" data-label="' + esc(d.sku) + '">Agregar a Mi proyecto</button>' +
+          '<button type="button" class="btn btn-primary cart-add" data-pqv-agregar data-cart-sku="' + esc(d.sku) + '" data-cart-vid="' + esc(d.vid) + '" data-cart-tono="" data-cart-name="' + esc(d.nombre) + '" data-cart-brand="' + esc(d.marca) + '"' + (d.extra || "") + ' data-track="paquete_pieza_a_proyecto" data-label="' + esc(d.sku) + '">Agregar al carrito</button>' +
           '<a class="btn btn-ghost" href="' + esc(d.href) + '" data-pqv-ir data-track="paquete_ver_producto" data-label="' + esc(d.sku) + '">Ver producto completo</a>' +
         "</div>" +
         '<a class="pqv-wa" href="' + esc(d.wa) + '" target="_blank" rel="noopener" data-track="whatsapp_click" data-label="wa_paquete_pieza">Preguntar a un ejecutivo</a>' +

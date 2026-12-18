@@ -65,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <style>{`.mq-chip,.brandtile,.cat-media,.ss-bg{background-image:var(--lazy-bg)}`}</style>
         </noscript>
         <div className="site-chrome" dangerouslySetInnerHTML={{ __html: navConTipoCambio }} />
-        {/* El proveedor del carrito envuelve <main>: /mi-proyecto lee "Mi proyecto" por contexto. */}
+        {/* El proveedor del carrito envuelve <main>: /mi-carrito lee "Mi carrito" por contexto. */}
         <CarritoProvider>
           <main>{children}</main>
         </CarritoProvider>
@@ -90,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {/* Filtro de tipo del riel de subcat.1 (?tipo=…) y su scroll lento. */}
         <Script src="/tipos.js?v=6" strategy="afterInteractive" />
         {/* Filtros, orden y galería del catálogo vivo de Shopify (lib/shopify/htmlCatalogo.ts). */}
-        <Script src="/catalogo.js?v=41" strategy="afterInteractive" />
+        <Script src="/catalogo.js?v=44" strategy="afterInteractive" />
         {/* Microsoft Clarity (mapas de calor y grabaciones de sesión), proyecto
             zmjg5zc8kh — Carla, 2026-12-01. Respeta el aviso de cookies: si el
             visitante eligió "Solo necesarias", Clarity sigue midiendo sin cookies

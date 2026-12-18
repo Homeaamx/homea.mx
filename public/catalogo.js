@@ -351,7 +351,7 @@
      se empieza de cero al entrar desde el menú, el cajón o el pie (enlaces fuera
      de <main>), como antes. */
   var CLAVE_F = "homea:filtros:";
-  var TIENDA = /^\/(productos|producto|marcas|ofertas|wishlist|mi-proyecto|cotizacion|c)(\/|$)/;
+  var TIENDA = /^\/(productos|producto|marcas|ofertas|wishlist|mi-carrito|cotizacion|c)(\/|$)/;
   var restaurando = false;
 
   function claveFiltros(plp) {
@@ -845,7 +845,8 @@
       /* Ficha v2: la quinta miniatura ("+N") abre la galería ampliada con todas. */
       /* Después de este clic: si no, el cierre del lightbox (otro listener del
          mismo clic) lo cerraría al instante. */
-      if (mini.hasAttribute("data-pdp-mas")) setTimeout(lbAbrir, 0);
+      /* Con flechas o con el dedo se sigue recorriendo foto por foto (2026-12-17). */
+      if (mini.hasAttribute("data-pdp-mas") && !pasoDeGaleria) setTimeout(lbAbrir, 0);
       return;
     }
 
@@ -916,8 +917,48 @@
     var thumbs = Array.prototype.slice.call(document.querySelectorAll(".pdp-thumb"));
     if (thumbs.length < 2) return;
     var i = thumbs.findIndex(function (b) { return b.classList.contains("is-active"); });
-    thumbs[(Math.max(0, i) + dir + thumbs.length) % thumbs.length].click();
+    pasoDeGaleria = true;
+    try { thumbs[(Math.max(0, i) + dir + thumbs.length) % thumbs.length].click(); } finally { pasoDeGaleria = false; }
   }
+  var pasoDeGaleria = false;
+  /* Deslizar la foto con el dedo (móvil y tablet, Carla 2026-12-17): la foto
+     sigue al dedo y, pasado el umbral, cambia a la siguiente o a la anterior.
+     El gesto vertical se deja al navegador (touch-action: pan-y en .pdp-stage). */
+  var arrastre = null, swipeHasta = 0;
+  document.addEventListener("touchstart", function (e) {
+    arrastre = null;
+    if (e.touches.length !== 1 || !e.target.closest) return;
+    var main = e.target.closest(".pdp-stage .main");
+    if (!main || document.querySelectorAll(".pdp-thumb").length < 2) return;
+    var t0 = e.touches[0];
+    arrastre = { x: t0.clientX, y: t0.clientY, dx: 0, eje: null, img: document.getElementById("pdp-img"), ancho: main.clientWidth };
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!arrastre || !arrastre.img || e.touches.length !== 1) return;
+    var t0 = e.touches[0], dx = t0.clientX - arrastre.x, dy = t0.clientY - arrastre.y;
+    if (!arrastre.eje) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      arrastre.eje = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    }
+    if (arrastre.eje !== "x") return;
+    arrastre.dx = dx;
+    arrastre.img.classList.add("is-arrastre");
+    arrastre.img.style.transform = "translate3d(" + Math.round(dx * 0.6) + "px,0,0)";
+  }, { passive: true });
+  function soltarArrastre(cambiar) {
+    var a = arrastre;
+    arrastre = null;
+    if (!a || a.eje !== "x" || !a.img) return;
+    var img = a.img;
+    img.classList.remove("is-arrastre");
+    img.style.transition = "transform .2s ease, opacity .18s ease";
+    img.style.transform = "";
+    setTimeout(function () { img.style.transition = ""; }, 240);
+    swipeHasta = Date.now() + 500;
+    if (cambiar && Math.abs(a.dx) > Math.min(50, a.ancho * 0.12)) cambiarFoto(a.dx < 0 ? 1 : -1);
+  }
+  document.addEventListener("touchend", function () { soltarArrastre(true); });
+  document.addEventListener("touchcancel", function () { soltarArrastre(false); });
   var precargadas = false;
   function precargarGaleria() {
     var thumbs = document.querySelectorAll(".pdp-thumb");
@@ -990,7 +1031,13 @@
     if (t.closest(".wl-heart")) return;
     var flecha = t.closest("[data-pdp-prev], [data-pdp-next]");
     if (flecha) { e.preventDefault(); cambiarFoto(flecha.hasAttribute("data-pdp-prev") ? -1 : 1); return; }
-    if (t.closest("[data-pdp-zoom]")) { e.preventDefault(); lbAbrir(); return; }
+    if (t.closest("[data-pdp-zoom]")) {
+      e.preventDefault();
+      /* Un deslizamiento no abre el zoom (algunos navegadores mandan el clic al soltar). */
+      if (Date.now() < swipeHasta) return;
+      lbAbrir();
+      return;
+    }
     if (!lb || lb.hidden) return;
     if (t.closest("[data-lb-prev]")) { lbIdx = (lbIdx - 1 + lbFotos.length) % lbFotos.length; lbPintar(); return; }
     if (t.closest("[data-lb-next]")) { lbIdx = (lbIdx + 1) % lbFotos.length; lbPintar(); return; }

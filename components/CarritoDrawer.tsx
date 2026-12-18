@@ -78,7 +78,7 @@ export default function CarritoDrawer({
         className={`wl-drawer cart-drawer proy-drawer${abierto ? " open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Mi proyecto"
+        aria-label="Mi carrito"
         hidden={!abierto}
         inert={!abierto}
       >
@@ -86,9 +86,9 @@ export default function CarritoDrawer({
           <div>
             {/* El título lleva a la página /mi-proyecto (hover con subrayado-flecha). */}
             <h3 className="wl-title">
-              <a className="proy-titulo-link" href="/mi-proyecto" onClick={onCerrar} aria-label="Ir a mi proyecto">
+              <a className="proy-titulo-link" href="/mi-carrito" onClick={onCerrar} aria-label="Ir a mi carrito">
                 <span className="proy-titulo-txt">
-                  Tu <i>proyecto</i>.
+                  Tu <i>carrito</i>.
                 </span>
                 <span className="ln" />
                 <span className="ar">→</span>
@@ -103,11 +103,11 @@ export default function CarritoDrawer({
         <div className="wl-list" role="list" aria-busy={ocupado}>
           {vacio ? (
             <div className="wl-empty">
-              <p>Tu proyecto está vacío.</p>
+              <p>Tu carrito está vacío.</p>
               <p className="wl-empty-sub">
                 {COMPRA_DIRECTA_ACTIVA
-                  ? "Agrega piezas desde el catálogo. Las que cumplen la regla de compra se pagan en línea; si alguna se cotiza, el proyecto completo va a un especialista por WhatsApp."
-                  : "Agrega piezas desde el catálogo y envía tu proyecto a un ejecutivo: te confirma tiempos de entrega, costo de envío y el total."}
+                  ? "Agrega piezas desde el catálogo. Las que cumplen la regla de compra se pagan en línea; si alguna se cotiza, tu carrito completo va a un especialista por WhatsApp."
+                  : "Agrega piezas desde el catálogo y envía tu carrito a un ejecutivo: te confirma tiempos de entrega, costo de envío y el total."}
               </p>
             </div>
           ) : (

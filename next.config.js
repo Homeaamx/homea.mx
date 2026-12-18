@@ -64,6 +64,7 @@ const nextConfig = {
       "/b2b.html": "/proyectos",
       "/nosotros.html": "/nosotros",
       "/contacto.html": "/contacto",
+      "/mi-proyecto.html": "/mi-carrito",
       "/herramientas.html": "/herramientas",
       "/garantias-instalacion.html": "/garantias-instalacion",
       "/guias.html": "/guias",
@@ -206,7 +207,12 @@ const nextConfig = {
       { source: "/guias/exterior/alberca/:tipo/:handle", destination: "/guias/exterior/:tipo/:handle" },
     ];
 
+    // "Mi proyecto" pasó a llamarse "Mi carrito" para que quede claro que se
+    // puede comprar en línea (Carla, 2026-12-18). La dirección vieja redirige.
+    const carritoMovido = [{ source: "/mi-proyecto", destination: "/mi-carrito" }];
+
     return [
+      ...carritoMovido.map((r) => ({ ...r, statusCode: 301 })),
       ...guiasMovidas.map((r) => ({ ...r, statusCode: 301 })),
       ...Object.entries(marcasEliminadas).map(([source, destination]) => ({
         source,

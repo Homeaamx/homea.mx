@@ -4,7 +4,7 @@
 // al pulsar "Pagar" (con o sin piezas en dólares) y al pulsar "Enviar listado a un
 // ejecutivo". Va al centro, con el fondo oscuro, en rojo oscuro y con el triángulo
 // de alerta. El botón principal sigue el camino que el cliente eligió (checkout de
-// Shopify o pre-cotización); "Volver a mi proyecto" o Escape lo cierran sin salir.
+// Shopify o pre-cotización); "Volver a mi carrito" o Escape lo cierran sin salir.
 //
 // Se monta en <body> con un portal: el cajón lateral tiene transform y un
 // position: fixed adentro quedaría atrapado en él.
@@ -124,7 +124,7 @@ const AVISOS: Record<TipoAviso, TextoAviso> = {
   // Pagar con el tipo de cambio de un día anterior (Carla, 2026-11-05): no se paga, va al ejecutivo.
   "tc-vencido": {
     texto:
-      "Uno o más de tus productos tienen **precio en dólares** y se debe **consultar el tipo de cambio del día de hoy** para poder proceder al pago. Enviaremos tu proyecto a **un ejecutivo** para que te proporcione la información completa de tu producto, los **tiempos de entrega estimados** y **el tipo de cambio vigente**, y así evitar cualquier imprevisto.",
+      "Uno o más de tus productos tienen **precio en dólares** y se debe **consultar el tipo de cambio del día de hoy** para poder proceder al pago. Enviaremos tu carrito a **un ejecutivo** para que te proporcione la información completa de tu producto, los **tiempos de entrega estimados** y **el tipo de cambio vigente**, y así evitar cualquier imprevisto.",
     boton: "Continuar con pre-cotización",
   },
   cotizacion: {
@@ -141,7 +141,7 @@ const AVISOS: Record<TipoAviso, TextoAviso> = {
  */
 function avisoEnPausa(dolares: boolean, e?: EntregaProyecto): TextoAviso {
   return {
-    texto: "Tu proyecto se enviará a **un ejecutivo de ventas**, que te confirma:",
+    texto: "Tu carrito se enviará a **un ejecutivo de ventas**, que te confirma:",
     vinetas: [
       "**Tiempo de entrega:** varía según cada pieza y su disponibilidad.",
       "**Costo de envío:** Enviamos a todo México. **Entrega gratuita** únicamente en las ciudades de **Querétaro y San Miguel de Allende**. Para otros destinos, el envío se cotiza por separado. También puedes **recoger sin costo** en nuestra bodega de Querétaro.",
@@ -341,6 +341,8 @@ export default function AvisoCierre({
         {!local && aviso.pie ? (
           <p className="aviso-cierre-pie">{aviso.pie}</p>
         ) : null}
+        {/* Dos caminos de entrega: se pide elegir uno (Carla, 2026-12-18). */}
+        {local ? <p className="aviso-cierre-elige">Selecciona la opción que aplique</p> : null}
         <div className="aviso-cierre-acciones">
           {local ? (
             // Carla, 2026-12-17: arriba pagar con entrega en Querétaro o San Miguel (flete $0);
@@ -373,7 +375,7 @@ export default function AvisoCierre({
               </button>
             ) : null}
             <button type="button" className="cart-aviso-link" onClick={onCerrar}>
-              Volver a mi proyecto
+              Volver a mi carrito
             </button>
           </div>
         </div>

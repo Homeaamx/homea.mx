@@ -43,7 +43,7 @@ const LINK_MAP: Record<string, string> = {
   "guias.html": "/guias",
   "ofertas.html": "/ofertas",
   "wishlist.html": "/wishlist",
-  "mi-proyecto.html": "/mi-proyecto",
+  "mi-carrito.html": "/mi-carrito",
   // No hay índice /productos todavía → cae a la home.
   "coleccion.html": "/",
 };
