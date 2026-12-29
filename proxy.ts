@@ -136,6 +136,16 @@ export function proxy(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
   const ruta = normalizar(pathname, searchParams);
 
+  // /Marcas de OXATIS → /marcas (Carla, 2026-12-29). No va en next.config.js porque ahí
+  // las rutas no distinguen mayúsculas y /marcas se redirigiría a sí misma.
+  if (/^\/marcas(\/|$)/i.test(pathname)) {
+    const minusculas = pathname.toLowerCase();
+    if (minusculas === pathname) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = minusculas;
+    return NextResponse.redirect(url, 301);
+  }
+
   let destino = ruta in rutas ? destinos[rutas[ruta]] : undefined;
   if (!destino && (/-c\d+x\d+$/.test(ruta) || ruta.startsWith("/es/product/")))
     destino = porPalabraClave(ruta);
@@ -164,6 +174,8 @@ export const config = {
     // PDFs viejos y versión móvil de OXATIS.
     "/:dir(files|Files|FILES)/:rest*",
     "/:dir(mobile|Mobile|MOBILE)/:rest*",
+    // /Marcas con mayúsculas.
+    "/:marcas(Marcas|MARCAS)/:rest*",
     // Páginas .asp / .htm / .html de OXATIS (las .html del preview ya las atrapa next.config).
     "/:pagina((?:.*)\\.(?:asp|ASP|htm|HTM|html|HTML))",
   ],

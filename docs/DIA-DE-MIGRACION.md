@@ -136,7 +136,7 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 
 ## B. El día, en este orden
 
-1. **Conectar `checkout.homea.mx` a Shopify** *(juntos)*:
+1. ✅ **Hecho 2026-12-29** — **Conectar `checkout.homea.mx` a Shopify** *(juntos)*:
    1. Shopify → Configuración → Dominios → **Conectar dominio existente** → `checkout.homea.mx`.
    2. GoDaddy → DNS de homea.mx → agregar **CNAME** `checkout` → `shops.myshopify.com`.
    3. Esperar a que Shopify lo marque conectado y con SSL (de minutos a 1 h).
