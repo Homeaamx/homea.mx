@@ -12,10 +12,10 @@
 #     cp scripts/hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
 
 SRC="/Users/carlaarteaga/Desktop/Homea Landing Page Oficial/"
-# OJO: la ruta de ~/Library/CloudStorage cambia cuando OneDrive vuelve a enlazar la
-# cuenta (OneDrive-Homea → OneDrive-Homea 2 → OneDrive-Homea) y se cuelga al
-# listarla. Se usa la carpeta real del cliente en Group Containers (2026-09-22).
-DST="/Users/carlaarteaga/Library/Group Containers/UBF8T346G9.OneDriveSyncClientSuite/OneDrive-Homea 2.noindex/OneDrive-Homea 2/HOMEA/PAGINA WEB/LANDING PAGE 2026 HTML/"
+# Ruta de Finder (2026-12-16): macOS bloqueó la de Group Containers ("Operation not
+# permitted"). Si OneDrive vuelve a enlazar la cuenta, el nombre puede cambiar
+# (OneDrive-Homea ↔ OneDrive-Homea 2) y el respaldo avisa que no encontró la carpeta.
+DST="/Users/carlaarteaga/Library/CloudStorage/OneDrive-Homea 2/HOMEA/PAGINA WEB/LANDING PAGE 2026 HTML/"
 
 # Errores del último respaldo (2026-11-11: antes se perdían y no se sabía por qué falló).
 LOG="$(git rev-parse --git-dir)/respaldo-onedrive.log"
@@ -30,10 +30,17 @@ respaldar() {
   # Se excluyen dependencias y artefactos de compilación: son regenerables, pesan
   # más que el proyecto entero (.next rondaba los 39 MB de 111 MB) y obligaban a
   # OneDrive a re-sincronizar miles de archivos en cada push.
-  # --delete-excluded borra del destino lo que antes sí se copiaba y ya no aplica.
+  # Carpeta compartida (Carla, 2026-12-16): sin archivos de trabajo de proveedores ni
+  # inventarios (.carga, Excel, import). Sin --delete-excluded: los 8 Excel del catálogo
+  # que solo viven en el respaldo se conservan.
+  # "ALAMOS QRO." se llama "ALAMOS QRO_" en OneDrive (no admite punto final) y "baños.webp"
+  # cambia de codificación: los dos se copiaron a mano y rsync no los toca.
   # -W: copia archivos completos sin leer los del destino. En OneDrive muchos están
   # "solo en la nube" y leerlos para comparar se cuelga (mmap: Operation timed out).
-  rsync -a -W --delete --delete-excluded \
+  rsync -a -W --delete \
+    --exclude='.carga/' --exclude='*.xlsx' --exclude='*.xls' --exclude='*.xlsm' \
+    --exclude='catalogo-shopify/import/' --exclude='.claude/settings.local.json' \
+    --exclude='PROYECTOS/ALAMOS QRO?/' --exclude='HEROS-CATEGORIAS/ba*os.webp' \
     --exclude='.git/' \
     --exclude='.next/' \
     --exclude='node_modules/' \
@@ -41,7 +48,7 @@ respaldar() {
     --exclude='*.tsbuildinfo' \
     --exclude='.DS_Store' \
     --exclude='.next-check/' \
-    --exclude='.env*.local' \
+    --exclude='.env*.local' --exclude='.env' \
     --exclude='.env.shopify' \
     "$SRC" "$DST" 2> "$LOG"
   codigo=$?
