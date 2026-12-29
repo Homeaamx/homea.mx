@@ -152,8 +152,8 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
    - `NEXT_PUBLIC_SITE_URL` = `https://www.homea.mx`.
    - Redesplegar.
 3. **Abrir la tienda** *(Carla)*: Shopify → Tienda online → Preferencias → **quitar la
-   contraseña**, y publicar el tema de redirección del paso A6. Luego `CHECKOUT_ABIERTO=1` en
-   Vercel y redesplegar. Sin la contraseña fuera, el pago termina en `/password`.
+   contraseña**, y publicar el tema de redirección del paso A6. Luego `CHECKOUT_ABIERTO=1` y
+   `VENTA_ABIERTA=1` en Vercel y redesplegar (`BLOQUEO-DE-VENTA.md`). Sin la contraseña fuera, el pago termina en `/password`.
 4. **Cambiar el DNS del sitio** *(Carla, Claude al lado)*: en GoDaddy, **solo** estos dos,
    con los valores exactos que muestra Vercel:
    - `www` → **CNAME** al valor de Vercel (suele ser `cname.vercel-dns.com`).

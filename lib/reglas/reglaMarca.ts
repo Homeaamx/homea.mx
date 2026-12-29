@@ -21,7 +21,7 @@
 // usa la regla vieja de moneda; migrarla es un pendiente del plan (§4.5).
 
 import reglas from "@/data/reglas-compra.json";
-import { COMPRA_DIRECTA_ACTIVA } from "@/lib/flags";
+import { COMPRA_DIRECTA_ACTIVA, SKUS_PAGO_DE_PRUEBA, VENTA_BLOQUEADA } from "@/lib/flags";
 
 export type Accion = "comprar" | "cotizar";
 
@@ -91,6 +91,12 @@ export function decidirCompra({
   precioMxnConIva: number;
   enStock: boolean;
 }): Decision {
+  // Candado general (Carla, 2026-12-29): solo se paga la pieza de la compra de prueba.
+  if (VENTA_BLOQUEADA) {
+    return sku && SKUS_PAGO_DE_PRUEBA.includes(sku)
+      ? { accion: "comprar", motivo: "general" }
+      : { accion: "cotizar", motivo: "pausa" };
+  }
   // Grupo Mabe y Kele (Carla, 2026-12-14): bajo pedido se paga en línea, sin tope de monto.
   // En stock sigue la regla general: hoy en pausa, se cotiza (Carla, 2026-12-15).
   if (marcaCompraLibre(vendor) && !enStock) return { accion: "comprar", motivo: "libre" };

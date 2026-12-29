@@ -40,6 +40,27 @@ export const PLP_READY = false;
 export const COMPRA_DIRECTA_ACTIVA = false;
 
 /**
+ * VENTA_BLOQUEADA — candado general de la venta en línea (Carla, 2026-12-29).
+ *
+ * Mientras se hacen las pruebas de publicación NINGÚN producto se paga en línea,
+ * tampoco el grupo Mabe, Kele ni lo que está en stock: todo sale como
+ * pre-cotización a un ejecutivo. Va antes que cualquier otra regla
+ * (`decidirCompra` y `cerrarProyecto`); las reglas quedan intactas.
+ *
+ * Está bloqueada salvo que exista `VENTA_ABIERTA=1`. Para probar el pago en una
+ * sola máquina se pone en su `.env.local`; para reabrir la venta, en Vercel
+ * (Production) y se vuelve a publicar. Detalle: docs/BLOQUEO-DE-VENTA.md.
+ */
+export const VENTA_BLOQUEADA = process.env.VENTA_ABIERTA !== "1";
+
+/**
+ * Única pieza que se paga en línea con la venta bloqueada: la de la compra real con la
+ * que se revisan cobro y comisiones (Carla, 2026-12-29: la más barata en dólares).
+ * Una sola unidad y sola en el carrito; con otra pieza, todo se cotiza. Vacío = ninguna.
+ */
+export const SKUS_PAGO_DE_PRUEBA: readonly string[] = ["7005865"];
+
+/**
  * CHECKOUT_ABIERTO — ¿la tienda `homeashop.mx` ya NO tiene contraseña?
  *
  * Mientras esté en `false`, el botón "Finalizar compra" se muestra deshabilitado con

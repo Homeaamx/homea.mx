@@ -17,6 +17,7 @@
 // "solo cotizar") y el tag `comprable-online`.
 
 import { productoPorSku } from "@/lib/catalogo";
+import { SKUS_PAGO_DE_PRUEBA, VENTA_BLOQUEADA } from "@/lib/flags";
 import type { Carrito } from "@/lib/shopify/tipos";
 import { whatsappHref } from "@/lib/whatsapp";
 
@@ -27,6 +28,11 @@ import { whatsappHref } from "@/lib/whatsapp";
  * solo pasan las marcas de `compraLibre` (grupo Mabe, Carla 2026-12-14).
  */
 export function cerrarProyecto(carrito: Carrito): Carrito {
+  // Candado general (Carla, 2026-12-29): sin liga de pago, salvo una sola unidad de la
+  // pieza de prueba y nada más en el carrito.
+  const esPrueba =
+    carrito.lineas.length === 1 && carrito.lineas[0].cantidad === 1 && SKUS_PAGO_DE_PRUEBA.includes(carrito.lineas[0].sku);
+  if (VENTA_BLOQUEADA && !esPrueba) return { ...carrito, modo: "cotizacion", checkoutUrl: null, checkoutLocal: null };
   const seCotiza = carrito.modo === "cotizacion" || carrito.lineas.some((l) => l.decision.accion === "cotizar");
   const modo = seCotiza ? "cotizacion" : "checkout";
   return {

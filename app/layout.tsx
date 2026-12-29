@@ -3,7 +3,7 @@ import Script from "next/script";
 import "@/styles/tokens-v2.css";
 import "@/styles/theme.css";
 import "@/styles/guias.css";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { CHECKOUT_DOMAIN, SITE_NAME, SITE_URL } from "@/lib/site";
 import { getChrome } from "@/lib/preview";
 import { inyectarTipoCambio, obtenerTipoCambio } from "@/lib/tipoCambio";
 import BuscadorOverlay from "@/components/BuscadorOverlay";
@@ -15,6 +15,7 @@ import { mensajeAsesoria } from "@/lib/whatsapp";
 import NavActive from "@/components/NavActive";
 import HomeNavSticky from "@/components/HomeNavSticky";
 import PreviewRouter from "@/components/PreviewRouter";
+import MedicionVelocidad from "@/components/MedicionVelocidad";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -77,7 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             el PÚBLICO de Storefront: Shopify lo pide en el navegador para
             registrar el consentimiento. */}
         <AvisoCookies
-          tienda={process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN ?? ""}
+          tienda={CHECKOUT_DOMAIN}
           token={process.env.SHOPIFY_STOREFRONT_API_TOKEN ?? ""}
         />
         <NavActive />
@@ -242,6 +243,8 @@ document,'script','https://connect.facebook.net/en_US/fbevents.js');
   }, true);
 })();
 `}</Script>
+        {/* Vercel Speed Insights (Core Web Vitals de visitas reales), sin datos de la URL. */}
+        <MedicionVelocidad />
       </body>
     </html>
   );
