@@ -5,13 +5,10 @@ import { armarPartida } from "@/lib/cotizacionServidor";
 import {
   datosDeQuery,
   folioDe,
-  mensajeCotizacion,
   parsearPartidas,
   serializarPartidas,
   type PartidaCotizacion,
 } from "@/lib/cotizacion";
-import { origenPublico } from "@/lib/origen";
-import { whatsappHref } from "@/lib/whatsapp";
 
 import BotonImprimir from "./BotonImprimir";
 
@@ -23,7 +20,8 @@ import BotonImprimir from "./BotonImprimir";
 //
 // Desde 2026-10-12 el modal guarda cada envío como pedido borrador y manda la
 // liga /c/<ref> (app/c/[ref]). Esta página queda para las ligas ya enviadas y
-// como respaldo si Shopify no responde al guardar.
+// como respaldo si Shopify no responde al guardar. Sin botón de WhatsApp (Carla,
+// 2026-12-30): el listado ya se envió, solo se imprime o se guarda en PDF.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -42,24 +40,16 @@ export default async function CotizacionPage(props: { searchParams: Promise<Reco
   const datos = datosDeQuery(uno);
   const hoy = new Date();
   const folio = folioDe(p, hoy);
-  const url = `${await origenPublico()}/cotizacion?${new URLSearchParams(
-    Object.entries(sp).flatMap(([k, v]) => (typeof v === "string" ? [[k, v] as [string, string]] : [])),
-  ).toString()}`;
 
   const partidas: PartidaCotizacion[] = (await Promise.all(refs.map((r) => armarPartida(r.sku, r.cantidad, r.tono)))).filter(
     (x) => x !== null,
   );
-  // Mismo texto que manda el modal de "Mi proyecto" (lib/cotizacion.ts).
-  const wa = whatsappHref(mensajeCotizacion(url));
 
   return (
     <div className="cot-page">
       <div className="cot-hoja">
         <PreCotizacion folio={folio} fechaIso={hoy.toISOString()} partidas={partidas} datos={datos} />
         <footer className="cot-acciones no-print">
-          <a className="btn btn-primary" href={wa} target="_blank" rel="noopener" data-track="whatsapp_click" data-label="cotizacion_enviar">
-            Enviar a un ejecutivo por WhatsApp <span className="ar">→</span>
-          </a>
           <BotonImprimir />
         </footer>
       </div>
