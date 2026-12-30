@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   },
   description:
     "Distribuidor autorizado de electrodomésticos premium y equipamiento de alta gama. Showroom en Querétaro, entregas en todo México.",
-  icons: { icon: "/favicon.png" },
+  icons: { icon: "/favicon.png", apple: "/apple-touch-icon.png" },
   // Valor por defecto para compartir (WhatsApp, Facebook). Una página que defina su
   // propio openGraph lo reemplaza completo.
   openGraph: { siteName: SITE_NAME, locale: "es_MX", type: "website" },

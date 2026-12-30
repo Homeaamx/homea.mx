@@ -31,6 +31,8 @@ function normalizar(pathname: string, params: URLSearchParams): string {
   } catch {
     // %-encoding inválido: se usa tal cual.
   }
+  // Enlaces copiados de resultados de Google: "/tarja-…-c2x37425862&sa=U".
+  ruta = ruta.replace(/&[a-z]+=.*$/, "");
   if (ruta.startsWith("/mobile/")) ruta = ruta.slice("/mobile".length);
   if (ruta.length > 1) ruta = ruta.replace(/\/+$/, "");
   if (ruta.endsWith(".asp")) {
@@ -76,6 +78,7 @@ function marcaEn(nombre: string): string | undefined {
   return (
     MARCAS.find((m) => conGuiones.includes("-" + m + "-")) ??
     Object.keys(ALIAS).find((a) => conGuiones.includes("-" + a + "-"))?.replace(/.+/, (a) => ALIAS[a]) ??
+    Object.keys(ALIAS).find((a) => pegado.includes(a))?.replace(/.+/, (a) => ALIAS[a]) ??
     MARCAS.find((m) => m.replace(/-/g, "").length >= 4 && pegado.includes(m.replace(/-/g, "")))
   );
 }
@@ -83,16 +86,48 @@ function marcaEn(nombre: string): string | undefined {
 /** Cómo aparece la marca en los nombres de OXATIS cuando no coincide con su slug. */
 const ALIAS: Record<string, string> = { kele: "kele-master-sinks", profile: "ge-profile" };
 
+/** PDFs viejos que se reconocen por el nombre y no son de una marca vigente
+ *  (404 reales vistos en Vercel el 2026-12-30). */
+const PDFS: [RegExp, string][] = [
+  [/muebles/, "410"],
+  [/instalacion/, "/servicio-post-venta"],
+  [/minisplit/, "/guias/aire-acondicionado/guia-de-compra/guia-compra-minisplits"],
+  [/chimenea|etanol/, "/productos/chimeneas-y-calentadores"],
+  [/u-line/, "/productos/cocina-y-bar/refrigeracion"],
+  [/asko/, "/productos/cocina-y-bar/lavavajillas"],
+  [/grohe/, "/productos/banos"],
+];
+
+/** Categorías viejas que quedaron sin familia en el mapa. */
+const CATEGORIAS: [RegExp, string][] = [
+  [/^\/(jardn|palapas|palmeras)-/, "410"],
+  [/^\/(novedades|otros)-c\d/, "/"],
+  [/^\/accesorios-y-complementos-c\d/, "/productos/exterior/asadores-y-hornos"],
+  [/^\/(profesionales|sin-extraible)-c\d/, "/productos/cocina-y-bar"],
+];
+
 /** Respaldo para URLs de OXATIS posteriores al inventario de junio (Search
  *  Console sep–dic 2026, Carla 2026-12-04): landings de promoción → /ofertas
  *  (su regla para promociones), búsquedas → inicio, PDFs y fichas → la página de
  *  su marca cuando el nombre la trae. Lo que no encaja sigue en 404. */
 function respaldo(ruta: string): string | undefined {
+  const categoria = CATEGORIAS.find(([patron]) => patron.test(ruta));
+  if (categoria) return categoria[1];
   if (ruta.startsWith("/pbcpplayer.asp")) return "/ofertas";
-  if (ruta.startsWith("/pbsearch.asp")) return "/";
+  // Carrito y pago de OXATIS (/PBSCPaymentForm.asp?SCReferer=confirm, reportado por un
+  // cliente el 2026-12-30) → carrito nuevo. PBSCCatalog y PBSCBrands son el catálogo y
+  // las marcas (ya van en el mapa, que se consulta antes).
+  if (/^\/pb(sc(?!catalog|brands)|shoppingcart|abscart)[a-z]*\.asp/.test(ruta)) return "/mi-carrito";
+  // Cualquier otra página de sistema de OXATIS (búsqueda, cuenta, pedidos, …) → inicio.
+  if (/^\/([pm]b[a-z]+|sitemap)\.asp/.test(ruta)) return "/";
   if (ruta.startsWith("/files/") && ruta.endsWith(".pdf")) {
-    const m = marcaEn(ruta.slice(ruta.lastIndexOf("/") + 1, -4));
-    return m ? `/marcas/${m}` : undefined;
+    const nombre = ruta.slice(ruta.lastIndexOf("/") + 1, -4);
+    const regla = PDFS.find(([patron]) => patron.test(nombre));
+    if (regla) return regla[1];
+    const m = marcaEn(nombre);
+    // Sin marca en el nombre (casi todos son números) se manda a /marcas:
+    // quien abre un PDF viejo de HOMEA buscaba una lista de precios o un catálogo.
+    return m ? `/marcas/${m}` : "/marcas";
   }
   if (/-c\d+x\d+$/.test(ruta) || ruta.startsWith("/es/product/")) {
     const m = marcaEn(ruta.replace(/^\/(es\/product\/)?/, "").replace(/-c\d+x\d+$/, ""));
@@ -149,7 +184,15 @@ export function proxy(request: NextRequest) {
   let destino = ruta in rutas ? destinos[rutas[ruta]] : undefined;
   if (!destino && (/-c\d+x\d+$/.test(ruta) || ruta.startsWith("/es/product/")))
     destino = porPalabraClave(ruta);
+  // Categorías del formato más viejo (/es/list/category/hornos-electricos, /tags/…).
+  if (!destino && /^\/(es\/list|tags)\//.test(ruta))
+    destino = porPalabraClave("/" + ruta.slice(ruta.lastIndexOf("/") + 1)) ?? "/productos/cocina-y-bar";
   if (!destino) destino = respaldo(ruta);
+  // Fotos de producto de OXATIS → la foto vigente del mismo modelo (Google Images).
+  if (!destino && /^\/files\/\d+\/img\/.+\.(jpe?g|png|gif|webp)$/.test(ruta)) {
+    const archivo = encodeURIComponent(ruta.slice(ruta.lastIndexOf("/") + 1));
+    return NextResponse.rewrite(new URL(`/api/foto-oxatis/${archivo}`, request.url));
+  }
   if (!destino) return NextResponse.next(); // → 404 normal del sitio
   if (destino === BAJA) return lineaDadaDeBaja();
 
@@ -169,8 +212,13 @@ export const config = {
     // Fichas y categorías: /<slug>-c102x3177452, /<slug>-c2x19221770, …
     "/:slug((?:.*)-[cC]\\d+[xX]\\d+)",
     "/:slug((?:.*)-[cC]\\d+[xX]\\d+)/",
+    // Las mismas con basura de Google pegada: …-c2x37425862&sa=U.
+    "/:slug((?:.*)-[cC]\\d+[xX]\\d+&.*)",
     // Fichas del formato más viejo: /es/product/<slug>.
     "/es/product/:rest*",
+    // Categorías del formato más viejo.
+    "/es/list/:rest*",
+    "/tags/:rest*",
     // PDFs viejos y versión móvil de OXATIS.
     "/:dir(files|Files|FILES)/:rest*",
     "/:dir(mobile|Mobile|MOBILE)/:rest*",

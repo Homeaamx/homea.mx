@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  // No anunciar la tecnología del sitio (quita X-Powered-By).
+  poweredByHeader: false,
   // Solo desarrollo: abrir `next dev` desde el iPhone u otro equipo de la misma
   // red (http://<IP de la Mac>:3000). Sin esto Next responde 403 a su propio JS
   // cuando el origen no es localhost y el sitio queda sin menús ni botones.
@@ -26,6 +28,19 @@ const nextConfig = {
   // decenas de viajes de ida y vuelta antes de ver la página completa.
   async headers() {
     return [
+      {
+        // Encabezados de protección en todas las respuestas (2026-12-30). La CSP solo
+        // limita quién puede meter el sitio en un marco, <base> y <object>: no toca
+        // scripts ni formularios, para no romper Google, Meta, Clarity ni Shopify.
+        source: "/:ruta*",
+        headers: [
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'; base-uri 'self'; object-src 'none'" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
       {
         // El mismo despliegue responde en *.vercel.app (homeawebsite.vercel.app y
         // las vistas previas): esas copias no se indexan, para que no compitan con
@@ -211,7 +226,34 @@ const nextConfig = {
     // puede comprar en línea (Carla, 2026-12-18). La dirección vieja redirige.
     const carritoMovido = [{ source: "/mi-proyecto", destination: "/mi-carrito" }];
 
+    // Direcciones cortas que la gente (y los buscadores) escriben y que no existen
+    // como página: 404 reales vistos en Vercel el 2026-12-30.
+    const direccionesCortas = {
+      "/productos": "/productos/cocina-y-bar",
+      "/catalogo": "/productos/cocina-y-bar",
+      "/tienda": "/productos/cocina-y-bar",
+      // Dirección que muestran los anuncios de Google (es solo texto, pero se teclea).
+      "/expertos/:resto*": "/productos/cocina-y-bar",
+      "/productos/refrigeradores": R,
+      "/productos/campanas": C,
+      "/productos/parrillas": P,
+      "/productos/centros-de-bebida": RF,
+      "/buscar": "/",
+      "/busqueda": "/",
+      "/search": "/",
+      "/resultados": "/",
+      "/home": "/",
+      "/es/index": "/",
+      "/garantias": "/garantias-instalacion",
+      "/listas-de-precios": "/marcas",
+    };
+
     return [
+      ...Object.entries(direccionesCortas).map(([source, destination]) => ({
+        source,
+        destination,
+        statusCode: 301,
+      })),
       ...carritoMovido.map((r) => ({ ...r, statusCode: 301 })),
       ...guiasMovidas.map((r) => ({ ...r, statusCode: 301 })),
       ...Object.entries(marcasEliminadas).map(([source, destination]) => ({

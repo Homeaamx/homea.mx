@@ -194,6 +194,11 @@ La función de "URL redirects" de Shopify **no sirve aquí**: solo aplica a un d
 
 ---
 
+**Fotos de producto de OXATIS (2026-12-30).** `/Files/<n>/Img/….jpg` no está en el mapa: `proxy.ts` las reescribe a
+`app/api/foto-oxatis/[archivo]`, que lee el modelo del nombre del archivo, lo busca en vivo en Shopify y responde 301 a su
+foto vigente (`lib/shopify/fotoOxatis.ts`). Solo con modelo exacto; logos, ambientes y productos que ya no se venden siguen
+en 404 a propósito. Prueba con las 500 fotos más pedidas: 182 redirigen, 318 en 404.
+
 ## 7. Verificación y monitoreo (post-launch)
 
 - [ ] **Crawl** de TODAS las URLs viejas (Screaming Frog) → confirmar que cada una da **301 → 200 en un solo salto** (sin cadenas, sin 404).

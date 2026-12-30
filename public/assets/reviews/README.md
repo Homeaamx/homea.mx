@@ -23,3 +23,8 @@ automáticamente la inicial del nombre (no se rompe nada).
 | Arturo Muñoz Pérez       | arturo-munoz-perez.webp          |
 
 > Si subes .jpg en vez de .webp, avísame y ajusto las rutas en el código.
+
+**Sin foto (2026-12-30):** Mauricio Kuri, Arq. Aniceto Orantes, Arturo Muñoz Pérez y
+Jorge Pedrero muestran su inicial. Se quitó su `<img>` de `preview/home.html` porque
+pedía un archivo que no existe (404 en cada visita). Al subir la foto, volver a poner
+el `<img>` igual que el de los demás reseñantes.

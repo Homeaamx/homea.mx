@@ -60,8 +60,8 @@ export async function generateStaticParams(): Promise<Params[]> {
 const skuDeSlug = (slug: string) => slug.toUpperCase();
 
 /** Un slug válido es un modelo: letras, números, guiones y puntos (Pitt Cooking:
- *  52.01.04.112). Lo demás ni se consulta. */
-const slugValido = (slug: string) => /^[a-z0-9][a-z0-9.-]{2,39}$/.test(slug);
+ *  52.01.04.112), desde 2 caracteres (accesorios "BO", "TH"…). Lo demás ni se consulta. */
+const slugValido = (slug: string) => /^[a-z0-9][a-z0-9.-]{1,39}$/.test(slug);
 
 /** El gancho de una línea de la ficha; sirve de descripción en metadatos y JSON-LD. */
 function ganchoDeFicha(file: string): string | null {
