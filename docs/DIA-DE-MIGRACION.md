@@ -154,13 +154,13 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 3. **Abrir la tienda** *(Carla)*: Shopify → Tienda online → Preferencias → **quitar la
    contraseña**, y publicar el tema de redirección del paso A6. Luego `CHECKOUT_ABIERTO=1` y
    `VENTA_ABIERTA=1` en Vercel y redesplegar (`BLOQUEO-DE-VENTA.md`). Sin la contraseña fuera, el pago termina en `/password`.
-4. **Cambiar el DNS del sitio** *(Carla, Claude al lado)*: en GoDaddy, **solo** estos dos,
+4. ✅ **Hecho 2026-12-29, 18:26** (valores en la sección C) — **Cambiar el DNS del sitio** *(Carla, Claude al lado)*: en GoDaddy, **solo** estos dos,
    con los valores exactos que muestra Vercel:
    - `www` → **CNAME** al valor de Vercel (suele ser `cname.vercel-dns.com`).
    - `@` → **A** a la IP de Vercel (suele ser `76.76.21.21`).
 
    **No tocar:** MX y TXT del correo, `promociones`, `checkout`, ni ningún otro subdominio.
-5. **Vercel** *(Claude)*: `www.homea.mx` como dominio principal y `homea.mx` redirigiendo a
+5. ✅ **Hecho 2026-12-29** — **Vercel** *(Claude)*: `www.homea.mx` como dominio principal y `homea.mx` redirigiendo a
    www. Esperar el certificado SSL (minutos).
 6. **Comprobar el sitio** *(Claude, primera hora)*:
    - `https://www.homea.mx` abre el sitio nuevo, sin `X-Robots-Tag: noindex`. Ese encabezado
@@ -192,7 +192,17 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 ## C. Si algo sale mal
 
 - **El sitio no abre o falla algo grave:** en GoDaddy, regresar `@` y `www` a los valores de
-  la captura del paso A8. Con el TTL en 600 s, OXATIS vuelve en unos 10 minutos.
+  OXATIS de esta tabla. Con el TTL en 600 s, OXATIS vuelve en unos 10 minutos.
+
+  | Tipo | Nombre | Valor viejo (OXATIS) | Valor nuevo (Vercel, desde 2026-12-29) | TTL |
+  |---|---|---|---|---|
+  | CNAME | `www` | `www.oxatis-cf.com` | `1b94a864470dfe50.vercel-dns-017.com` | 600 s |
+  | A | `@` | `91.224.162.14` | `216.150.1.1` | 600 s |
+  | A (segundo) | `@` | no existía: **borrarlo** al regresar | `216.150.16.1` | 600 s |
+
+  Ningún otro registro cambia al regresar (correo, TXT, `checkout`, `promociones`, `smeg`).
+  GoDaddy pide un código por SMS al guardar. Solo funciona mientras la cuenta de OXATIS siga
+  activa.
 - **Falla solo el pago:** el sitio puede seguir en Vercel. Se apaga `CHECKOUT_ABIERTO` y todo
   se cierra por WhatsApp mientras se arregla.
 - **Falla la medición:** no es motivo para regresar. Se corrige en el código y se redespliega.
