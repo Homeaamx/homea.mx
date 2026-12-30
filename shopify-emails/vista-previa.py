@@ -40,7 +40,8 @@ def filtrar(e, c):
         elif n == "date": 
             d = datetime.now() if v == "now" else datetime.fromtimestamp(int(v)) if str(v).isdigit() else datetime.fromisoformat(v)
             v = str(int(d.timestamp())) if a == "%s" else d.strftime(a)
-        elif n == "plus": v = int(v) + a
+        elif n == "plus": v = int(v or 0) + int(a or 0)
+        elif n == "minus": v = int(v or 0) - int(a or 0)
         elif n == "downcase": v = str(v).lower()
         elif n == "url_encode": v = quote(str(v), safe="")
         elif n == "slice": v = str(v)[a:a + (args[1] if len(args) > 1 else 1)]
@@ -132,17 +133,21 @@ def pedido(piezas, ciudad, estado, cp, atributos, pendiente=False):
 
 CASOS = {
     "1-bajo-pedido": pedido([ESTUFA, TARJA], "Guadalajara", "Jalisco", "44100", {}),
-    "2-flete-por-cotizar": pedido([ESTUFA], "Monterrey", "Nuevo León", "64000", {"Flete": "por cotizar"}),
+    "2-puede-aplicar-flete": pedido([ESTUFA], "Monterrey", "Nuevo León", "64000", {"Flete": "por cotizar"}),
     "3-entrega-local": pedido([ESTUFA], "Querétaro", "Querétaro", "76000", {"Entrega": "local"}),
     "4-pago-pendiente": pedido([ESTUFA], "Guadalajara", "Jalisco", "44100", {}, True),
 }
 
-def borrador(piezas, flete=None, mensaje="", envio=None):
-    """Pedido preliminar; `flete` = artículo personalizado que agrega el ejecutivo."""
+def borrador(piezas, flete=None, mensaje="", envio=None, descuento=0):
+    """Pedido preliminar; `flete` = artículo personalizado que agrega el ejecutivo; `descuento` = a todo el pedido."""
     lineas = list(piezas)
     if flete:
         lineas.insert(0, {"title": flete[0], "quantity": 1, "final_line_price": flete[1], "properties": []})
     d = pedido(lineas, "Monterrey", "Nuevo León", "64000", {})
+    if descuento:
+        sub = d["subtotal_price"] - descuento; iva = round(sub * .16)
+        d.update(subtotal_price=sub, tax_price=iva, total_price=sub + iva, discount_applications=[
+            {"target_selection": "all", "target_type": "line_item", "total_allocated_amount": descuento}])
     return {**d, "name": "#D101", "invoice_url": "#", "custom_message": mensaje,
             "shipping_method": {"title": envio} if envio else None}
 
@@ -154,12 +159,21 @@ FACTURAS = {
                             "Te comparto tu pedido con el flete a Monterrey ya incluido. Quedo al pendiente de cualquier duda."),
     "2-envio-sin-costo": borrador([ESTUFA, TARJA], envio="Envío a domicilio"),
     "3-envio-por-confirmar": borrador([ESTUFA]),
+    "4-varias-piezas-y-descuento": borrador([{**ESTUFA, "quantity": 2, "final_line_price": 819400 * 2}, TARJA], envio="Envío a domicilio", descuento=100000),
 }
+
+def cuadra(d):
+    """Los renglones deben dar el total que enseña el correo; si no, la vista previa engaña."""
+    desc = sum(x["total_allocated_amount"] for x in d.get("discount_applications", []))
+    suma = sum(l["final_line_price"] for l in d["line_items"]) - desc + d["shipping_price"] + d["tax_price"]
+    assert suma == d["total_price"], (d["name"], suma, d["total_price"])
+
 
 if __name__ == "__main__":
     for plantilla, prefijo, casos in [("confirmacion-de-pedido", "confirmacion", CASOS),
                                       ("factura-de-pedido-preliminar", "factura", FACTURAS)]:
         nodos, _, _ = analizar(TOK.split((AQUI / f"{plantilla}.liquid").read_text()))
         for nombre, datos in casos.items():
+            cuadra(datos)
             (AQUI / "vista-previa" / f"{prefijo}-{nombre}.html").write_text(pintar(nodos, dict(datos)).strip())
             print(prefijo, nombre, "ok")

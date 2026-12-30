@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Newsreader:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: light only; }
-  body { margin:0; padding:0; background:#ECEAE3; -webkit-text-size-adjust:100%; }
+  /* Sin fondo aquí: al reenviar, Outlook lo repetía detrás de cada texto. Va en la etiqueta body y en cada div. */
+  body { margin:0; padding:0; -webkit-text-size-adjust:100%; }
   table { border-collapse:collapse; border-spacing:0; }
   td { padding:0; }
   img { border:0; display:block; }
@@ -32,43 +33,43 @@
   }
 </style>
 </head>
-<body>
+<body bgcolor="#ECEAE3" style="margin:0;padding:0;background-color:#ECEAE3;">
 <div style="display:none;max-height:0;overflow:hidden;">Pago recibido. Un ejecutivo te contactará para darte los detalles de tu entrega.</div>
-<table role="presentation" width="100%" style="background:#ECEAE3;"><tr><td align="center" style="padding:24px 0;">
-<table role="presentation" width="640" style="width:100%;max-width:640px;background:#FFFFFF;">
+<table bgcolor="#ECEAE3" role="presentation" width="100%" style="background-color:#ECEAE3;"><tr><td align="center" style="padding:24px 0;">
+<table bgcolor="#FFFFFF" role="presentation" width="640" style="width:100%;max-width:640px;background-color:#FFFFFF;">
 
-  <tr><td class="px" align="center" style="background:#F7F3EC;padding:32px 48px 0;">
-    <a href="https://www.homea.mx"><img src="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/homea-premium-logo-negro-cuenta.png?v=1793734016&amp;width=400" width="150" alt="HOMEA Premium" style="width:150px;height:auto;"></a>
+  <tr><td bgcolor="#F7F3EC" class="px" align="center" style="background-color:#F7F3EC;padding:24px 48px 0;">
+    <a href="https://www.homea.mx" style="background-color:#F7F3EC;"><img src="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/homea-premium-logo-negro-cuenta.png?v=1793734016&amp;width=400&amp;height=197&amp;pad_color=F7F3EC" width="150" alt="HOMEA Premium" style="width:150px;height:auto;"></a>
   </td></tr>
 
-  <tr><td class="px" align="center" style="background:#F7F3EC;padding:40px 48px 44px;">
-    <div class="e">Pedido #1001</div>
-    <h1 class="h h1" style="font-size:42px;line-height:1.12;padding:14px 0 16px;">Gracias por <em>tu compra</em></h1>
-    <div class="t" style="max-width:440px;margin:0 auto;">Cliente, recibimos tu pago y tu pedido ya está en manos de nuestro equipo.</div>
-    <table role="presentation" width="260" style="margin:28px auto 0;"><tr><td style="background:#0A0A0A;"><a class="btn" href="#" style="color:#F7F3EC;">Ver mi pedido</a></td></tr></table>
+  <tr><td bgcolor="#F7F3EC" class="px" align="center" style="background-color:#F7F3EC;padding:32px 48px 44px;">
+    <div class="e" style="background-color:#F7F3EC;color:#76603B;">Pedido #1001</div>
+    <h1 class="h h1" style="background-color:#F7F3EC;color:#0A0A0A;font-size:42px;line-height:1.12;padding:14px 0 16px;">Gracias por <em>tu compra</em></h1>
+    <div class="t" style="background-color:#F7F3EC;color:#3D372B;max-width:440px;margin:0 auto;">Cliente, recibimos tu pago y tu pedido ya está en manos de nuestro equipo.</div>
+    <table role="presentation" width="260" style="margin:28px auto 0;"><tr><td bgcolor="#0A0A0A" style="background-color:#0A0A0A;"><a class="btn" href="#" style="background-color:#0A0A0A;color:#F7F3EC;">Ver mi pedido</a></td></tr></table>
   </td></tr>
-  <tr><td style="background:#BD9B5E;height:2px;line-height:2px;font-size:0;">&nbsp;</td></tr>
+  <tr><td bgcolor="#BD9B5E" style="background-color:#BD9B5E;height:2px;line-height:2px;font-size:0;">&nbsp;</td></tr>
 
   <tr><td class="px" style="padding:40px 48px 0;">
-    <div class="e">Qué sigue</div>
+    <div class="e" style="background-color:#FFFFFF;color:#76603B;">Qué sigue</div>
     
-    <h2 class="h" style="font-size:25px;line-height:1.25;padding:8px 0 10px;">Te confirmamos <em>tu entrega</em></h2>
-    <div class="t">Un ejecutivo te contacta para darte el <b>tiempo estimado de entrega</b> de tus piezas y resolver cualquier duda.</div>
+    <h2 class="h" style="background-color:#FFFFFF;color:#0A0A0A;font-size:25px;line-height:1.25;padding:8px 0 10px;">Te confirmamos <em>tu entrega</em></h2>
+    <div class="t" style="background-color:#FFFFFF;color:#3D372B;">Un ejecutivo te contacta para darte el <b>tiempo estimado de entrega</b> de tus piezas y resolver cualquier duda.</div>
     
   </td></tr>
 
   <tr><td class="px" style="padding:40px 48px 0;">
-    <div class="e" style="padding-bottom:12px;">Tu pedido</div>
+    <div class="e" style="background-color:#FFFFFF;color:#76603B;padding-bottom:12px;">Tu pedido</div>
     <table role="presentation" width="100%">
       
       <tr><td style="border-top:1px solid #E5DED0;padding:20px 0;">
         <table role="presentation" width="100%"><tr>
           <td class="foto" width="112" valign="top"><img src="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/mabe-ma0c80280ci4-estufa-de-empotre-a-gas-6-quemadores-steam-clean-y-parrillas-iron-cook-1.webp?v=1794042107&width=240" width="112" height="112" alt="Estufa de Empotre a Gas 6 Quemadores Steam Clean y Parrillas Iron Cook Plata Mercury 30&quot; (80 cm)" style="width:112px;height:112px;object-fit:contain;"></td>
           <td class="det" valign="top" style="padding-left:24px;">
-            <div class="s" style="font-weight:600;color:#76603B;">Mabe</div>
-            <div class="t" style="font-weight:500;color:#0A0A0A;line-height:1.5;padding:2px 0 4px;">Estufa de Empotre a Gas 6 Quemadores Steam Clean y Parrillas Iron Cook Plata Mercury 30&quot; (80 cm)</div>
+            <div class="s" style="background-color:#FFFFFF;font-weight:600;color:#76603B;">Mabe</div>
+            <div class="t" style="background-color:#FFFFFF;font-weight:500;color:#0A0A0A;line-height:1.5;padding:2px 0 4px;">Estufa de Empotre a Gas 6 Quemadores Steam Clean y Parrillas Iron Cook Plata Mercury 30&quot; (80 cm)</div>
             
-            <div class="s">Modelo <span class="n" style="font-size:13px;">MA0C80280CI4</span></div>
+            <div class="s" style="background-color:#FFFFFF;color:#6B634F;">Modelo <span class="n" style="font-size:13px;">MA0C80280CI4</span></div>
             
             <table role="presentation" width="100%" style="margin-top:10px;"><tr>
               <td class="s">Cantidad <span class="n" style="font-size:13px;">1</span></td>
@@ -82,11 +83,11 @@
         <table role="presentation" width="100%"><tr>
           <td class="foto" width="112" valign="top"><img src="https://cdn.shopify.com/s/files/1/0688/0788/4860/files/kele-kws0110-gd-paquete-workstation-tarja-cuadra-dorada-de-una-tina-con-mezc-1.webp?v=1795551042&width=240" width="112" height="112" alt="Paquete Workstation: tarja cuadra dorada de una tina con mezcladora y accesorios — Kele Workstation" style="width:112px;height:112px;object-fit:contain;"></td>
           <td class="det" valign="top" style="padding-left:24px;">
-            <div class="s" style="font-weight:600;color:#76603B;">Kele Master Sinks</div>
-            <div class="t" style="font-weight:500;color:#0A0A0A;line-height:1.5;padding:2px 0 4px;">Paquete Workstation: tarja cuadra dorada de una tina con mezcladora y accesorios — Kele Workstation</div>
+            <div class="s" style="background-color:#FFFFFF;font-weight:600;color:#76603B;">Kele Master Sinks</div>
+            <div class="t" style="background-color:#FFFFFF;font-weight:500;color:#0A0A0A;line-height:1.5;padding:2px 0 4px;">Paquete Workstation: tarja cuadra dorada de una tina con mezcladora y accesorios — Kele Workstation</div>
             
-            <div class="s">Modelo <span class="n" style="font-size:13px;">KWS0110-GD</span></div>
-            <div class="s">Accesorios incluidos: Mezcladora, contracanasta (ejemplo)</div>
+            <div class="s" style="background-color:#FFFFFF;color:#6B634F;">Modelo <span class="n" style="font-size:13px;">KWS0110-GD</span></div>
+            <div class="s" style="background-color:#FFFFFF;color:#6B634F;">Accesorios incluidos: Mezcladora, contracanasta (ejemplo)</div>
             <table role="presentation" width="100%" style="margin-top:10px;"><tr>
               <td class="s">Cantidad <span class="n" style="font-size:13px;">1</span></td>
               <td class="n" align="right" style="font-weight:600;white-space:nowrap;">$18,810.00</td>
@@ -101,6 +102,7 @@
   <tr><td class="px" style="padding:0 48px;">
     <table role="presentation" width="100%" style="border-top:1px solid #C9BFA6;">
       <tr><td class="t" style="padding:20px 0 5px;">Subtotal</td><td class="n" align="right" style="padding:20px 0 5px;">$27,004.00</td></tr>
+      
       <tr><td class="t" style="padding:5px 0;">Envío</td><td class="n" align="right" style="padding:5px 0;">Sin costo</td></tr>
       <tr><td class="t" style="padding:5px 0 18px;">IVA</td><td class="n" align="right" style="padding:5px 0 18px;">$4,320.64</td></tr>
       <tr><td class="t" style="border-top:1px solid #E5DED0;padding:18px 0;font-weight:600;color:#0A0A0A;">Total pagado</td><td class="n" align="right" valign="top" style="border-top:1px solid #E5DED0;padding:14px 0 18px;font-size:23px;font-weight:600;white-space:nowrap;">$31,324.64 <span style="font-size:13px;font-weight:500;">MXN</span></td></tr>
@@ -110,40 +112,40 @@
   <tr><td class="px" style="padding:20px 48px 40px;">
     <table role="presentation" width="100%"><tr>
       <td class="col" width="50%" valign="top">
-        <div class="e" style="padding-bottom:8px;">Dirección de entrega</div>
-        <div class="t">Cliente de Ejemplo<br>Calle Ejemplo 123<br>Col. Centro<br>44100 Guadalajara, Jalisco<br>Tel. 55 0000 0000</div>
+        <div class="e" style="background-color:#FFFFFF;color:#76603B;padding-bottom:8px;">Dirección de entrega</div>
+        <div class="t" style="background-color:#FFFFFF;color:#3D372B;">Cliente de Ejemplo<br>Calle Ejemplo 123<br>Col. Centro<br>44100 Guadalajara, Jalisco<br>Tel. 55 0000 0000</div>
       </td>
       <td class="col gap" width="50%" valign="top" style="padding-left:32px;">
-        <div class="e" style="padding-bottom:8px;">Datos del pedido</div>
-        <div class="t">Pedido <span class="n">#1001</span><br>Fecha <span class="n">29/12/2026</span><br>Pago Visa ···· <span class="n">4242</span></div>
+        <div class="e" style="background-color:#FFFFFF;color:#76603B;padding-bottom:8px;">Datos del pedido</div>
+        <div class="t" style="background-color:#FFFFFF;color:#3D372B;">Pedido <span class="n">#1001</span><br>Fecha <span class="n">29/12/2026</span><br>Pago Visa ···· <span class="n">4242</span></div>
       </td>
     </tr></table>
   </td></tr>
 
-  <tr><td class="px" style="background:#F7F3EC;padding:32px 48px;">
-    <div class="e">Prepara tu entrega</div>
-    <div class="t" style="padding:8px 0 24px;">La entrega es a nivel de piso, en <b>planta baja</b>, con apoyo de una persona de nuestro equipo. Subir escaleras, desmontar puertas o volar equipos se cotiza por separado. Antes de programarla, envíanos fotos y videos de la ruta de acceso y las medidas de puertas o elevador.</div>
-    <div class="e">Al recibir tu equipo</div>
-    <div class="t" style="padding-top:8px;">Abre la caja y graba un video <b>antes de que se retire el transporte</b>. Si ves algún daño, avísanos de inmediato con fotos, el modelo y el número de serie. Conserva los empaques hasta que el equipo esté instalado y funcione correctamente.</div>
-    <div class="e" style="padding-top:24px;">¿Necesitas factura?</div>
-    <div class="t" style="padding-top:8px;">Envíanos por WhatsApp tu número de pedido, tu <b>Constancia de Situación Fiscal</b> y el <b>uso de CFDI</b>.</div>
+  <tr><td bgcolor="#F7F3EC" class="px" style="background-color:#F7F3EC;padding:32px 48px;">
+    <div class="e" style="background-color:#F7F3EC;color:#76603B;">Prepara tu entrega</div>
+    <div class="t" style="background-color:#F7F3EC;color:#3D372B;padding:8px 0 24px;">La entrega es a nivel de piso, en <b>planta baja</b>, con apoyo de una persona de nuestro equipo. Subir escaleras, desmontar puertas o volar equipos se cotiza por separado. Antes de programarla, envíanos fotos y videos de la ruta de acceso y las medidas de puertas o elevador.</div>
+    <div class="e" style="background-color:#F7F3EC;color:#76603B;">Al recibir tu equipo</div>
+    <div class="t" style="background-color:#F7F3EC;color:#3D372B;padding-top:8px;">Abre la caja y graba un video <b>antes de que se retire el transporte</b>. Si ves algún daño, avísanos de inmediato con fotos, el modelo y el número de serie. Conserva los empaques hasta que el equipo esté instalado y funcione correctamente.</div>
+    <div class="e" style="background-color:#F7F3EC;color:#76603B;padding-top:24px;">¿Necesitas factura?</div>
+    <div class="t" style="background-color:#F7F3EC;color:#3D372B;padding-top:8px;">Envíanos por WhatsApp tu número de pedido, tu <b>Constancia de Situación Fiscal</b> y el <b>uso de CFDI</b>.</div>
   </td></tr>
 
-  <tr><td class="px" style="background:#1E1914;padding:36px 48px;">
+  <tr><td bgcolor="#1E1914" class="px" style="background-color:#1E1914;padding:36px 48px;">
     <table role="presentation" width="100%"><tr>
       <td class="col" valign="middle">
-        <h2 class="h" style="font-size:25px;line-height:1.25;color:#F7F3EC;">¿Tienes <em>alguna duda?</em></h2>
-        <div class="t" style="color:#BFB59E;padding-top:4px;">Escríbenos con tu número de pedido.</div>
+        <h2 class="h" style="background-color:#1E1914;font-size:25px;line-height:1.25;color:#F7F3EC;">¿Tienes <em>alguna duda?</em></h2>
+        <div class="t" style="background-color:#1E1914;color:#BFB59E;padding-top:4px;">Escríbenos con tu número de pedido.</div>
       </td>
       <td class="col gapb" width="230" valign="middle" style="padding-left:24px;">
-        <table role="presentation" width="100%"><tr><td style="background:#BD9B5E;"><a class="btn" href="https://wa.me/524461446318?text=Hola%2C%20tengo%20una%20duda%20sobre%20mi%20pedido%201001" style="color:#0A0A0A;">Escribir por WhatsApp</a></td></tr></table>
+        <table role="presentation" width="100%"><tr><td bgcolor="#BD9B5E" style="background-color:#BD9B5E;"><a class="btn" href="https://wa.me/524461446318?text=Hola%2C%20tengo%20una%20duda%20sobre%20mi%20pedido%201001" style="background-color:#BD9B5E;color:#0A0A0A;">Escribir por WhatsApp</a></td></tr></table>
       </td>
     </tr></table>
   </td></tr>
 
-  <tr><td class="px" align="center" style="background:#0A0A0A;padding:28px 48px 32px;">
-    <div class="s" style="color:#BFB59E;"><a href="https://www.homea.mx/envios-y-entregas" style="color:#F7F3EC;">Envíos y entregas</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/garantias-instalacion" style="color:#F7F3EC;">Garantías</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/cambios-devoluciones-y-cancelaciones" style="color:#F7F3EC;">Cambios y cancelaciones</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/servicio-post-venta" style="color:#F7F3EC;">Post-venta</a></div>
-    <div class="s" style="color:#BFB59E;padding-top:14px;">Ahuehuetes No. 7, Col. Álamos 1a Sección, C.P. 76160, Querétaro, Qro.<br>Tel. (442) 216 3552 · (800) 701 2121</div>
+  <tr><td bgcolor="#0A0A0A" class="px" align="center" style="background-color:#0A0A0A;padding:28px 48px 32px;">
+    <div class="s" style="background-color:#0A0A0A;color:#BFB59E;"><a href="https://www.homea.mx/envios-y-entregas" style="background-color:#0A0A0A;color:#F7F3EC;">Envíos y entregas</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/garantias-instalacion" style="background-color:#0A0A0A;color:#F7F3EC;">Garantías</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/cambios-devoluciones-y-cancelaciones" style="background-color:#0A0A0A;color:#F7F3EC;">Cambios y cancelaciones</a> &nbsp;·&nbsp; <a href="https://www.homea.mx/servicio-post-venta" style="background-color:#0A0A0A;color:#F7F3EC;">Post-venta</a></div>
+    <div class="s" style="background-color:#0A0A0A;color:#BFB59E;padding-top:14px;">Ahuehuetes No. 7, Col. Álamos 1a Sección, C.P. 76160, Querétaro, Qro.<br>Tel. (442) 216 3552 · (800) 701 2121</div>
   </td></tr>
 
 </table>
