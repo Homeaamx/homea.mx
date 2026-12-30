@@ -110,6 +110,11 @@ Ads y Meta siguen a la misma persona hasta la compra sin configurar dominios cru
 6. **Tema de redirección para Shopify** *(Claude)*: un tema mínimo que mande cualquier página
    de la Tienda online a `www.homea.mx` y deje vivos el checkout y las cuentas. Se sube sin
    publicar.
+   ✅ **Subido sin publicar el 2026-12-29**: "HOMEA Redirección"
+   (`gid://shopify/OnlineStoreTheme/169363046460`), código en `shopify-theme-redireccion/`.
+   Probado con su vista previa: portada, carrito, políticas, blog y páginas inexistentes van a
+   www.homea.mx; el checkout y las cuentas abren igual. Publicarlo **antes** de quitar la
+   contraseña de la tienda.
 7. **Verificar homea.mx en Meta** *(juntos)*: Business Manager → Seguridad de la marca →
    Dominios → agregar `homea.mx` → registro TXT en GoDaddy. No afecta al sitio.
 8. **Foto de todos los registros DNS de GoDaddy** *(Carla)*: captura completa de la zona de

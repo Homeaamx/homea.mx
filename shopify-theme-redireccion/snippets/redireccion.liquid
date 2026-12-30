@@ -1,0 +1,56 @@
+{%- comment -%}
+  Manda cualquier página de la Tienda online a www.homea.mx.
+  No toca el pago (/checkouts, ligas de pago), las cuentas ni la verificación
+  antirrobots (/challenge): el pago y las cuentas no usan el tema, y /challenge sí.
+{%- endcomment -%}
+{%- liquid
+  assign sitio = 'https://www.homea.mx'
+  assign destino = sitio | append: '/'
+  assign ruta = request.path
+  case ruta
+    when '/cart'
+      assign destino = sitio | append: '/mi-carrito'
+    when '/policies/refund-policy'
+      assign destino = sitio | append: '/politica-de-devoluciones'
+    when '/policies/privacy-policy'
+      assign destino = sitio | append: '/aviso-de-privacidad'
+    when '/policies/terms-of-service'
+      assign destino = sitio | append: '/terminos'
+    when '/policies/shipping-policy'
+      assign destino = sitio | append: '/envios-y-entregas'
+    when '/policies/legal-notice'
+      assign destino = sitio | append: '/aviso-legal'
+    when '/policies/contact-information', '/pages/contact'
+      assign destino = sitio | append: '/contacto'
+  endcase
+  if ruta contains '/blogs/'
+    assign destino = sitio | append: '/guias'
+  endif
+
+  assign redirigir = true
+  if request.design_mode
+    assign redirigir = false
+  endif
+  assign excluidas = '/challenge,/account,/checkout,/orders,/password,/gift_cards,/apps/,/tools/,/pages/data-sharing-opt-out' | split: ','
+  for e in excluidas
+    if ruta contains e
+      assign redirigir = false
+    endif
+  endfor
+-%}
+{%- if redirigir -%}
+<script>
+  (function () {
+    // En un 404 Shopify da request.path = /404: aquí se revisa la dirección real.
+    var excluidas = {{ excluidas | json }};
+    if (excluidas.some(function (e) { return location.pathname.indexOf(e) !== -1; })) return;
+    var destino = new URL({{ destino | json }});
+    // Conserva solo la medición de campañas (gclid, fbclid, utm_…).
+    new URLSearchParams(location.search).forEach(function (valor, clave) {
+      if (/^(utm_|gclid$|gbraid$|wbraid$|fbclid$|msclkid$)/.test(clave)) destino.searchParams.set(clave, valor);
+    });
+    location.replace(destino.href);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0;url={{ destino }}"></noscript>
+{%- endif -%}

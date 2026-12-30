@@ -1,0 +1,14 @@
+{
+  "redireccion": {
+    "titulo": "Te llevamos a homea.mx",
+    "texto": "Si la página no abre sola, usa el botón.",
+    "boton": "Ir a homea.mx"
+  },
+  "acceso": {
+    "titulo": "Acceso del equipo HOMEA",
+    "clave": "Contraseña de la tienda",
+    "entrar": "Entrar",
+    "error": "La contraseña no es correcta."
+  },
+  "tarjeta": { "titulo": "Tarjeta de regalo" }
+}
