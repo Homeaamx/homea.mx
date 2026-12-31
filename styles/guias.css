@@ -41,7 +41,7 @@
 
 /* ---------- Hub: hero con fondo fotográfico (texto centrado) ------------ */
 .guias-hero {
-  position: relative;
+  position: relative; z-index: 3; /* los resultados del buscador pasan sobre la sección de abajo */
   display: flex; flex-direction: column;
   min-height: calc(100svh - var(--nav-h));
   background: var(--homea-espresso) center / cover no-repeat;
@@ -78,7 +78,7 @@
 }
 .guia-search-bar svg { width: 20px; height: 20px; color: var(--fg-muted); flex: 0 0 auto; }
 .guia-search-input {
-  flex: 1; min-width: 0; appearance: none; border: none; background: transparent; outline: none;
+  flex: 1; min-width: 0; padding: 0; margin: 0; text-indent: 0; appearance: none; border: none; background: transparent; outline: none;
   font-family: var(--font-sans); font-size: 15px; color: var(--fg);
 }
 .guia-search-input::placeholder { color: var(--fg-subtle); }
@@ -100,6 +100,7 @@
   position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 4;
   background: var(--surface); border: 1px solid var(--border);
   box-shadow: var(--shadow-md); max-height: min(64vh, 540px); overflow-y: auto; text-align: left;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
 }
 .guia-search-results { list-style: none; margin: 0; padding: 0; }
 .guia-search-result {
@@ -837,7 +838,15 @@
 /* Móvil (2026-09-28): el buscador del hero no cabía (placeholder cortado). */
 @media (max-width: 640px) {
   .guia-search { width: 100%; }
+  .guias-hero-inner > .reveal:has(> .guia-search) { width: calc(100% - 48px); }
   .guia-search-input::placeholder { font-size: 15px; }
+  /* Con la lista abierta, el botón de WhatsApp no tapa los resultados. */
+  body:has(.guia-search-panel) .wa-float { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+/* 16 px en pantallas táctiles: con menos, iPhone acerca la página al escribir y
+   la deja corrida de lado. El ghost usa la misma medida o se desalinea. */
+@media (hover: none) and (pointer: coarse) {
+  .guia-search-input, .guia-search-ghost { font-size: 16px; }
 }
 
 /* ---------------------------------------------------------------------------

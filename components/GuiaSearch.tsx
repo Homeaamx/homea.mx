@@ -23,12 +23,17 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { GuideCardData } from "./GuideCard";
 import CtaProducto from "./CtaProducto";
+import BotonCompletar, { esTactil, tocoSugerencia } from "./BotonCompletar";
 import { irADestino } from "./DestinoBusqueda";
 import type { EntradaBusqueda } from "@/lib/guiasBusqueda";
+import { compacto, corregir, termino } from "@/lib/tolerancia";
 
 /** Minúsculas sin acentos, carácter por carácter: conserva la longitud, así los
  *  índices sirven para el texto original (resaltado y ghost). */
 const norm = (s: string) => Array.from(s, (c) => c.normalize("NFD")[0].toLowerCase()).join("");
+
+/** Dónde queda la barra del buscador cuando sube bajo el menú fijo. */
+const bajoElMenu = () => (document.querySelector<HTMLElement>(".site-nav")?.offsetHeight ?? 0) + 12;
 
 const VACIAS = new Set(
   "a al con como de del e el en es la las lo los más mas o para por que se según segun sin su sus u un una y ya".split(" "),
@@ -132,6 +137,7 @@ export default function GuiaSearch({
   const [cursor, setCursor] = useState(-1);
   const wrapRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const barraRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listaRef = useRef<HTMLUListElement>(null);
 
@@ -204,8 +210,10 @@ export default function GuiaSearch({
     return "";
   }, [q, vocab]);
 
-  const resultados = useMemo<Resultado[]>(() => {
-    if (term.length < 2) return [];
+  // Palabras de la sección contra las que se corrige lo tecleado.
+  const terminos = useMemo(() => vocab.filter((v) => !v.k.includes(" ") && v.k.length >= 4).map((v) => termino(v.txt)), [vocab]);
+
+  const buscarCon = (palabras: string[]): Resultado[] => {
     const todas = (h: string) => palabras.every((p) => h.includes(p));
     const out: (Resultado & { rango: number })[] = [];
     // Entradas con texto (tarjetas, fichas, guías): título > visible > extendido.
@@ -243,8 +251,24 @@ export default function GuiaSearch({
       .sort((a, b) => a.rango - b.rango)
       .slice(0, MAX_RESULTADOS)
       .map(({ rango: _, ...r }) => r);
+  };
+
+  // Tolerancia (Carla, 2026-12-31): primero tal cual; si nada responde, la frase
+  // escrita junta ("frenchdoor" → French Door) y luego los errores de dedo.
+  const { resultados, correccion } = useMemo<{ resultados: Resultado[]; correccion: string | null }>(() => {
+    if (term.length < 2) return { resultados: [], correccion: null };
+    const directos = buscarCon(palabras);
+    if (directos.length) return { resultados: directos, correccion: null };
+    const junto = compacto(term);
+    const frase = junto.length >= 4 ? vocab.find((v) => compacto(v.k).startsWith(junto))?.txt : undefined;
+    for (const otra of [frase, corregir(term, terminos)]) {
+      if (!otra || norm(otra) === term) continue;
+      const hallados = buscarCon(norm(otra).split(" ").map(raiz));
+      if (hallados.length) return { resultados: hallados, correccion: otra };
+    }
+    return { resultados: [], correccion: null };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [term, fichas, topics, guias, resto, scopeLabel]);
+  }, [term, fichas, topics, guias, resto, scopeLabel, vocab, terminos]);
 
   const total = resultados.length;
 
@@ -268,31 +292,48 @@ export default function GuiaSearch({
 
   const showPanel = open && term.length >= 2;
 
-  // Limitar la altura del panel para que no invada la sección de abajo: su borde
-  // inferior nunca pasa del encabezado de la sección (ni del viewport).
+  // Alto del panel. Con ratón: desde su borde hasta el pie de la ventana. En
+  // pantalla táctil la barra se sube bajo el menú (abajo), así que el alto se
+  // calcula desde ese lugar y NO cambia con el scroll: recalcularlo a cada paso
+  // hacía que la lista brincara bajo el dedo. visualViewport descuenta el teclado.
   useEffect(() => {
     if (!showPanel) return;
     const panel = panelRef.current;
-    if (!panel) return;
-    const heading = document.querySelector(".catsec h2, .category-main h2, .sec h2");
+    const barra = barraRef.current;
+    if (!panel || !barra) return;
+    const vv = window.visualViewport;
+    const tactil = esTactil();
     const fit = () => {
-      const top = panel.getBoundingClientRect().top;
-      const headingTop = heading
-        ? heading.getBoundingClientRect().top - 24
-        : window.innerHeight;
-      // Nunca menos de ~4 resultados: en la portada el encabezado de abajo queda
-      // pegado al buscador y el panel se reducía a nada.
-      const bound = Math.max(Math.min(headingTop, window.innerHeight - 8), top + 300);
-      panel.style.maxHeight = `${Math.max(0, Math.min(bound, window.innerHeight - 8) - top)}px`;
+      const alto = vv?.height ?? window.innerHeight;
+      const top = tactil
+        ? bajoElMenu() + barra.offsetHeight + 6
+        : panel.getBoundingClientRect().top;
+      panel.style.maxHeight = `${Math.max(tactil ? 180 : 300, alto - top - 12)}px`;
     };
     fit();
-    window.addEventListener("scroll", fit, { passive: true });
-    window.addEventListener("resize", fit);
-    return () => {
-      window.removeEventListener("scroll", fit);
-      window.removeEventListener("resize", fit);
+    (vv ?? window).addEventListener("resize", fit);
+    return () => (vv ?? window).removeEventListener("resize", fit);
+  }, [showPanel]);
+
+  // Táctil: al salir los primeros resultados, la barra sube justo bajo el menú
+  // para que la lista tenga lugar arriba del teclado.
+  useEffect(() => {
+    if (!showPanel || !esTactil() || !barraRef.current) return;
+    const subir = () => {
+      const y = (barraRef.current?.getBoundingClientRect().top ?? 0) - bajoElMenu();
+      if (Math.abs(y) > 6) window.scrollBy({ top: y, behavior: "smooth" });
     };
-  }, [showPanel, total]);
+    subir();
+    // Segundo ajuste: el menú cambia de alto al fijarse y el hero termina de entrar.
+    // Si la persona ya está moviendo la página, no se le quita el control.
+    const t = window.setTimeout(subir, 700);
+    const soltar = () => window.clearTimeout(t);
+    window.addEventListener("touchmove", soltar, { once: true, passive: true });
+    return () => {
+      soltar();
+      window.removeEventListener("touchmove", soltar);
+    };
+  }, [showPanel]);
 
   function ir(r: Resultado) {
     setOpen(false);
@@ -318,6 +359,12 @@ export default function GuiaSearch({
         aceptarFantasma();
         return;
       }
+    }
+    // Táctil: "buscar" del teclado lo guarda para dejar ver los resultados.
+    if (e.key === "Enter" && cursor < 0 && esTactil()) {
+      e.preventDefault();
+      inputRef.current?.blur();
+      return;
     }
     if (!showPanel || total === 0) return;
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -357,7 +404,7 @@ export default function GuiaSearch({
         if (document.activeElement !== inputRef.current) setOpen(false);
       }}
     >
-      <div className="guia-search-bar">
+      <div className="guia-search-bar" ref={barraRef}>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"
              strokeLinecap="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
@@ -371,7 +418,11 @@ export default function GuiaSearch({
           </span>
           <input
             ref={inputRef}
-            type="search"
+            // "text" y no "search": Safari le mete un margen interno al de búsqueda
+            // y el texto quedaba encimado con la sugerencia en gris.
+            type="text"
+            inputMode="search"
+            enterKeyHint="search"
             className="guia-search-input"
             placeholder={placeholder}
             value={q}
@@ -381,16 +432,37 @@ export default function GuiaSearch({
             }}
             onFocus={() => setOpen(true)}
             onKeyDown={onKeyDown}
+            onClick={(e) => {
+              if (fantasma && tocoSugerencia(e, ".guia-search-ghost-esc")) aceptarFantasma();
+            }}
             aria-label={ariaLabel}
             aria-description={fantasma ? `Sugerencia: ${q}${fantasma}` : undefined}
             autoComplete="off"
             spellCheck={false}
           />
         </span>
+        {fantasma && <BotonCompletar texto={q + fantasma} onCompletar={aceptarFantasma} />}
       </div>
 
       {showPanel && (
-        <div className="guia-search-panel" ref={panelRef} role="listbox" aria-label="Resultados de búsqueda">
+        <div
+          className="guia-search-panel"
+          ref={panelRef}
+          role="listbox"
+          aria-label="Resultados de búsqueda"
+          // Al recorrer la lista con el dedo se guarda el teclado y queda más lugar.
+          onTouchMove={() => {
+            if (document.activeElement === inputRef.current) inputRef.current?.blur();
+          }}
+        >
+          {correccion && (
+            <p className="busca-correccion">
+              Resultados de{" "}
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setQ(correccion)}>
+                {correccion}
+              </button>
+            </p>
+          )}
           {total === 0 ? (
             <p className="guia-search-empty">
               {global ? `Sin resultados para «${q.trim()}».` : "Buscando en Guías…"}

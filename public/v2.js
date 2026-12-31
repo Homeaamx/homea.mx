@@ -13,6 +13,74 @@
      los rAF y los setInterval NO se acumulen entre navegaciones.
    El interceptor de enlaces (components/PreviewRouter) llama a window.__homeaInitPage
    después de cada navegación cliente. */
+/* Búsqueda tolerante de las páginas en HTML (Marcas, Garantías, Preguntas y el
+   filtro "Busca por marca"). Misma idea que lib/tolerancia.ts (Carla, 2026-12-31).
+   homeaFiltrar("subzero", ["Sub-Zero", "Wolf"]) → [true, false]. Primero lo que
+   contiene lo escrito; si nada, junto o separado; si nada, con errores de dedo. */
+(function () {
+  "use strict";
+  function norm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function palabras(t) { return norm(t).split(/[^a-z0-9]+/).filter(Boolean); }
+  function sonido(c) {
+    return c.replace(/ph/g, "f").replace(/h/g, "").replace(/ck|qu|[kq]/g, "c").replace(/z/g, "s")
+      .replace(/v/g, "b").replace(/ll|j/g, "y").replace(/(.)\1+/g, "$1");
+  }
+  function distancia(a, b) {
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) { d[i] = [i]; }
+    for (j = 0; j <= b.length; j++) { d[0][j] = j; }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) { d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1); }
+      }
+    }
+    return d[a.length][b.length];
+  }
+  /* Palabras del texto, solas y pegadas con las dos siguientes. */
+  function tramos(ws) {
+    var out = {};
+    ws.forEach(function (w, i) {
+      out[w] = 1;
+      if (ws[i + 1]) { out[w + ws[i + 1]] = 1; }
+      if (ws[i + 2]) { out[w + ws[i + 1] + ws[i + 2]] = 1; }
+    });
+    return Object.keys(out);
+  }
+  function parecido(t, w) {
+    if (w.indexOf(t) === 0) { return true; }
+    if (t.length < 4 || /\d/.test(t)) { return false; }
+    var tope = t.length >= 9 ? 2 : 1;
+    var a = sonido(t), b = sonido(w);
+    if (a === b) { return true; }
+    for (var n = -1; n <= 1; n++) {
+      var ini = w.slice(0, t.length + n);
+      if (ini.length < 4 || (t.length < 5 && ini !== w)) { continue; }
+      if (distancia(t, ini) <= tope) { return true; }
+    }
+    return t.length >= 5 && distancia(a, b.slice(0, a.length)) <= tope;
+  }
+  window.homeaFiltrar = function (consulta, textos) {
+    var q = norm(consulta).trim();
+    if (!q) { return textos.map(function () { return true; }); }
+    var hay = function (r) { return r.indexOf(true) >= 0; };
+    var r = textos.map(function (t) { return norm(t).indexOf(q) >= 0; });
+    if (hay(r)) { return r; }
+    var pal = palabras(q), junto = pal.join("");
+    if (!pal.length) { return r; }
+    var listas = textos.map(function (t) { return tramos(palabras(t)); });
+    r = listas.map(function (ws) {
+      return ws.some(function (w) { return w.indexOf(junto) === 0; }) ||
+        pal.every(function (p) { return ws.some(function (w) { return w.indexOf(p) === 0; }); });
+    });
+    if (hay(r)) { return r; }
+    return listas.map(function (ws) {
+      return ws.some(function (w) { return parecido(junto, w); }) ||
+        pal.every(function (p) { return ws.some(function (w) { return parecido(p, w); }); });
+    });
+  };
+})();
+
 (function () {
   "use strict";
 
@@ -511,7 +579,7 @@
         var primero = cajon.querySelector(".mnav-panel.is-current .mnav-tile, .mnav-panel.is-current .mnav-item");
         if (primero) { primero.focus({ preventScroll: true }); }
       };
-      var cerrar = function () {
+      var cerrar = function (yaMismo) {
         if (!cajon || !cajon.classList.contains("is-open")) { return; }
         cajon.classList.remove("is-open");
         navEl.classList.remove("nav-open");
@@ -519,6 +587,7 @@
         toggle.setAttribute("aria-label", "Abrir menú");
         document.documentElement.classList.remove("mnav-lock");
         if (cajon.contains(document.activeElement)) { toggle.focus({ preventScroll: true }); }
+        if (yaMismo === true) { cajon.hidden = true; reiniciar(); return; }
         window.setTimeout(function () {
           if (cajon && !cajon.classList.contains("is-open")) { cajon.hidden = true; reiniciar(); }
         }, 280);
@@ -526,6 +595,16 @@
 
       on(toggle, "click", function () {
         if (cajon && cajon.classList.contains("is-open")) { cerrar(); } else { abrir(); }
+      });
+      /* Lupa, wishlist, carrito o logo con el menú abierto: el menú se cierra al
+         instante, sin animación (Carla, 2026-12-31). También si un buscador toma
+         el foco por otra vía. */
+      on(document, "click", function (e) {
+        var enlaceNav = e.target.closest && e.target.closest(".site-nav a, .site-nav .nav-ic");
+        if (enlaceNav) { cerrar(true); }
+      });
+      on(document, "focusin", function (e) {
+        if (e.target.matches && e.target.matches(".bsc-input, .guia-search-input")) { cerrar(true); }
       });
       /* Un título de la barra SIN enlace (<span>) abre el cajón en tablet, que es
          donde vive el catálogo. "Productos" ya es enlace (lleva a Cocina y Bar,
@@ -860,13 +939,15 @@
     function norm(s) {
       return (s || "").toString().trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
-    /* Además sin guiones ni espacios, para que "subzero" encuentre SUB-ZERO
-       (el nombre visible y el slug no siempre se escriben igual). */
-    function squash(s) { return norm(s).replace(/[^a-z0-9]/g, ""); }
+    /* Tolerante: "subzero", "kitchen aid" o "brilking" encuentran su marca. */
+    var hallazgo = { q: null, marcas: [] };
     function matchesSearch(a) {
       if (!searchTerm) return true;
-      var hay = norm(a.textContent) + " " + norm(a.getAttribute("data-brand"));
-      return hay.indexOf(searchTerm) >= 0 || squash(hay).indexOf(squash(searchTerm)) >= 0;
+      if (hallazgo.q !== searchTerm) {
+        var ok = window.homeaFiltrar(searchTerm, tilesArr.map(function (t) { return t.textContent + " · " + (t.getAttribute("data-brand") || ""); }));
+        hallazgo = { q: searchTerm, marcas: tilesArr.filter(function (t, i) { return ok[i]; }) };
+      }
+      return hallazgo.marcas.indexOf(a) >= 0;
     }
     /* Marcas ÚNICAS que pasan gama + búsqueda. Se cuenta sobre las tarjetas planas
        a propósito: en MODO MAGIA una marca se clona en cada macro a la que pertenece

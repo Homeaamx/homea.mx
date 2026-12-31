@@ -20,7 +20,16 @@ import {
   type Pagina,
   type ResultadoBusqueda,
 } from "@/lib/catalogo";
-import { buscarDestinos, coincide, esDeGuias, palabrasDe, type Destino } from "@/lib/buscarDestinos";
+import {
+  buscarDestinos,
+  coincide,
+  esDeGuias,
+  palabrasDe,
+  vocabulario,
+  vocabularioMarcas,
+  type Destino,
+} from "@/lib/buscarDestinos";
+import { compacto, corregir, unirMarca } from "@/lib/tolerancia";
 import { indiceGuias } from "@/lib/guiasIndice";
 import { imagenDeDestino } from "@/lib/imagenDestino";
 import { IMAGEN_RESPALDO } from "@/lib/imagenRespaldo";
@@ -42,12 +51,12 @@ const MAX_TARJETAS = 3;
 const PIEZAS_CON_TARJETAS = 4;
 const PIEZAS_POR_PAGINA = 6;
 
-/** Orden de las tarjetas: la marca escrita tal cual, luego subcategorías y tipos,
+/** Orden de las tarjetas: la marca que empieza por lo escrito, luego subcategorías y tipos,
  *  luego la categoría grande, las demás marcas y al final Guías. */
 function tarjetas(q: string, destinos: Destino[]): Destino[] {
-  const plano = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const junto = compacto(q);
   const rango = (d: Destino) => {
-    if (d.clase === "Marca" && plano(d.titulo) === plano(q)) return 0;
+    if (d.clase === "Marca" && (compacto(d.titulo) === junto || (junto.length >= 3 && compacto(d.titulo).startsWith(junto)))) return 0;
     if (esDeGuias(d)) return 4;
     if (d.clase === "Tipo" || (d.clase === "Categoría" && d.detalle !== "Ver la categoría en la tienda")) return 1;
     if (d.clase === "Categoría") return 2;
@@ -74,6 +83,8 @@ export interface RespuestaBusqueda extends Pagina {
   /** SOLO el tramo que falta para completar lo tecleado ("gagg" → "enau"). */
   sugerencia: string | null;
   porPagina: number;
+  /** Lo que se entendió cuando lo tecleado traía un error ("brilking" → "Broil King"). */
+  correccion: string | null;
   /** Categorías, tipos y marcas que responden a la búsqueda (van arriba de las piezas). */
   destinos: Destino[];
 }
@@ -85,6 +96,7 @@ const vacia = (destinos: Destino[] = []): RespuestaBusqueda => ({
   paginas: 1,
   porPagina: POR_PAGINA,
   sugerencia: null,
+  correccion: null,
   destinos,
 });
 
@@ -93,11 +105,11 @@ const vacia = (destinos: Destino[] = []): RespuestaBusqueda => ({
  * tipo o valores de filtro. Shopify devuelve parecidos sin relación ("maytag"
  * → piezas Gaggenau); esos se descartan (Carla, 2026-10-21).
  */
-function pertinentes(productos: ProductoVivo[], consulta: string): ProductoVivo[] {
+function pertinentes(productos: ProductoVivo[], consulta: string, exacta = false): ProductoVivo[] {
   const tokens = palabrasDe(consulta);
   if (!tokens.length) return [];
   return productos.filter((p) =>
-    coincide(tokens, [p.titulo, p.marca, p.sku, p.tipo, ...Object.values(p.filtros).flat()].join(" ")),
+    coincide(tokens, [p.titulo, p.marca, p.sku, p.tipo, ...Object.values(p.filtros).flat()].join(" "), false, exacta),
   );
 }
 
@@ -242,6 +254,58 @@ function marcaDesdePrefijo(q: string): string | null {
   return marca ? marca.nombre : null;
 }
 
+/* ---------- Motor tolerante (lupa y fichas) ------------------------------- */
+
+interface Hallazgo {
+  productos: ProductoVivo[];
+  /** Consulta con la que se encontraron (ya con el nombre real de la marca). */
+  consulta: string;
+  /** Tramo por completar cuando lo tecleado es el inicio de una marca. */
+  falta: string | null;
+  correccion: string | null;
+}
+
+/**
+ * Lo tecleado → piezas, con tolerancia (Carla, 2026-12-31). En orden:
+ * 1. la marca escrita junta, separada o a medias ("subzero", "kitchen aid"),
+ * 2. la consulta tal cual, sin perdonar errores,
+ * 3. el inicio de una marca ("gagg"), 4. un modelo sin guiones ("DF30450SP"),
+ * 5. la consulta corregida ("brilking" → Broil King) y se avisa,
+ * 6. lo parecido que haya devuelto Shopify.
+ */
+async function hallar(escrito: string, conPdfs: boolean): Promise<Hallazgo> {
+  const unida = unirMarca(escrito, vocabularioMarcas());
+  const q = unida?.consulta ?? escrito.trim();
+  const traer = async (texto: string) => (await buscarVivo(texto, MAX_RESULTADOS, conPdfs)).productos;
+
+  const crudos = await traer(q);
+  const exactos = pertinentes(crudos, q, true);
+  if (exactos.length) return { productos: exactos, consulta: q, falta: unida?.falta ?? null, correccion: null };
+
+  // `prefix: LAST` completa títulos, no marcas: "gagg" da 0. Solo cuenta si la
+  // marca ya tiene piezas: un ghost hacia 0 resultados no ayuda.
+  const marca = marcaDesdePrefijo(q);
+  if (marca) {
+    const piezas = pertinentes(await traer(marca), marca, true);
+    if (piezas.length) {
+      return { productos: piezas, consulta: marca, falta: marca.slice(escrito.trimStart().length) || null, correccion: null };
+    }
+  }
+
+  const porModelo = await porModeloCompacto(q, conPdfs);
+  if (porModelo.length) return { productos: porModelo, consulta: q, falta: null, correccion: null };
+
+  const corregida = corregir(q, vocabulario());
+  if (corregida) {
+    const piezas = pertinentes(await traer(corregida), corregida, true);
+    // Sin piezas también sirve si lleva a una marca en PDF o a una categoría.
+    if (piezas.length || buscarDestinos(corregida).length) {
+      return { productos: piezas, consulta: corregida, falta: null, correccion: corregida };
+    }
+  }
+  return { productos: pertinentes(crudos, q), consulta: q, falta: null, correccion: null };
+}
+
 /* ---------- Respaldo: Guías ---------------------------------------------- */
 
 const MAX_GUIAS = 6;
@@ -282,34 +346,15 @@ async function conRespaldoGuias(q: string, destinos: Destino[], hayPiezas: boole
 export async function buscarCatalogo(consulta: string, pagina = 1): Promise<RespuestaBusqueda> {
   const q = consulta.trim();
   if (q.length < 2) return vacia();
-  const destinos = buscarDestinos(q);
 
   try {
-    let [{ total, productos }, tc] = await Promise.all([
-      buscarVivo(q, MAX_RESULTADOS),
-      obtenerTipoCambio(),
-    ]);
-    // `prefix: LAST` completa títulos, no marcas: "gagg" da 0. Si lo tecleado es
-    // el inicio de una marca del sitio, se busca la marca completa y el ghost
-    // propone el resto del nombre.
-    productos = pertinentes(productos, q);
-    total = productos.length;
-    let marcaCompletada: string | null = null;
-    if (!productos.length) {
-      const marca = marcaDesdePrefijo(q);
-      if (marca) {
-        const r = await buscarVivo(marca, MAX_RESULTADOS);
-        const piezas = pertinentes(r.productos, marca);
-        // Solo si la marca ya tiene piezas: un ghost hacia 0 resultados no ayuda.
-        if (piezas.length) {
-          productos = piezas;
-          total = piezas.length;
-          marcaCompletada = marca;
-        }
-      }
-    }
-    const ordenados = ordenar(productos, q);
-    const lugares = tarjetas(q, await conRespaldoGuias(q, destinos, ordenados.length > 0));
+    const [hallado, tc] = await Promise.all([hallar(consulta, false), obtenerTipoCambio()]);
+    const ordenados = ordenar(hallado.productos, hallado.consulta);
+    const total = ordenados.length;
+    const lugares = tarjetas(
+      hallado.consulta,
+      await conRespaldoGuias(hallado.consulta, buscarDestinos(hallado.consulta), total > 0),
+    );
     const { paginas, actual, porPagina, items } = paginar(ordenados, pagina, lugares.length > 0);
     return {
       total,
@@ -317,12 +362,12 @@ export async function buscarCatalogo(consulta: string, pagina = 1): Promise<Resp
       paginas,
       porPagina,
       resultados: items.map((p) => resultado(p, tc)),
-      sugerencia: marcaCompletada
-        ? marcaCompletada.slice(consulta.trimStart().length) || null
-        : sugerirDe(consulta, ordenados),
+      sugerencia: hallado.correccion ? null : (hallado.falta ?? sugerirDe(consulta, ordenados)),
+      correccion: hallado.correccion,
       destinos: lugares,
     };
   } catch (error) {
+    const destinos = buscarDestinos(unirMarca(q, vocabularioMarcas())?.consulta ?? q);
     if (error instanceof ErrorShopify && error.clase === "sin-configurar") {
       // Sin token (desarrollo sin .env.local): el índice del CSV, como antes.
       const r = buscarIndice(q, pagina);
@@ -330,6 +375,7 @@ export async function buscarCatalogo(consulta: string, pagina = 1): Promise<Resp
         ...r,
         porPagina: POR_PAGINA,
         sugerencia: sugerirIndice(consulta),
+        correccion: null,
         destinos: tarjetas(q, await conRespaldoGuias(q, destinos, r.total > 0)),
       };
     }
@@ -359,11 +405,11 @@ export interface RespuestaFichas {
   resultados: ResultadoFicha[];
   /** SOLO el tramo que falta para completar lo tecleado (ghost). */
   sugerencia: string | null;
+  /** Lo que se entendió cuando lo tecleado traía un error. */
+  correccion: string | null;
 }
 
 const MAX_FICHAS = 8;
-
-const compacto = (t: string) => plano(t).replace(/[^a-z0-9]/g, "");
 
 /**
  * Modelos escritos sin guiones ni diagonales ("DF30450SP" → "DF30450/S/P"):
@@ -371,7 +417,7 @@ const compacto = (t: string) => plano(t).replace(/[^a-z0-9]/g, "");
  * parece un modelo (lleva números), se busca por su arranque ("DF30450", luego
  * "DF-30", "DF 30" y "DF") y se queda lo que, sin separadores, empieza igual.
  */
-async function porModeloCompacto(q: string): Promise<ProductoVivo[]> {
+async function porModeloCompacto(q: string, conPdfs: boolean): Promise<ProductoVivo[]> {
   const clave = compacto(q);
   if (clave.length < 4 || clave.length > 24 || !/\d/.test(clave)) return [];
   const letras = clave.match(/^[a-z]+/)?.[0];
@@ -382,7 +428,7 @@ async function porModeloCompacto(q: string): Promise<ProductoVivo[]> {
     (t): t is string => !!t && t.length >= 2 && t !== clave,
   );
   for (const t of intentos) {
-    const { productos } = await buscarVivo(t, MAX_RESULTADOS, true);
+    const { productos } = await buscarVivo(t, MAX_RESULTADOS, conPdfs);
     const piezas = productos.filter((p) => compacto(p.sku).startsWith(clave));
     if (piezas.length) return piezas;
   }
@@ -399,24 +445,10 @@ async function porModeloCompacto(q: string): Promise<ProductoVivo[]> {
  */
 export async function buscarFichas(consulta: string): Promise<RespuestaFichas> {
   const q = consulta.trim();
-  if (q.length < 2) return { resultados: [], sugerencia: null };
+  if (q.length < 2) return { resultados: [], sugerencia: null, correccion: null };
   try {
-    let { productos } = await buscarVivo(q, MAX_RESULTADOS, true);
-    productos = pertinentes(productos, q);
-    let marcaCompletada: string | null = null;
-    if (!productos.length) {
-      const marca = marcaDesdePrefijo(q);
-      if (marca) {
-        const r = await buscarVivo(marca, MAX_RESULTADOS, true);
-        const piezas = pertinentes(r.productos, marca);
-        if (piezas.length) {
-          productos = piezas;
-          marcaCompletada = marca;
-        }
-      }
-    }
-    if (!productos.length) productos = await porModeloCompacto(q);
-    const clave = plano(q);
+    const { productos, consulta: entendida, falta, correccion } = await hallar(consulta, true);
+    const clave = plano(entendida);
     const ordenados = productos
       .map((p, i) => ({ p, i, n: nivel(p, clave) * 2 + (p.fichas.length || p.instalacion.length ? 0 : 1) }))
       .sort((a, b) => a.n - b.n || a.i - b.i)
@@ -435,12 +467,11 @@ export async function buscarFichas(consulta: string): Promise<RespuestaFichas> {
           instalacion: p.instalacion[0]?.url ?? null,
         };
       }),
-      sugerencia: marcaCompletada
-        ? marcaCompletada.slice(consulta.trimStart().length) || null
-        : sugerirDe(consulta, ordenados),
+      sugerencia: correccion ? null : (falta ?? sugerirDe(consulta, ordenados)),
+      correccion,
     };
   } catch (error) {
     console.warn(`[fichas] Shopify no contestó la búsqueda "${q}":`, (error as Error).message);
-    return { resultados: [], sugerencia: null };
+    return { resultados: [], sugerencia: null, correccion: null };
   }
 }

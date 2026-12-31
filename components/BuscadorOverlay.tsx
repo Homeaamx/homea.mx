@@ -32,6 +32,8 @@ import type { Destino } from "@/lib/buscarDestinos";
 import type { ResultadoBusqueda } from "@/lib/catalogo";
 import { whatsappHref } from "@/lib/whatsapp";
 
+import BotonCompletar, { esTactil, tocoSugerencia } from "./BotonCompletar";
+
 const MIN_CARACTERES = 2;
 const DEBOUNCE_MS = 160;
 
@@ -44,6 +46,7 @@ interface Respuesta {
   porPagina?: number;
   pagina?: number;
   sugerencia?: string | null;
+  correccion?: string | null;
 }
 
 /**
@@ -100,6 +103,8 @@ export default function BuscadorOverlay() {
   // respuesta llega con retraso y, si el usuario ya tecleó más, el tramo gris
   // sobrante mentiría. Solo se pinta cuando `para` coincide con lo escrito ahora.
   const [sugerencia, setSugerencia] = useState<{ para: string; texto: string } | null>(null);
+  /** Lo que se entendió cuando lo tecleado traía un error ("brilking" → "Broil King"). */
+  const [correccion, setCorreccion] = useState<{ para: string; texto: string } | null>(null);
   const [desbordado, setDesbordado] = useState(false);
   const [cargando, setCargando] = useState(false);
   const [cursor, setCursor] = useState(-1);
@@ -232,6 +237,7 @@ export default function BuscadorOverlay() {
       // para que el número del pie nunca muestre una página que no existe.
       if (data.pagina && data.pagina !== pagina) setPagina(data.pagina);
       setSugerencia(data.sugerencia ? { para: q, texto: data.sugerencia } : null);
+      setCorreccion(data.correccion ? { para: q, texto: data.correccion } : null);
       setCursor(-1);
     };
 
@@ -321,6 +327,12 @@ export default function BuscadorOverlay() {
       }
     }
 
+    // Táctil: "buscar" del teclado lo guarda para dejar ver los resultados.
+    if (e.key === "Enter" && cursor < 0 && esTactil()) {
+      inputRef.current?.blur();
+      return;
+    }
+
     if (filas === 0) return;
 
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
@@ -392,7 +404,16 @@ export default function BuscadorOverlay() {
               type="search"
               value={q}
               onChange={(e) => escribir(e.target.value)}
-              placeholder={'Busca por modelo, marca o tipo. Ej. PGP96KMTI0 o "Parrilla de gas"'}
+              enterKeyHint="search"
+              onClick={(e) => {
+                if (fantasma && tocoSugerencia(e, ".bsc-ghost-esc")) aceptarSugerencia();
+              }}
+              placeholder={
+                // En teléfono, la versión corta: la larga se cortaba en el campo.
+                window.matchMedia("(max-width: 640px)").matches
+                  ? "Modelo, marca o tipo"
+                  : 'Busca por modelo, marca o tipo. Ej. PGP96KMTI0 o "Parrilla de gas"'
+              }
               aria-label="Buscar productos"
               // El ghost lo anuncia el lector de pantalla por aquí, no por el
               // <span>, que va aria-hidden para no leer el texto dos veces.
@@ -401,6 +422,7 @@ export default function BuscadorOverlay() {
               spellCheck={false}
             />
           </span>
+          {fantasma && !abriendo && <BotonCompletar texto={q + fantasma} onCompletar={aceptarSugerencia} />}
           {abriendo ? (
             <span className="bsc-count" role="status">Abriendo ficha…</span>
           ) : (
@@ -409,6 +431,14 @@ export default function BuscadorOverlay() {
         </div>
 
         <div className="bsc-body">
+          {correccion && correccion.para === q && (
+            <p className="busca-correccion">
+              Resultados de{" "}
+              <button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => escribir(correccion.texto)}>
+                {correccion.texto}
+              </button>
+            </p>
+          )}
           {/* Sin instrucción de arranque: el placeholder ya dice qué escribir y
               repetirlo debajo solo llenaba la capa de texto. */}
           {sinResultados && (

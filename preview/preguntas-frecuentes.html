@@ -449,10 +449,14 @@
     cuerpo.classList.toggle('fq-buscando', !!q);
     if (q) raiz.querySelectorAll('[data-fq-expand]').forEach(function(b){ b.setAttribute('aria-expanded', 'false'); b.querySelector('span').textContent = 'Expandir todas'; b.querySelector('b').textContent = '+'; });
     var total = 0;
+    /* Tolerante a errores de dedo: homeaFiltrar vive en v2.js. */
+    var todas = [].slice.call(raiz.querySelectorAll('[data-fq-panel] details'));
+    var textos = q ? todas.map(function(d){ return d.textContent; }) : [];
+    var hay = !q ? [] : window.homeaFiltrar ? window.homeaFiltrar(q, textos) : textos.map(function(t){ return norm(t).indexOf(q) !== -1; });
     panels.forEach(function(p){
       var n = 0;
       p.querySelectorAll('details').forEach(function(d){
-        var ok = !q || norm(d.textContent).indexOf(q) !== -1;
+        var ok = !q || hay[todas.indexOf(d)];
         d.hidden = !ok;
         if (q) d.open = ok && q.length > 2;
         if (ok) n++;

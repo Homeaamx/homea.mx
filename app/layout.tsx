@@ -85,13 +85,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <HomeNavSticky />
         <PreviewRouter />
         {/* Interacciones del preview (nav scroll, mega flyout, reveals, hero, marquee). */}
-        <Script src="/v2.js?v=81" strategy="afterInteractive" />
+        <Script src="/v2.js?v=83" strategy="afterInteractive" />
         {/* Wishlist (localStorage): corazones, badge del nav y la página /wishlist. */}
         <Script src="/wishlist.js?v=12" strategy="afterInteractive" />
         {/* Filtro de tipo del riel de subcat.1 (?tipo=…) y su scroll lento. */}
         <Script src="/tipos.js?v=6" strategy="afterInteractive" />
         {/* Filtros, orden y galería del catálogo vivo de Shopify (lib/shopify/htmlCatalogo.ts). */}
-        <Script src="/catalogo.js?v=44" strategy="afterInteractive" />
+        <Script src="/catalogo.js?v=46" strategy="afterInteractive" />
         {/* Microsoft Clarity (mapas de calor y grabaciones de sesión), proyecto
             zmjg5zc8kh — Carla, 2026-12-01. Respeta el aviso de cookies: si el
             visitante eligió "Solo necesarias", Clarity sigue midiendo sin cookies

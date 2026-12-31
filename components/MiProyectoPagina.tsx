@@ -25,6 +25,12 @@ function importeDe(l: LineaCarrito) {
   };
 }
 
+/** Precio de lista de la línea (tachado) × cantidad; null si no hay descuento. */
+function listaDe(l: LineaCarrito) {
+  const t = l.precioPublico.tachado;
+  return t ? { monto: Math.round(t.monto * l.cantidad * 100) / 100, moneda: t.moneda } : null;
+}
+
 export default function MiProyectoPagina() {
   const ctx = useCarrito();
   const carrito = ctx?.carrito;
@@ -118,8 +124,10 @@ export default function MiProyectoPagina() {
 
                     {/* Columna de datos (Carla, 2026-10-09): precio con IVA y tachado,
                         regla, cantidad en control segmentado e importe. */}
+                    {/* En móvil (Carla, 2026-12-31) el orden es cantidad, precio por pieza e importe. */}
                     <div className="mp-datos">
                     <div className={`mp-precio${ocupado ? " is-pendiente" : ""}`}>
+                      <span className="mp-lbl mp-movil">Precio por pieza</span>
                       <strong className="figures es-precio">{formatearDinero(l.precioPublico.venta)}</strong>
                       <span className="mp-iva">IVA incl.</span>
                       {l.precioPublico.tachado ? (
@@ -158,6 +166,9 @@ export default function MiProyectoPagina() {
                       <span className="mp-lbl">Importe</span>
                       <span className="mp-val">
                         <strong className="figures es-precio">{formatearDinero(importeDe(l))}</strong>
+                        {listaDe(l) ? (
+                          <s className="figures es-precio mp-movil">{formatearDinero(listaDe(l)!)}</s>
+                        ) : null}
                         <span className="mp-iva">IVA incl.</span>
                       </span>
                     </div>
@@ -221,6 +232,13 @@ export default function MiProyectoPagina() {
                   <ProyectoCierre carrito={carrito} aviso={ctx?.aviso} ocupado={ocupado} />
                 </aside>
               ) : null}
+              {/* En móvil el enlace va después del resumen: entre las piezas y el total estorbaba. */}
+              <div className="sel-pie sel-pie--movil">
+                <a className="arrow-link" href="/productos/cocina-y-bar">
+                  Seguir explorando <span className="ln" />
+                  <span className="ar">→</span>
+                </a>
+              </div>
             </div>
           )}
         </div>

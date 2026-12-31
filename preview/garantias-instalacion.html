@@ -619,9 +619,13 @@
   /* ── Filtros + búsqueda ── */
   var chips = document.querySelectorAll('.gw-chip'), q = document.getElementById('gw-q'), f = 'all';
   function apply(){
-    var t = q.value.trim().toLowerCase(), shown = 0;
-    wall.querySelectorAll('.gw-tile').forEach(function(el){
-      var ok = (f === 'all' || el.dataset.tipo === f) && (!t || el.dataset.n.indexOf(t) !== -1);
+    var t = q.value.trim(), shown = 0;
+    var tiles = [].slice.call(wall.querySelectorAll('.gw-tile'));
+    /* Tolerante ("subzero", "kitchen aid"): homeaFiltrar vive en v2.js. */
+    var hay = tiles.map(function(el){ return el.dataset.n; });
+    hay = window.homeaFiltrar ? window.homeaFiltrar(t, hay) : hay.map(function(n){ return n.indexOf(t.toLowerCase()) !== -1; });
+    tiles.forEach(function(el, i){
+      var ok = (f === 'all' || el.dataset.tipo === f) && (!t || hay[i]);
       el.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });

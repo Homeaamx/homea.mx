@@ -996,8 +996,9 @@ html.pqv-abierto { overflow: hidden; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
           <span class="ftk-campo">
             <span class="ftk-ghost" aria-hidden="true"><span class="ftk-ghost-esc"></span><span class="ftk-ghost-txt"></span></span>
-            <input class="ftk-input" type="search" placeholder="Modelo, marca o equipo · p. ej. DF30450/S/P" aria-label="Buscar ficha técnica o guía de instalación por modelo, marca o equipo" role="combobox" aria-autocomplete="both" aria-expanded="false" aria-controls="ftk-lista" autocomplete="off" spellcheck="false">
+            <input class="ftk-input" type="search" placeholder="Modelo, marca o equipo" aria-label="Buscar ficha técnica o guía de instalación por modelo, marca o equipo" role="combobox" aria-autocomplete="both" aria-expanded="false" aria-controls="ftk-lista" autocomplete="off" spellcheck="false">
           </span>
+          <button class="ftk-completar completar-tactil" type="button" aria-label="Completar la búsqueda" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
           <button class="ftk-borrar" type="button" aria-label="Borrar la búsqueda" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
         <div class="ftk-panel" hidden>
@@ -1143,7 +1144,21 @@ html.pqv-abierto { overflow: hidden; }
       p.esc.textContent = ok ? q : "";
       p.txt.textContent = ok;
       p.raiz.setAttribute("data-sug", ok);
+      p.raiz.querySelector(".ftk-completar").hidden = !ok;
     };
+    var completar = function (p) {
+      p.input.value += p.raiz.getAttribute("data-sug") || "";
+      fantasma(p, "");
+      buscar(p);
+    };
+    /* Táctil (sin tecla Tab): la flecha dorada completa lo sugerido. */
+    document.addEventListener("mousedown", function (e) {
+      if (e.target.closest && e.target.closest(".ftk-completar")) { e.preventDefault(); }
+    });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest(".ftk-completar");
+      if (b) { completar(partes(b.closest("[data-ftk]").querySelector(".ftk-input"))); }
+    });
     var boton = function (url, etiqueta, sku, que) {
       if (url) {
         return '<a class="ftk-pdf" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="' + que + '_pdf" data-label="' + esc(sku) + '">' + ICONO + etiqueta + "</a>";
@@ -1161,7 +1176,7 @@ html.pqv-abierto { overflow: hidden; }
           '<span class="ftk-sku"><span class="figures">' + esc(r.sku) + '</span><a href="' + esc(r.producto) + '">Ver producto</a></span></div>' +
           '<div class="ftk-pdfs">' + boton(r.ficha, "Ficha técnica", r.sku, "ficha") + boton(r.instalacion, "Instalación", r.sku, "instalacion") + "</div></li>";
       }).join("");
-      p.msg.innerHTML = res.length ? "" :
+      p.msg.innerHTML = res.length ? (datos.correccion ? "Resultados de <b>" + esc(datos.correccion) + "</b>" : "") :
         "Sin resultados para «" + esc(q) + "». Revisa el modelo o <a href=\"" + FTK_WA + encodeURIComponent("¡Hola! Me interesa la ficha técnica de: " + q) +
         "\" target=\"_blank\" rel=\"noopener\" data-track=\"whatsapp_click\" data-label=\"wa_fichas_sin_resultado\">pídela por WhatsApp</a>.";
       p.raiz.removeAttribute("data-activo");
@@ -1209,9 +1224,7 @@ html.pqv-abierto { overflow: hidden; }
       var sug = p.raiz.getAttribute("data-sug");
       if (sug && (e.key === "Tab" || (e.key === "ArrowRight" && p.input.selectionStart === p.input.value.length))) {
         e.preventDefault();
-        p.input.value += sug;
-        fantasma(p, "");
-        buscar(p);
+        completar(p);
         return;
       }
       if (e.key === "Escape") { abrir(p, false); fantasma(p, ""); return; }

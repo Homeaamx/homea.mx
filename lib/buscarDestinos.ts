@@ -19,6 +19,7 @@ import taxonomiaData from "@/GUIAS/taxonomia-guias.json";
 import { todasLasMarcas, rutaMarca } from "@/lib/marcas";
 import { categoriaSlugs, subcategoriaParams } from "@/lib/preview";
 import { TIPOS_WEB } from "@/lib/shopify/coleccionesWeb";
+import { compacto, distancia, termino, type Termino } from "@/lib/tolerancia";
 import type { TaxonomiaGuias } from "@/types/guias";
 
 const taxonomia = taxonomiaData as unknown as TaxonomiaGuias;
@@ -82,28 +83,13 @@ export function conSinonimos(tokens: string[]): string[] | null {
   return otras.some((t, i) => t !== tokens[i]) ? otras : null;
 }
 
-/** Distancia de edición (para errores de dedo: "refrijerador"). */
-function distancia(a: string, b: string): number {
-  const fila = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    let previo = fila[0];
-    fila[0] = i;
-    for (let j = 1; j <= b.length; j++) {
-      const guardado = fila[j];
-      fila[j] = Math.min(fila[j] + 1, fila[j - 1] + 1, previo + (a[i - 1] === b[j - 1] ? 0 : 1));
-      previo = guardado;
-    }
-  }
-  return fila[b.length];
-}
-
 /**
  * ¿La palabra tecleada responde a alguna palabra del texto? Por inicio
  * ("refri" → refrigerador), por raíz ("refrigeradores" → refrigeración), por
  * modelo dentro de un SKU ("250612" → BOP250612) o con un error de dedo en
  * palabras largas ("lavavajilas").
  */
-function empata(token: string, palabras: string[]): boolean {
+function empata(token: string, palabras: string[], exacta: boolean): boolean {
   // Sin plural ("refrigeradores" → "refrigerador") antes de recortar la raíz.
   const singular = token.length >= 6 ? token.replace(/(es|s)$/, "") : token;
   const raiz = singular.length >= 5 ? singular.slice(0, Math.max(5, Math.ceil(singular.length * 0.65))) : token;
@@ -111,15 +97,16 @@ function empata(token: string, palabras: string[]): boolean {
     (w) =>
       w.startsWith(raiz) ||
       (token.length >= 4 && /\d/.test(token) && w.includes(token)) ||
-      (token.length >= 6 && w.length >= token.length - 1 && distancia(token, w.slice(0, token.length)) <= 1),
+      (!exacta && token.length >= 6 && w.length >= token.length - 1 && distancia(token, w.slice(0, token.length)) <= 1),
   );
 }
 
-/** ¿El texto responde a TODAS las palabras de la consulta (o a alguna, si `alguna`)? */
-export function coincide(tokens: string[], texto: string, alguna = false): boolean {
+/** ¿El texto responde a TODAS las palabras de la consulta (o a alguna, si `alguna`)?
+ *  Con `exacta` no se perdonan errores de dedo. */
+export function coincide(tokens: string[], texto: string, alguna = false, exacta = false): boolean {
   if (!tokens.length) return false;
   const palabras = plano(texto).split(/[^a-z0-9]+/).filter(Boolean);
-  return alguna ? tokens.some((t) => empata(t, palabras)) : tokens.every((t) => empata(t, palabras));
+  return alguna ? tokens.some((t) => empata(t, palabras, exacta)) : tokens.every((t) => empata(t, palabras, exacta));
 }
 
 /* ---------- Destinos ------------------------------------------------------ */
@@ -205,6 +192,29 @@ function destinos() {
   return lista;
 }
 
+/* ---------- Vocabulario para corregir lo tecleado ------------------------- */
+
+let marcas: Termino[] | null = null;
+/** Las marcas del sitio (también las que solo tienen PDF). */
+export const vocabularioMarcas = (): Termino[] => (marcas ??= todasLasMarcas().map((m) => termino(m.nombre, true)));
+
+let vocab: Termino[] | null = null;
+/** Marcas + palabras de categorías y tipos + como les dice la gente. */
+export function vocabulario(): Termino[] {
+  if (vocab) return vocab;
+  const palabras = new Set(Object.keys(SINONIMOS));
+  for (const d of destinos()) {
+    for (const p of d.texto.toLowerCase().split(/[^\p{L}\p{N}]+/u)) {
+      if (p.length < 4 || STOPWORDS.has(p)) continue;
+      palabras.add(p);
+      // También en singular: "orno" se parece a "horno", no a "hornos".
+      const singular = p.replace(/([rlnd])es$|s$/, "$1");
+      if (singular.length >= 4) palabras.add(singular);
+    }
+  }
+  return (vocab = [...vocabularioMarcas(), ...[...palabras].map((p) => termino(p))]);
+}
+
 const MAX_DESTINOS = 6;
 
 /** ¿El destino es una página de Guías (no de la tienda)? */
@@ -220,7 +230,11 @@ export function buscarDestinos(consulta: string): Destino[] {
   const tokens = palabrasDe(consulta);
   if (!tokens.length) return [];
   const todos = destinos();
-  let hallados = todos.filter((d) => coincide(tokens, d.texto));
+  // La marca que empieza por lo tecleado, con o sin guion ("sub-z" → Sub-Zero).
+  const junto = compacto(consulta);
+  const esInicioDeMarca = (d: (typeof todos)[number]) =>
+    d.peso === 0 && junto.length >= 3 && compacto(d.destino.titulo).startsWith(junto);
+  let hallados = todos.filter((d) => coincide(tokens, d.texto) || esInicioDeMarca(d));
   const sinonimos = conSinonimos(tokens);
   if (!hallados.length && sinonimos) hallados = todos.filter((d) => coincide(sinonimos, d.texto));
   if (!hallados.length) hallados = todos.filter((d) => coincide(sinonimos ?? tokens, d.texto, true));

@@ -2897,6 +2897,8 @@ html.wl-lock, html.wl-lock body { overflow: hidden; }
 .bsc-ghost-esc { color: transparent; }
 .bsc-input::placeholder { color: var(--fg-subtle); }
 .bsc-input::-webkit-search-cancel-button { display: none; }
+/* Safari reserva un hueco a la izquierda en los campos de búsqueda: corría el texto sobre el ghost. */
+.bsc-input::-webkit-search-decoration { display: none; -webkit-appearance: none; }
 .bsc-count {
   flex: none; font-family: var(--font-sans); font-size: 11px; font-weight: 600;
   letter-spacing: .16em; text-transform: uppercase; color: var(--fg-muted);
@@ -5972,15 +5974,12 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
    foto, a prueba de Safari: sin apariencia nativa del botón, trazo en negro fijo
    (no currentColor) y por encima de la foto con capa propia. La foto aísla su
    mezcla multiply (WebKit la pintaba encima de los botones hermanos); el fondo
-   greige de .main hace que se vea igual. Deslizar con el dedo cambia de foto
-   (public/catalogo.js); pan-y deja el scroll vertical al navegador. */
+   greige de .main hace que se vea igual. El deslizamiento con el dedo va al final de esta hoja
+   (.is-pista, 2026-12-31). */
 .pdp-stage .main { isolation: isolate; }
 .pdp--v2 .pdp-nav { -webkit-appearance: none; appearance: none; -webkit-tap-highlight-color: transparent; }
 @media (max-width: 1080px) {
-  .pdp-stage { touch-action: pan-y; }
   .pdp-stage .main { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-  .pdp-stage #pdp-img { will-change: transform; }
-  .pdp-stage #pdp-img.is-arrastre { transition: none; }
   .pdp--v2 .pdp-nav { z-index: 3; width: 40px; height: 40px; background: rgba(255, 255, 255, .92); color: var(--homea-black);
     transform: translate3d(0, -50%, 0); }
   .pdp--v2 .pdp-nav:hover, .pdp--v2 .pdp-nav:focus-visible { background: #fff; }
@@ -6101,4 +6100,270 @@ a.wl-wa:hover, a.wl-wa:focus-visible { color: var(--homea-bone); }
 .pc .pc-tabla th:nth-child(4), .pc .pc-tabla th:nth-child(5), .pc .pc-tabla th:nth-child(6) { width: 112px; }
 @media (max-width: 640px) {
   .pc .pc-tot.proy-totales .cart-subtotal > span:first-child, .pc .pc-tot.proy-totales .pc-tot-t { letter-spacing: .06em; }
+}
+
+/* ===== Ajustes de móvil (Carla, 2026-12-31) ===== */
+
+/* Campos a 16 px en pantallas táctiles: con menos, iPhone acerca la página al
+   tocar el campo y la deja corrida de lado. */
+@media (hover: none) and (pointer: coarse) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], .bsc-input), select, textarea { font-size: 16px !important; }
+}
+
+/* Fotos de la ficha en fila (public/catalogo.js, armarPista): deslizamiento del
+   propio navegador con parada en cada foto. Cada lámina lleva su fondo y aísla la
+   mezcla multiply, para que Safari no la recalcule mientras se mueve. */
+.pdp-lamina { display: contents; }
+.pdp-lamina ~ .pdp-lamina, .pdp-cuenta { display: none; }
+@media (max-width: 1080px) {
+  .pdp .gallery .main.is-pista { display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .main.is-pista::-webkit-scrollbar { display: none; }
+  .main.is-pista > .pdp-lamina { display: block; flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always;
+    background: var(--bg-greige); isolation: isolate; }
+  .pdp .gallery .main.is-pista .pdp-lamina img { width: 100%; height: 100%; object-fit: contain; padding: 4%; mix-blend-mode: multiply; }
+  .pdp-stage .pdp-cuenta { display: block; position: absolute; left: 14px; bottom: 14px; z-index: 2; padding: 6px 10px; background: #fff;
+    font-family: var(--font-sans); font-size: 12px; font-weight: 600; line-height: 1; color: var(--homea-black); pointer-events: none; }
+}
+
+/* Foto ampliada: también en fila, a todo lo ancho. */
+.pdp-lightbox { padding: 0; }
+.pdp-lightbox .lb-pista { display: flex; width: 100%; height: 100%; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory;
+  overscroll-behavior: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; outline: none; }
+.pdp-lightbox .lb-pista::-webkit-scrollbar { display: none; }
+.pdp-lightbox .lb-lamina { flex: 0 0 100%; width: 100%; height: 100%; box-sizing: border-box; padding: 40px clamp(16px, 6vw, 96px) 64px;
+  display: flex; align-items: center; justify-content: center; scroll-snap-align: center; scroll-snap-stop: always; }
+.pdp-lightbox .lb-img { max-width: min(1100px, 100%); max-height: 100%; box-sizing: border-box; }
+.pdp-lightbox .lb-count { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); color: var(--homea-bone); font-size: 13px; }
+@media (max-width: 1080px) {
+  .pdp-lightbox .lb-lamina { padding: 72px 12px 88px; }
+  .pdp-lightbox .lb-img { width: 100%; }
+  /* Flechas abajo, a los lados de la cuenta: sobre la foto clara no se veían. */
+  .pdp-lightbox .lb-nav { top: auto; bottom: 12px; transform: none; width: 48px; height: 48px; font-size: 38px; opacity: 1; }
+  .pdp-lightbox .lb-prev { left: calc(50% - 96px); }
+  .pdp-lightbox .lb-next { right: calc(50% - 96px); }
+  .pdp-lightbox .lb-count { bottom: 30px; }
+}
+
+/* Tipo de cambio dentro de su recuadro: en móvil "Tipo de cambio" a secas y, si
+   aun así no cabe, la cifra baja de renglón en vez de salirse. */
+@media (max-width: 640px) {
+  .proy-tc-extra { display: none; }
+  [data-mi-proyecto] .sel-aside .proy-totales > .cart-subtotal { font-size: 15px; }
+  [data-mi-proyecto] .sel-aside .proy-totales > .cart-subtotal span:first-child { font-size: 10.5px; letter-spacing: .1em; }
+  .proy-totales .proy-total-caja .proy-tc { flex-wrap: wrap; row-gap: 2px; }
+  .proy-totales .proy-total-caja .proy-tc span:last-child { white-space: nowrap; }
+  .proy-drawer .proy-totales .cart-subtotal { flex-wrap: wrap; gap: 2px 10px; }
+  .proy-drawer .proy-totales .cart-subtotal > span:last-child { margin-left: auto; }
+  .proy-drawer .proy-total-caja .proy-total > .cart-subtotal-num { margin-left: 0; font-size: clamp(18px, 5.8vw, 22px); }
+}
+
+/* Mi carrito en móvil (orden de Carla, 2026-12-31): cantidad, precio por pieza e
+   importe, un renglón cada uno; la cifra va a la derecha y nunca toca los botones. */
+.mp-movil, s.es-precio.mp-movil { display: none; }
+@container (max-width: 600px) {
+  [data-mi-proyecto] .mp-datos { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding-top: 14px; }
+  [data-mi-proyecto] .mp-datos > .mp-fila { flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+  [data-mi-proyecto] .mp-datos > .mp-fila:nth-child(2) { order: 1; }
+  [data-mi-proyecto] .mp-datos > .mp-precio { order: 2; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 0; border: 0; }
+  [data-mi-proyecto] .mp-datos > .mp-fila:nth-child(3) { order: 3; align-items: baseline; padding-top: 12px; border-top: 1px solid #E8E3DB; }
+  [data-mi-proyecto] .mp-precio .mp-movil { display: inline; }
+  [data-mi-proyecto] .mp-precio strong { margin-left: auto; font-size: 15px; font-weight: 600; }
+  [data-mi-proyecto] .mp-precio > s, [data-mi-proyecto] .mp-precio > .mp-iva, [data-mi-proyecto] .mp-precio::after { display: none; }
+  [data-mi-proyecto] .mp-val { display: flex; flex: 1 1 0; min-width: min-content; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; margin-left: auto; }
+  [data-mi-proyecto] .mp-val strong { flex: 0 0 100%; font-size: clamp(19px, 5.9vw, 23px); font-weight: 700; line-height: 1.1; }
+  [data-mi-proyecto] .mp-val s.mp-movil { display: inline-block; font-size: 14px; color: var(--fg-muted); white-space: nowrap; }
+  [data-mi-proyecto] .cart-qty.mp-qty .cart-q { width: 40px; height: 40px; }
+}
+
+/* Menú móvil: los tipos de cada subcategoría en negro (antes gris). */
+.mnav-type { color: var(--homea-black); font-weight: 500; }
+@media (hover: none) {
+  /* En táctil el hover se queda pegado al último toque: sin color dorado. */
+  .mnav-type:hover { color: var(--homea-black); background: none; }
+  .mnav-type:active { background: var(--surface); }
+}
+
+/* Flecha que acepta la sugerencia en gris de los buscadores: solo táctil. */
+.completar-tactil { display: none; }
+.completar-tactil[hidden] { display: none !important; }
+@media (hover: none) and (pointer: coarse) {
+  .completar-tactil { flex: none; display: grid; place-items: center; width: 40px; height: 40px; margin: -8px -6px -8px 0; padding: 0;
+    border: 1px solid var(--homea-gold); background: #fff; color: var(--homea-black); -webkit-appearance: none; appearance: none; }
+  .completar-tactil svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+}
+
+.sel-pie--movil { display: none; }
+@media (max-width: 900px) {
+  .sel-lista.is-proyecto > .sel-pie { display: none; }
+  .sel-pie--movil { display: block; }
+  [data-mi-proyecto] .sel-layout { gap: 20px; }
+}
+
+/* Miniaturas de la ficha en un solo renglón: el nombre y el precio suben. */
+@media (max-width: 700px) {
+  .pdp--v2 .pdp-thumbs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .pdp--v2 .pdp-thumbs .pdp-thumb { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+}
+
+/* Precios de las tarjetas en móvil con el peso que tienen en escritorio. */
+@media (max-width: 640px) {
+  .pcard[data-cat-card] .pcard-price { gap: 3px; margin-top: 4px; }
+  .pcard[data-cat-card] .pcard-price .price-tag { font-size: clamp(15px, 4.6vw, 18px); font-weight: 700; letter-spacing: -.01em; }
+  .pcard[data-cat-card] .pcard-price .price-was { font-size: 13px; font-weight: 500; }
+}
+
+/* Teléfonos angostos (≤ 360 px): ninguna cifra ni modelo sale de su recuadro. */
+@media (max-width: 640px) {
+  [data-mi-proyecto] .sel-aside .proy-totales .proy-total-caja .proy-total .cart-subtotal-num { font-size: clamp(21px, 7.2vw, 28px); }
+  [data-mi-proyecto] .sel-lista.is-proyecto .sel-sku { flex-wrap: wrap; overflow-wrap: anywhere; }
+  /* El modelo baja completo al otro renglón; solo se parte si ni solo cabe. */
+  [data-mi-proyecto] .sel-lista.is-proyecto .sel-sku .es-modelo { display: inline-block; max-width: 100%; }
+}
+@media (max-width: 360px) {
+  [data-mi-proyecto] .sel-lista.is-proyecto .sel-row { grid-template-columns: 76px minmax(0, 1fr); padding: 14px; }
+  [data-mi-proyecto] .sel-lista.is-proyecto .sel-thumb { width: 76px; height: 97px; }
+  [data-mi-proyecto] .sel-lista.is-proyecto .sel-info { padding-right: 18px; }
+  [data-mi-proyecto] .proy-tag.pcard-tag { white-space: nowrap; font-size: 9.5px; }
+  [data-mi-proyecto] .mp-val strong { font-size: 17px; }
+  [data-mi-proyecto] .cart-qty.mp-qty .cart-q { width: 34px; }
+  [data-mi-proyecto] .cart-qty.mp-qty > span { min-width: 34px; }
+  [data-mi-proyecto] .sel-aside .cart-checkout { white-space: normal; }
+}
+
+/* ===== Segunda ronda de móvil (Carla, 2026-12-31) ===== */
+
+/* Aviso de los buscadores cuando se corrigió lo tecleado ("brilking" → Broil King). */
+.busca-correccion { margin: 0; padding: 14px 18px 4px; font-family: var(--font-sans); font-size: 13px; color: var(--fg-muted); }
+.busca-correccion button { padding: 0; border: 0; border-bottom: 1px solid var(--homea-gold); background: none; font: inherit; font-weight: 600; color: var(--homea-black); cursor: pointer; }
+
+/* Menú móvil, tres niveles (Carla, 2026-12-31: sin escala de amarillos ni negritas
+   pesadas ni líneas doradas): macrocategoría sobre un velo champagne; subcategoría
+   sobre el mismo velo, más claro; tipos en texto normal sin fondo. */
+.mnav-panel[data-panel^="cat-"] { --velo: color-mix(in srgb, var(--homea-gold) 17%, var(--homea-bone)); --velo-claro: color-mix(in srgb, var(--homea-gold) 7%, var(--homea-bone)); }
+.mnav-panel[data-panel^="cat-"] .mnav-title { margin: 0; padding: 24px 24px 2px; background: var(--velo); color: var(--homea-black); font-weight: 500; }
+/* -1px: sin él, en iPhone asoma una rayita entre el título y "Ver todo". */
+.mnav-panel[data-panel^="cat-"] .mnav-all { display: block; margin: -1px 0 0; padding: 9px 24px 22px; border-bottom: 0; background: var(--velo); color: var(--accent-text); }
+.mnav-panel[data-panel^="cat-"] .mnav-sub { padding: 18px 24px; border-bottom: 0; background: var(--velo-claro); color: var(--homea-black); font-size: 12px; font-weight: 600; }
+.mnav-panel[data-panel^="cat-"] .mnav-types { margin-top: 0; border-top: 0; }
+.mnav-panel[data-panel^="cat-"] .mnav-type { padding-left: 36px; font-weight: 400; }
+
+@media (max-width: 640px) {
+  /* "Mostrar 50 piezas" y el orden, lado a lado y completos. La letra real sigue en
+     16 px (con menos, el iPhone acerca la página al tocarlos) y se ve a 12 px
+     porque el selector se pinta al 75 %; el margen negativo quita el alto sobrante. */
+  .plp .toolbar { --esc: .75; }
+  .plp .toolbar:not(.wl-toolbar) { display: grid; grid-template-columns: minmax(0, 44fr) minmax(0, 56fr); gap: 8px; }
+  .plp .toolbar .results { grid-column: 1 / -1; }
+  .plp .toolbar select, .plp .toolbar select.plp-por-sel,
+  .plp .toolbar:has(.plp-por-sel:not([hidden])) select { box-sizing: border-box; width: calc(100% / var(--esc)); max-width: none; height: 52px; min-height: 0;
+    margin: 0 0 calc(52px * (var(--esc) - 1)); padding: 0 6px; font-size: 16px; letter-spacing: 0; text-transform: none; text-overflow: clip;
+    text-align: center; text-align-last: center; transform: scale(var(--esc)); transform-origin: 0 0; }
+  /* Wishlist: "Agregados recientemente" es más largo y lleva chevrón. */
+  .plp .wl-toolbar.toolbar { --esc: .68; grid-template-columns: minmax(0, 43fr) minmax(0, 57fr); }
+  .plp .wl-toolbar.toolbar:has(.plp-por-sel:not([hidden])) select { padding: 0 30px 0 8px; background-position: right 9px center; }
+}
+@media (max-width: 350px) {
+  .plp .toolbar { --esc: .68; }
+  .plp .wl-toolbar.toolbar { grid-template-columns: minmax(0, 1fr); }
+  .bsc-input::placeholder { font-size: 16px; }
+}
+@media (max-width: 640px) {
+  /* Tarjeta: línea y modelo completos, uno por renglón (antes "CL4850UF…"). */
+  .pcard[data-cat-card] .pcard-linea { flex-direction: column; align-items: flex-start; gap: 0; }
+  .pcard[data-cat-card] .pcard-linea .pcard-serie,
+  .pcard[data-cat-card] .pcard-linea .pcard-sku { max-width: 100%; margin: 0; overflow: visible; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+}
+
+/* Tarjetas de la tienda en teléfono, opción A aprobada por Carla (2026-12-31): dos
+   por fila con letra más grande; el lugar sale de los márgenes y del alto. */
+@media (max-width: 640px) {
+  .plp-grid:has(> .pcard[data-cat-card]), .grid-3:has(> .pcard[data-cat-card]) { gap: 18px 8px; margin-left: -10px; margin-right: -10px; }
+  .pcard[data-cat-card] .body { padding: 8px 8px 12px; }
+  .pcard[data-cat-card] .pcard-tag { font-size: 9.5px; }
+  .pcard[data-cat-card] .pcard-head .brand { font-size: 12px; line-height: 18px; }
+  .pcard[data-cat-card] .pcard-linea .pcard-serie { font-size: 13px; line-height: 19px; }
+  .pcard[data-cat-card] .pcard-linea .pcard-sku { font-size: 12.5px; line-height: 18px; }
+  .pcard[data-cat-card] h3.pcard-name { margin-top: 4px; font-size: 14.5px; line-height: 1.3; min-height: calc(3em * 1.3); -webkit-line-clamp: 3; line-clamp: 3; }
+  .pcard[data-cat-card] .pcard-price .price-tag { font-size: clamp(15.5px, 4.94vw, 18.5px); }
+  .pcard[data-cat-card] .pcard-price .price-was { font-size: 14px; }
+  .pcard[data-cat-card] .pcard-price .price-note { font-size: 10px; }
+  .pcard[data-cat-card] .pcard-desc { font-size: 11.5px; }
+}
+@media (max-width: 360px) {
+  .plp-grid:has(> .pcard[data-cat-card]), .grid-3:has(> .pcard[data-cat-card]) { margin-left: -6px; margin-right: -6px; }
+  .pcard[data-cat-card] h3.pcard-name { font-size: 13.5px; }
+}
+
+/* ===== Tablet (Carla, 2026-12-31): lo mismo que se ajustó en teléfono ===== */
+
+@media (max-width: 640px) {
+  /* /ofertas mete los dos selectores en una caja propia: se ignora para que queden lado a lado. */
+  .plp .toolbar .of-tools { display: contents; }
+}
+@media (min-width: 641px) and (max-width: 1080px) {
+  /* Ficha: las pestañas en un solo renglón, repartidas a todo el ancho. */
+  .pdp-tabs-v2 .pdp-tablist { flex-wrap: wrap; justify-content: space-between; gap: 10px 16px; padding: 0; overflow: visible; }
+
+  /* Tarjetas: letra más grande, línea y modelo completos, nombre a tres renglones. */
+  .pcard[data-cat-card] .pcard-tag { font-size: 11px; }
+  .pcard[data-cat-card] .pcard-head .brand { font-size: 14px; line-height: 20px; }
+  .pcard[data-cat-card] .pcard-linea { flex-direction: column; align-items: flex-start; gap: 0; }
+  .pcard[data-cat-card] .pcard-linea .pcard-serie,
+  .pcard[data-cat-card] .pcard-linea .pcard-sku { max-width: 100%; margin: 0; overflow: visible; white-space: normal; overflow-wrap: anywhere; text-align: left; font-size: 14.5px; line-height: 21px; }
+  .pcard[data-cat-card] h3.pcard-name { font-size: 17.5px; line-height: 1.32; min-height: calc(3em * 1.32); -webkit-line-clamp: 3; line-clamp: 3; }
+  .pcard[data-cat-card] .pcard-price .price-was { font-size: 17px; }
+  .pcard[data-cat-card] .pcard-price .price-note { font-size: 11.5px; }
+  .pcard[data-cat-card] .pcard-desc { font-size: 13px; }
+
+  .mnav-panel[data-panel^="cat-"] .mnav-type { font-size: 14.5px; }
+}
+/* Mi carrito en tablet: mismo orden que en teléfono (cantidad, pieza, importe). */
+@media (min-width: 641px) and (max-width: 1080px) {
+  .mp-datos .mp-movil { display: inline; }
+  [data-mi-proyecto] .mp-datos { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding-top: 14px; }
+  [data-mi-proyecto] .mp-datos > .mp-fila { flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
+  [data-mi-proyecto] .mp-datos > .mp-fila:nth-child(2) { order: 1; }
+  [data-mi-proyecto] .mp-datos > .mp-precio { order: 2; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; padding: 0; border: 0; }
+  [data-mi-proyecto] .mp-datos > .mp-fila:nth-child(3) { order: 3; align-items: baseline; padding-top: 12px; border-top: 1px solid #E8E3DB; }
+  [data-mi-proyecto] .mp-precio .mp-movil { display: inline; }
+  [data-mi-proyecto] .mp-precio strong { margin-left: auto; font-size: 15px; font-weight: 600; }
+  [data-mi-proyecto] .mp-precio > s, [data-mi-proyecto] .mp-precio > .mp-iva, [data-mi-proyecto] .mp-precio::after { display: none; }
+  [data-mi-proyecto] .mp-val { display: flex; flex: 1 1 0; min-width: min-content; flex-wrap: wrap; justify-content: flex-end; align-items: baseline; gap: 4px 8px; margin-left: auto; }
+  [data-mi-proyecto] .mp-val strong { flex: 0 0 100%; font-size: clamp(19px, 5.9vw, 23px); font-weight: 700; line-height: 1.1; }
+  [data-mi-proyecto] .mp-val s.mp-movil { display: inline-block; font-size: 14px; color: var(--fg-muted); white-space: nowrap; }
+  [data-mi-proyecto] .cart-qty.mp-qty .cart-q { width: 40px; height: 40px; }
+}
+/* Selectores de la tienda en tablet; también iPad acostado (táctil a más de 1080 px). */
+@media (min-width: 641px) and (max-width: 1080px), (min-width: 641px) and (hover: none) {
+  /* Total a la izquierda y los dos selectores a la derecha. Letra real de 16 px
+     (iPad acerca la página con menos) pintada a 13 px, como en teléfono. */
+  .plp .toolbar:not(.wl-toolbar) { --esc: .8125; display: grid; grid-template-columns: minmax(0, 1fr) 162px 196px; align-items: center; gap: 10px; }
+  .plp .toolbar .of-tools { display: contents; }
+  .plp .toolbar:not(.wl-toolbar) select, .plp .toolbar:not(.wl-toolbar) select.plp-por-sel { box-sizing: border-box; width: calc(100% / var(--esc)); max-width: none; height: 52px; min-height: 0;
+    margin: 0 0 calc(52px * (var(--esc) - 1)); padding: 0 8px; font-size: 16px; letter-spacing: 0; text-transform: none; text-overflow: clip;
+    text-align: center; text-align-last: center; transform: scale(var(--esc)); transform-origin: 0 0; }
+  /* Wishlist: filtros en su renglón y los dos selectores juntos debajo. */
+  .plp .wl-toolbar.toolbar { --esc: .8125; justify-content: flex-start; column-gap: 10px; }
+  .plp .wl-toolbar.toolbar select, .plp .wl-toolbar.toolbar:has(.plp-por-sel:not([hidden])) select { box-sizing: border-box; flex: none; width: 268px; max-width: none; height: 52px; min-height: 0;
+    margin: 0 calc(268px * (var(--esc) - 1)) calc(52px * (var(--esc) - 1)) 0; padding: 0 34px 0 12px; background-position: right 12px center;
+    font-size: 16px; letter-spacing: 0; text-transform: none; text-align: center; text-align-last: center; transform: scale(var(--esc)); transform-origin: 0 0; }
+}
+/* Sugerencias de la ficha en tablet: tarjetas angostas, "+" y corazón van sobre la foto
+   (la etiqueta los tapaba) y el precio se lee tan fuerte como en la tienda. */
+@media (min-width: 641px) and (max-width: 1080px) {
+  .pdp-riel .pcard[data-cat-card] { position: relative; }
+  .pdp-riel .pcard[data-cat-card] .pcard-acc { position: absolute; top: 6px; right: 6px; z-index: 3; }
+  .pdp-riel .pcard[data-cat-card] .pcard-acc > * { width: 34px; height: 34px; background: color-mix(in srgb, var(--homea-bone) 86%, transparent); }
+  .pdp-riel .pcard[data-cat-card] .pcard-desc { left: 6px; right: auto; }
+  .pdp-riel .pcard[data-cat-card] .imgw { padding-top: 44px; }
+  .pdp-riel .pcard[data-cat-card] h3.pcard-name { font-size: 15.5px; }
+  .pdp-riel .pcard[data-cat-card] .pcard-price .price-tag { font-size: 18.5px; }
+  .pdp-riel .pcard[data-cat-card] .pcard-price .price-was { font-size: 14px; }
+}
+/* Tres columnas con filtros al lado en pantallas justas: la etiqueta cabe junto al "+". */
+@media (min-width: 1081px) and (max-width: 1179px) {
+  .pcard[data-cat-card] .pcard-top { gap: 6px; }
+  .pcard[data-cat-card] .pcard-tag { font-size: 9px; padding: 4px 6px; letter-spacing: .08em; }
+  .pcard[data-cat-card] .pcard-acc { gap: 4px; }
 }

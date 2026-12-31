@@ -215,7 +215,7 @@ export default function ProyectoCierre({ carrito, aviso, ocupado }: Props) {
               el salto USD → MXN sea trazable (2026-10-09). */}
           {dolares && carrito.tipoCambio ? (
             <div className="cart-subtotal proy-tc">
-              <span>Tipo de cambio aplicado</span>
+              <span>Tipo de cambio<span className="proy-tc-extra"> aplicado</span></span>
               <span className="figures">
                 1 USD = {new Intl.NumberFormat("es-MX", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(carrito.tipoCambio)} MXN
               </span>
